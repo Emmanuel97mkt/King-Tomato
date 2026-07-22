@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="King Tomato Marketing — Agencia creativa de marketing, branding y desarrollo web. thinKING bigger." />
+  <title>King Tomato Marketing — thinKING bigger</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,300;1,400;1,600;1,700&family=Bebas+Neue&family=Inter+Tight:wght@500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/main.css?v=2" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+
+
+
+  <div class="viewport-mask"></div>
+
+  <!-- ======= SEC 1: SPLASH SCREEN ======= -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-logo-wrap">
+      <img src="Recursos/Logo Verde Info.png" data-panel-id="logo-verde-info" alt="King Tomato Marketing" class="splash-logo" />
+    </div>
+    <div class="splash-curtain" id="splashCurtain"></div>
+  </div>
+
+  <!-- ======= SEC 4: SIDEBAR ======= -->
+  <aside class="sidebar" id="sidebar" aria-hidden="true">
+    <button class="sidebar-close" id="sidebarClose" aria-label="Cerrar menú">✕</button>
+    <div class="sidebar-inner">
+      <nav class="sidebar-nav">
+        <a href="#inicio" class="sidebar-link">Inicio</a>
+        <a href="nosotros.html" class="sidebar-link">Nosotros</a>
+        <a href="portafolio.html" class="sidebar-link">Portafolio</a>
+        <a href="contacto.html" class="sidebar-link">Contacto</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="contacto.html" class="sidebar-talk-btn">
+          <img src="Recursos/Logo%20Verde.png" data-panel-id="logo-verde" alt="Equipo" class="talk-img" />
+          <div class="talk-text">
+            <span class="talk-title">Habla con el equipo</span>
+            <span class="talk-status"><span class="status-dot"></span> Ponte en contacto</span>
+          </div>
+        </a>
+        <div class="sidebar-social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="sidebar-legal">
+          <a href="aviso-de-privacidad.html" class="sidebar-legal-link">Aviso de Privacidad</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======= PAGE WRAPPER ======= -->
+  <div class="page-wrapper" id="pageWrapper">
+
+    <nav class="navbar" id="navbar">
+      <a href="#inicio" class="nav-logo-link">
+        <img src="Recursos/Logo%20Verde.png" data-panel-id="logo-verde" alt="King Tomato" class="nav-logo-img" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio" class="nav-link">Inicio</a></li>
+        <li><a href="nosotros.html" class="nav-link">Nosotros</a></li>
+        <li><a href="portafolio.html" class="nav-link">Portafolio (4)</a></li>
+        <li><a href="#servicios" class="nav-link">Servicios</a></li>
+        <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+      </ul>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </nav>
+
+    <!-- ======= MAIN CONTENT ======= -->
+    <main id="mainContent">
+
+    <!-- ======= SEC 2+3: HERO — PILL CAPSULE SCROLL REVEAL ======= -->
+    <section class="hero-outer" id="inicio">
+      <div class="hero-inner">
+        <!-- Track wrapper: centers vertically, clips overflow -->
+        <div class="hero-track-wrapper">
+          <!-- Track: the flex row that moves horizontally on scroll -->
+          <div class="hero-track" id="heroTrack">
+
+            <!-- Word 1 -->
+            <span class="hero-word hero-word-1">thinKING</span>
+
+            <!--
+              PILL: starts as a wide capsule (background=white, border).
+              The green tomato circle sits flush-right inside the pill.
+              On scroll GSAP shrinks .hero-pill width → circle size,
+              so the pill contracts from its left edge toward the tomato.
+            -->
+            <div class="hero-pill" id="heroPill">
+              <div class="hero-tomato-circle">
+                <img src="Recursos/Logo%20Verde.png" data-panel-id="logo-verde" alt="King Tomato" class="hero-tomato-img" id="heroTomato" />
+              </div>
+            </div>
+
+            <!-- Word 2: starts at low opacity, brightens as it enters viewport -->
+            <span class="hero-word hero-word-2" id="heroWord2">bigger</span>
+
+          </div>
+        </div>
+
+        <p class="hero-tagline">Agencia creativa de marketing,<br>branding y desarrollo web.</p>
+      </div>
+    </section>
+
+    <!-- ======= SEC 5: MISIÓN ======= -->
+    <section class="mission-outer" id="nosotros">
+      <div class="mission-inner">
+        <!-- Collage de fondo -->
+        <div class="mission-collage" id="missionCollage">
+          <div class="collage-cell"><img src="https://picsum.photos/seed/creative1/600/800" data-panel-id="idx-mission-1" alt="Creatividad" loading="lazy" /></div>
+          <div class="collage-cell"><img src="https://picsum.photos/seed/urban2/600/800" data-panel-id="idx-mission-2" alt="Ciudad" loading="lazy" /></div>
+          <div class="collage-cell"><img src="https://picsum.photos/seed/office3/600/800" data-panel-id="idx-mission-3" alt="Oficina" loading="lazy" /></div>
+          <div class="collage-cell"><img src="https://picsum.photos/seed/team4/600/800" data-panel-id="idx-mission-4" alt="Equipo" loading="lazy" /></div>
+          <div class="collage-cell"><img src="https://picsum.photos/seed/design5/600/800" data-panel-id="idx-mission-5" alt="Diseño" loading="lazy" /></div>
+          <div class="collage-cell"><img src="https://picsum.photos/seed/marketing6/600/800" data-panel-id="idx-mission-6" alt="Marketing" loading="lazy" /></div>
+        </div>
+        <!-- Caja de misión blanca -->
+        <div class="mission-box" id="missionBox">
+          <div class="mission-box-bg" id="missionBoxBg"></div>
+          <h2 class="mission-text" id="missionText">
+            <div class="mission-line">
+              <span class="word-mask"><span class="word-inner">Transformamos</span></span>
+              <span class="mission-inline-wrap" id="missionInline1">
+                <span class="mission-inline-content">
+                  <span class="mission-small-text">Mostrando el potencial de tu marca.</span>
+                </span>
+              </span>
+              <span class="word-mask"><span class="word-inner">ideas</span></span>
+              <span class="word-mask"><span class="word-inner">en</span></span>
+              <span class="word-mask"><span class="word-inner">experiencias</span></span>
+            </div>
+            
+            <div class="mission-line">
+              <span class="word-mask"><span class="word-inner">visuales</span></span>
+              <span class="word-mask"><span class="word-inner">que</span></span>
+              <span class="word-mask"><span class="word-inner">conectan,</span></span>
+              <span class="word-mask"><span class="word-inner">inspiran</span></span>
+            </div>
+
+            <div class="mission-line">
+              <span class="word-mask"><span class="word-inner">y</span></span>
+              <span class="word-mask"><span class="word-inner">generan</span></span>
+              <span class="mission-inline-wrap" id="missionInline2">
+                <span class="mission-inline-content">
+                  <a href="contacto.html" class="mission-contact-btn">CONTACTO</a>
+                </span>
+              </span>
+              <span class="word-mask"><span class="word-inner">resultados.</span></span>
+            </div>
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SEC 6: SERVICIOS ======= -->
+    <section class="services-section" id="servicios" style="position: relative;">
+
+      <div class="services-content-wrapper" style="position: sticky; top: 0;">
+        <div class="services-header">
+          <span class="services-label">Our Service</span>
+          <h2 class="services-headline">Where creative <em>thinKING</em> meets strategic brand impact</h2>
+        </div>
+        
+        <div class="services-stack" id="servicesStack">
+
+          <div class="service-card" data-index="001">
+            <div class="service-card-inner">
+              <div class="service-bubble">001</div>
+              <div class="service-img-wrap" id="service001ImgWrap">
+                <img src="https://picsum.photos/seed/marketing7/600/400" data-panel-id="idx-service-001" alt="Marketing" loading="lazy" />
+              </div>
+              <div class="service-info">
+                <h3 class="service-title">Marketing</h3>
+                <p class="service-desc">Desarrollamos activos de marketing estratégico que amplían el alcance de tu marca y apoyan el crecimiento.</p>
+              </div>
+              <div class="service-tags-container">
+                <span class="tags-label">CATEGORÍAS</span>
+                <div class="pills-row">
+                  <span class="service-tag">Campañas</span>
+                  <span class="service-tag">CRM</span>
+                  <span class="service-tag">Colaboraciones</span>
+                </div>
+                <div class="pills-row">
+                  <span class="service-tag">Benchmarking</span>
+                  <span class="service-tag">Visión</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-card" data-index="002">
+            <div class="service-card-inner">
+              <div class="service-bubble">002</div>
+              <div class="service-img-wrap">
+                <img src="https://picsum.photos/seed/social8/600/400" data-panel-id="idx-service-002" alt="Social Media" loading="lazy" />
+              </div>
+              <div class="service-info">
+                <h3 class="service-title">Redes Sociales</h3>
+                <p class="service-desc">Gestionamos tus plataformas digitales con contenido relevante y pauta optimizada para conectar con tu audiencia.</p>
+              </div>
+              <div class="service-tags-container">
+                <span class="tags-label">CATEGORÍAS</span>
+                <div class="pills-row">
+                  <span class="service-tag">Ads Digitales</span>
+                  <span class="service-tag">Contenido</span>
+                  <span class="service-tag">Visuales</span>
+                </div>
+                <div class="pills-row">
+                  <span class="service-tag">Humanización</span>
+                  <span class="service-tag">Constancia</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-card" data-index="003">
+            <div class="service-card-inner">
+              <div class="service-bubble">003</div>
+              <div class="service-img-wrap">
+                <img src="https://picsum.photos/seed/brand9/600/400" data-panel-id="idx-service-003" alt="Brand Identity" loading="lazy" />
+              </div>
+              <div class="service-info">
+                <h3 class="service-title">Branding</h3>
+                <p class="service-desc">Construimos identidades de marca memorables y coherentes que reflejan la esencia y valores de tu negocio.</p>
+              </div>
+              <div class="service-tags-container">
+                <span class="tags-label">CATEGORÍAS</span>
+                <div class="pills-row">
+                  <span class="service-tag">Identidad</span>
+                  <span class="service-tag">Branding Book</span>
+                  <span class="service-tag">Diseño Logo</span>
+                </div>
+                <div class="pills-row">
+                  <span class="service-tag">Tipografías</span>
+                  <span class="service-tag">Originalidad</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-card" data-index="004">
+            <div class="service-card-inner">
+              <div class="service-bubble">004</div>
+              <div class="service-img-wrap">
+                <img src="https://picsum.photos/seed/webdesign10/600/400" data-panel-id="idx-service-004" alt="Web Design" loading="lazy" />
+              </div>
+              <div class="service-info">
+                <h3 class="service-title">Diseño Web</h3>
+                <p class="service-desc">Diseñamos y desarrollamos sitios web rápidos, intuitivos y optimizados para convertir visitas en clientes.</p>
+              </div>
+              <div class="service-tags-container">
+                <span class="tags-label">CATEGORÍAS</span>
+                <div class="pills-row">
+                  <span class="service-tag">Sitio Web</span>
+                  <span class="service-tag">Full Stack</span>
+                  <span class="service-tag">E-commerce</span>
+                </div>
+                <div class="pills-row">
+                  <span class="service-tag">UX/UI</span>
+                  <span class="service-tag">SEO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-card" data-index="005">
+            <div class="service-card-inner">
+              <div class="service-bubble">005</div>
+              <div class="service-img-wrap">
+                <img src="https://picsum.photos/seed/content11/600/400" data-panel-id="idx-service-005" alt="Content" loading="lazy" />
+              </div>
+              <div class="service-info">
+                <h3 class="service-title">Automatizaciones con IA</h3>
+                <p class="service-desc">Implementamos soluciones de inteligencia artificial para automatizar tus procesos y multiplicar tu eficiencia.</p>
+              </div>
+              <div class="service-tags-container">
+                <span class="tags-label">CATEGORÍAS</span>
+                <div class="pills-row">
+                  <span class="service-tag">Chatbots</span>
+                  <span class="service-tag">Inmobiliarias</span>
+                  <span class="service-tag">Contabilidad</span>
+                </div>
+                <div class="pills-row">
+                  <span class="service-tag">Agente de voz</span>
+                  <span class="service-tag">Auto-Posts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- /.services-stack -->
+      </div> <!-- /.services-content-wrapper -->
+
+      <!-- ESPACIO DUMMY: Absorbe el scroll del morph para que GSAP no tenga que usar pin: true en la sección -->
+      <div class="morph-dummy-space" style="height: 200vh; width: 100%;"></div>
+
+    </section>
+
+    <!-- ======= SEC 6.5: DESCUBRE TRANSITION ======= -->
+    <section class="discover-section" id="descubre" style="background: #0b0b0b; padding: 4rem 5% 1rem 5%; position: relative; z-index: 10;">
+      <div class="discover-container" style="padding: 0; border: none;">
+        <h2 class="discover-title" style="margin:0; color: #ffffff;">Descubre.</h2>
+        <span class="discover-subtitle" style="color: #cccccc;">Nuestros proyectos</span>
+      </div>
+    </section>
+
+    <!-- ======= SEC 7: PORTAFOLIO ======= -->
+    <section class="portfolio-section" id="portafolio" style="background: #0b0b0b; padding: 0 5% 6rem 5%;">
+      <div class="portfolio-wrapper" style="background: #2a2a2a; border-radius: 40px; padding: 16px; display: flex; flex-direction: column; gap: 0.5rem; overflow: hidden; position: relative; z-index: 20; margin-top: 1rem;">
+        
+        <!-- Proyecto 01 -->
+        <div class="portfolio-project" data-project="01">
+          <div class="project-bg-wrap">
+            <img src="https://picsum.photos/seed/proj1/1600/1200" data-panel-id="idx-proj1-bg" alt="Proyecto 01" class="project-bg-img" loading="lazy" />
+          </div>
+          <div class="project-center-box">
+            <div class="project-frame-header">
+              <span class="project-tag">( SPARK ANALYTICS</span>
+              <div class="project-line"></div>
+              <span class="project-category">STRATEGY</span>
+              <div class="project-line"></div>
+              <span class="project-date">2025 )</span>
+            </div>
+            <div class="project-inner-img-wrap">
+              <img src="https://picsum.photos/seed/proj1/1600/1200" data-panel-id="idx-proj1-inner" alt="Spark Analytics" class="project-inner-img" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Proyecto 02 -->
+        <div class="portfolio-project" data-project="02">
+          <div class="project-bg-wrap">
+            <img src="https://picsum.photos/seed/proj2/1600/1200" data-panel-id="idx-proj2-bg" alt="Proyecto 02" class="project-bg-img" loading="lazy" />
+          </div>
+          <div class="project-center-box">
+            <div class="project-frame-header">
+              <span class="project-tag">( NEXUS MEDIA</span>
+              <div class="project-line"></div>
+              <span class="project-category">STRATEGY</span>
+              <div class="project-line"></div>
+              <span class="project-date">2025 )</span>
+            </div>
+            <div class="project-inner-img-wrap">
+              <img src="https://picsum.photos/seed/proj2/1600/1200" data-panel-id="idx-proj2-inner" alt="Nexus Media" class="project-inner-img" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Proyecto 03 -->
+        <div class="portfolio-project" data-project="03">
+          <div class="project-bg-wrap">
+            <img src="https://picsum.photos/seed/proj3/1600/1200" data-panel-id="idx-proj3-bg" alt="Proyecto 03" class="project-bg-img" loading="lazy" />
+          </div>
+          <div class="project-center-box">
+            <div class="project-frame-header">
+              <span class="project-tag">( VELO STUDIOS</span>
+              <div class="project-line"></div>
+              <span class="project-category">STRATEGY</span>
+              <div class="project-line"></div>
+              <span class="project-date">2024 )</span>
+            </div>
+            <div class="project-inner-img-wrap">
+              <img src="https://picsum.photos/seed/proj3/1600/1200" data-panel-id="idx-proj3-inner" alt="Velo Studios" class="project-inner-img" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Proyecto 04 -->
+        <div class="portfolio-project" data-project="04">
+          <div class="project-bg-wrap">
+            <img src="https://picsum.photos/seed/proj4/1600/1200" data-panel-id="idx-proj4-bg" alt="Proyecto 04" class="project-bg-img" loading="lazy" />
+          </div>
+          <div class="project-center-box">
+            <div class="project-frame-header">
+              <span class="project-tag">( PRISM BRAND</span>
+              <div class="project-line"></div>
+              <span class="project-category">STRATEGY</span>
+              <div class="project-line"></div>
+              <span class="project-date">2024 )</span>
+            </div>
+            <div class="project-inner-img-wrap">
+              <img src="https://picsum.photos/seed/proj4/1600/1200" data-panel-id="idx-proj4-inner" alt="Prism Brand" class="project-inner-img" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cursor Personalizado para el Portafolio -->
+    <div id="portfolioCursor" class="portfolio-cursor">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="7" y1="17" x2="17" y2="7"></line>
+        <polyline points="7 7 17 7 17 17"></polyline>
+      </svg>
+    </div>
+
+    <!-- ======= SEC 8: PHOTOREEL (CINEMÁTICA) ======= -->
+    <section class="cinematic-section" id="cinematico">
+      
+      <!-- Video principal que sufre la maleabilidad -->
+      <div class="cinematic-hero-wrap" id="cinematicHero">
+        <video data-panel-id="idx-cin-hero" class="cinematic-hero-video" src="https://videos.pexels.com/video-files/853889/853889-sd_640_360_25fps.mp4" autoplay loop muted playsinline></video>
+        
+        <!-- Botón Play circular en el centro -->
+        <div class="cinematic-play-btn" id="cinematicPlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon></svg>
+        </div>
+
+        <div class="cinematic-overlay">
+          <h2 class="showreel-text" id="showreelText">
+            <div class="char-wrap"><span>S</span></div>
+            <div class="char-wrap"><span>h</span></div>
+            <div class="char-wrap"><span>o</span></div>
+            <div class="char-wrap"><span>w</span></div>
+            <div class="char-wrap"><span>r</span></div>
+            <div class="char-wrap"><span>e</span></div>
+            <div class="char-wrap"><span>e</span></div>
+            <div class="char-wrap"><span>l</span></div>
+            <div class="char-wrap"><span>&nbsp;</span></div>
+            <div class="char-wrap"><span>2</span></div>
+            <div class="char-wrap"><span>6</span></div>
+            <div class="char-wrap"><span class="copy-sym">©</span></div>
+          </h2>
+        </div>
+      </div>
+
+      <!-- Mosaico de videos que aparece alrededor (8 celdas periféricas) - Optimizado para RAM -->
+      <div class="cinematic-grid" id="cinematicGrid">
+        <!-- Fila Superior -->
+        <div class="cin-grid-item cin-top-left" style="grid-column: 1 / 3; grid-row: 1;">
+          <video data-panel-id="idx-cin-grid-1" src="https://videos.pexels.com/video-files/853889/853889-sd_640_360_25fps.mp4" autoplay loop muted playsinline></video>
+        </div>
+        <div class="cin-grid-item cin-top-right" style="grid-column: 3 / 5; grid-row: 1;">
+          <video data-panel-id="idx-cin-grid-2" src="https://videos.pexels.com/video-files/853889/853889-sd_640_360_25fps.mp4" autoplay loop muted playsinline></video>
+        </div>
+        
+        <!-- Fila Media -->
+        <div class="cin-grid-item cin-mid-left" style="grid-column: 1; grid-row: 2;">
+          <video data-panel-id="idx-cin-grid-3" src="https://videos.pexels.com/video-files/853889/853889-sd_640_360_25fps.mp4" autoplay loop muted playsinline></video>
+        </div>
+        <div class="cin-grid-item cin-mid-right" style="grid-column: 4; grid-row: 2;">
+          <video data-panel-id="idx-cin-grid-4" src="https://videos.pexels.com/video-files/853889/853889-sd_640_360_25fps.mp4" autoplay loop muted playsinline></video>
+        </div>
+
+        <!-- Fila Inferior -->
+        <div class="cin-grid-item cin-bot-left" style="grid-column: 1 / 3; grid-row: 3;">
+          <video data-panel-id="idx-cin-grid-5" src="https://videos.pexels.com/video-files/853889/853889-sd_640_360_25fps.mp4" autoplay loop muted playsinline></video>
+        </div>
+        <div class="cin-grid-item cin-bot-right" style="grid-column: 3 / 5; grid-row: 3;">
+          <video data-panel-id="idx-cin-grid-6" src="https://videos.pexels.com/video-files/853889/853889-sd_640_360_25fps.mp4" autoplay loop muted playsinline></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SEC 9: DATA / ESTADÍSTICAS ======= -->
+    <section class="data-section" id="data">
+
+      <!-- Header centrado -->
+      <div class="data-header">
+        <p class="data-label">(Estadísticas)</p>
+        <h2 class="data-title">
+          <span class="data-title-brand">King Tomato</span> se respalda<br>en resultados.
+        </h2>
+        <p class="data-subtitle">Nuestro éxito se refleja en los números que logramos para nuestros clientes. Cada proyecto es diseñado con crecimiento medible desde el comienzo.</p>
+      </div>
+
+      <!-- 4 Hover Cards horizontales -->
+      <div class="data-cards-grid">
+
+        <!-- Card 1: Valor Generado -->
+        <div class="data-card-clip">
+        <div class="data-card" id="data-card-1">
+          <div class="data-card-inner">
+            <div class="data-card-front">
+              <div class="data-card-top">
+                <span class="data-card-title">Valor Generado</span>
+                <div class="data-card-dots">
+                  <span class="dot filled"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+              </div>
+              <div class="data-card-bottom">
+                <div class="data-card-metric">+$15 MDP</div>
+                <p class="data-card-desc">En ventas generadas para clientes</p>
+              </div>
+            </div>
+            <div class="data-card-back">
+              <p>Inversión enfocada al crecimiento de tu marca</p>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- Card 2: Marcas Atendidas -->
+        <div class="data-card-clip">
+        <div class="data-card" id="data-card-2">
+          <div class="data-card-inner">
+            <div class="data-card-front">
+              <div class="data-card-top">
+                <span class="data-card-title">Marcas Atendidas</span>
+                <div class="data-card-dots">
+                  <span class="dot filled"></span>
+                  <span class="dot filled"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+              </div>
+              <div class="data-card-bottom">
+                <div class="data-card-metric">+80</div>
+                <p class="data-card-desc">Marcas Atendidas</p>
+              </div>
+            </div>
+            <div class="data-card-back">
+              <p>Partners desde Inmobiliarias hasta sector salud.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- Card 3: Campañas -->
+        <div class="data-card-clip">
+        <div class="data-card" id="data-card-3">
+          <div class="data-card-inner">
+            <div class="data-card-front">
+              <div class="data-card-top">
+                <span class="data-card-title">Campañas</span>
+                <div class="data-card-dots">
+                  <span class="dot filled"></span>
+                  <span class="dot filled"></span>
+                  <span class="dot filled"></span>
+                  <span class="dot"></span>
+                </div>
+              </div>
+              <div class="data-card-bottom">
+                <div class="data-card-metric">+250</div>
+                <p class="data-card-desc">Campañas Ejecutadas</p>
+              </div>
+            </div>
+            <div class="data-card-back">
+              <p>Campañas realizadas para Meta Ads, Google Ads y Físicas.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- Card 4: Satisfacción -->
+        <div class="data-card-clip">
+        <div class="data-card" id="data-card-4">
+          <div class="data-card-inner">
+            <div class="data-card-front">
+              <div class="data-card-top">
+                <span class="data-card-title">Satisfacción</span>
+                <div class="data-card-dots">
+                  <span class="dot filled"></span>
+                  <span class="dot filled"></span>
+                  <span class="dot filled"></span>
+                  <span class="dot filled"></span>
+                </div>
+              </div>
+              <div class="data-card-bottom">
+                <div class="data-card-metric">+92%</div>
+                <p class="data-card-desc">Índice de satisfacción del cliente, fomento de relaciones a largo plazo y fidelización de clientes.</p>
+              </div>
+            </div>
+            <div class="data-card-back">
+              <p>Retención del cliente de 88%</p>
+            </div>
+          </div>
+        </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======= SEC 10: PARTNERS ======= -->
+    <section class="partners-section" id="partners">
+      <p class="partners-label">Marcas que confían en nosotros</p>
+      
+      <div class="partners-grid-container">
+        <!-- Box 1 -->
+        <div class="partner-box">
+          <div class="partner-inner">
+            <div class="partner-face partner-front">
+              <img src="Referencias/1. Impulsa.png" data-panel-id="partner-impulsa" alt="Impulsa" class="partner-logo">
+            </div>
+            <div class="partner-face partner-back">
+              <img src="Referencias/9. Punta Diamante.png" data-panel-id="partner-puntadiamante" alt="Punta Diamante" class="partner-logo">
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 2 -->
+        <div class="partner-box">
+          <div class="partner-inner">
+            <div class="partner-face partner-front">
+              <img src="Referencias/2. Perisur.png" data-panel-id="partner-perisur" alt="Perisur" class="partner-logo">
+            </div>
+            <div class="partner-face partner-back">
+              <img src="Referencias/10. Iconika.png" data-panel-id="partner-iconika" alt="Iconika" class="partner-logo">
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 3 -->
+        <div class="partner-box">
+          <div class="partner-inner">
+            <div class="partner-face partner-front">
+              <img src="Referencias/3. Nogal.png" data-panel-id="partner-nogal" alt="Nogal" class="partner-logo">
+            </div>
+            <div class="partner-face partner-back">
+              <img src="Referencias/11. Almarena.png" data-panel-id="partner-almarena" alt="Almarena" class="partner-logo">
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 4 -->
+        <div class="partner-box">
+          <div class="partner-inner">
+            <div class="partner-face partner-front">
+              <img src="Referencias/4. housesin.png" data-panel-id="partner-housesin" alt="Housesin" class="partner-logo">
+            </div>
+            <div class="partner-face partner-back">
+              <img src="Referencias/12. Sonterra.png" data-panel-id="partner-sonterra" alt="Sonterra" class="partner-logo">
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 5 -->
+        <div class="partner-box">
+          <div class="partner-inner">
+            <div class="partner-face partner-front">
+              <img src="Referencias/5. Ecoclimas.png" data-panel-id="partner-ecoclimas" alt="Ecoclimas" class="partner-logo">
+            </div>
+            <div class="partner-face partner-back">
+              <img src="Referencias/13. Villanova.png" data-panel-id="partner-villanova" alt="Villanova" class="partner-logo">
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 6 -->
+        <div class="partner-box">
+          <div class="partner-inner">
+            <div class="partner-face partner-front">
+              <img src="Referencias/6. Citicinemas.png" data-panel-id="partner-citicinemas" alt="Citicinemas" class="partner-logo">
+            </div>
+            <div class="partner-face partner-back">
+              <img src="Referencias/14. Montanesa.png" data-panel-id="partner-montanesa" alt="Montanesa" class="partner-logo">
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 7 -->
+        <div class="partner-box">
+          <div class="partner-inner">
+            <div class="partner-face partner-front">
+              <img src="Referencias/7. Chevron.png" data-panel-id="partner-chevron" alt="Chevron" class="partner-logo">
+            </div>
+            <div class="partner-face partner-back">
+              <img src="Referencias/15. Carena.png" data-panel-id="partner-carena" alt="Carena" class="partner-logo">
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 8 -->
+        <div class="partner-box">
+          <div class="partner-inner">
+            <div class="partner-face partner-front">
+              <img src="Referencias/8. Maja.png" data-panel-id="partner-maja" alt="Maja" class="partner-logo">
+            </div>
+            <div class="partner-face partner-back">
+              <img src="Referencias/16. Arboleda.png" data-panel-id="partner-arboleda" alt="Arboleda" class="partner-logo">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SEC 11: TESTIMONIALS ======= -->
+    <section class="testimonials-section" id="testimonios">
+      <div class="testi-title-clip">
+        <h2 class="testi-heading">
+          <span class="testi-char">T</span><span class="testi-char">E</span><span class="testi-char">S</span><span class="testi-char">T</span><span class="testi-char">I</span><span class="testi-char">M</span><span class="testi-char">O</span><span class="testi-char">N</span><span class="testi-char">I</span><span class="testi-char">O</span><span class="testi-char">S</span>
+        </h2>
+      </div>
+
+      <div class="testi-stack" id="testimonialsStack">
+        
+        <!-- Tarjeta 1 -->
+        <div class="testi-card" id="tc-1">
+          <div class="tc-top">
+            <img class="tc-company-logo" src="Referencias/1. Impulsa.png" data-panel-id="partner-impulsa" alt="Impulsa" />
+            <div class="tc-dots">
+              <span class="tc-dot active"></span>
+              <span class="tc-dot"></span>
+              <span class="tc-dot"></span>
+              <span class="tc-dot"></span>
+            </div>
+          </div>
+          <blockquote class="tc-quote">
+            "Su dedicación y constancia se mostraba en los resultados. Sentimos que teníamos un equipo interno trabajando para nosotros."
+          </blockquote>
+          <div class="tc-author">
+            <img class="tc-avatar" src="https://picsum.photos/seed/tc1/60/60" data-panel-id="idx-testi-1-avatar" alt="Laura Cisneros" />
+            <div class="tc-author-info">
+              <p class="tc-name">Laura Cisneros</p>
+              <p class="tc-role">Directora de Marketing, Impulsa</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div class="testi-card" id="tc-2">
+          <div class="tc-top">
+            <img class="tc-company-logo" src="Referencias/6. Citicinemas.png" data-panel-id="partner-citicinemas" alt="Citicinemas" />
+            <div class="tc-dots">
+              <span class="tc-dot"></span>
+              <span class="tc-dot active"></span>
+              <span class="tc-dot"></span>
+              <span class="tc-dot"></span>
+            </div>
+          </div>
+          <blockquote class="tc-quote">
+            "Nos dieron una presencia digital que antes no teníamos. Su enfoque creativo y estratégico superó todas nuestras expectativas."
+          </blockquote>
+          <div class="tc-author">
+            <img class="tc-avatar" src="https://picsum.photos/seed/tc2/60/60" data-panel-id="idx-testi-2-avatar" alt="Andrés Velázquez" />
+            <div class="tc-author-info">
+              <p class="tc-name">Andrés Velázquez</p>
+              <p class="tc-role">Gerente de Comunicación, Citicinemas</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3 -->
+        <div class="testi-card" id="tc-3">
+          <div class="tc-top">
+            <img class="tc-company-logo" src="Referencias/2. Perisur.png" data-panel-id="partner-perisur" alt="Perisur" />
+            <div class="tc-dots">
+              <span class="tc-dot"></span>
+              <span class="tc-dot"></span>
+              <span class="tc-dot active"></span>
+              <span class="tc-dot"></span>
+            </div>
+          </div>
+          <blockquote class="tc-quote">
+            "El equipo de King Tomato entiende perfectamente la experiencia que queremos transmitir. Su trabajo es impecable y muy profesional."
+          </blockquote>
+          <div class="tc-author">
+            <img class="tc-avatar" src="https://picsum.photos/seed/tc3/60/60" data-panel-id="idx-testi-3-avatar" alt="Valentina Torres" />
+            <div class="tc-author-info">
+              <p class="tc-name">Valentina Torres</p>
+              <p class="tc-role">Brand Manager, Perisur</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 4 -->
+        <div class="testi-card" id="tc-4">
+          <div class="tc-top">
+            <img class="tc-company-logo" src="Referencias/7. Chevron.png" data-panel-id="partner-chevron" alt="Chevron" />
+            <div class="tc-dots">
+              <span class="tc-dot"></span>
+              <span class="tc-dot"></span>
+              <span class="tc-dot"></span>
+              <span class="tc-dot active"></span>
+            </div>
+          </div>
+          <blockquote class="tc-quote">
+            "Profesionalismo total. Resultados medibles desde la semana uno. Es el tipo de agencia con la que quieres construir a largo plazo."
+          </blockquote>
+          <div class="tc-author">
+            <img class="tc-avatar" src="https://picsum.photos/seed/tc4/60/60" data-panel-id="idx-testi-4-avatar" alt="Miguel Ángel Ruiz" />
+            <div class="tc-author-info">
+              <p class="tc-name">Miguel Ángel Ruiz</p>
+              <p class="tc-role">Director General, Chevron MX</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-scroll-more">(Scroll for more)</div>
+    </section>
+
+    <!-- ======= SEC 12: CONOCE AL EQUIPO ======= -->
+    <section class="team-section" id="equipo">
+      
+      <!-- SUB-ZONA 1: Introducción -->
+      <div class="team-intro">
+        <span class="team-label">CONOCE AL EQUIPO</span>
+        <h2 class="team-subtitle">Juntos Creamos Excelencia</h2>
+        <p class="team-desc">
+          Juntos, creamos grandes cosas a través de la colaboración, la creatividad 
+          y la pasión, transformando cada idea en un diseño impactante y en historias 
+          memorables.
+        </p>
+      </div>
+
+      <!-- Icono rotatorio y Stack de fotos (Inician superpuestos) -->
+      <div class="team-spinner-wrapper">
+        <div class="team-spinner">
+          <img src="Recursos/Logo Verde.png" data-panel-id="logo-verde" alt="King Tomato" class="spinner-logo" />
+          <svg class="spinner-text" viewBox="0 0 200 200">
+            <defs>
+              <path id="circlePath" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0" />
+            </defs>
+            <text>
+              <textPath href="#circlePath" textLength="471.2" lengthAdjust="spacing">
+                King Tomato - King Tomato - King Tomato -&#160;
+              </textPath>
+            </text>
+          </svg>
+        </div>
+
+        <!-- Stack de 4 fotos (personas reales del equipo) -->
+        <div class="team-stack" id="teamStack">
+          <div class="team-photo" id="tp-1">
+            <img src="Referencias/Emmanuel.jpeg" data-panel-id="team-emmanuel" alt="Emmanuel" />
+          </div>
+          <div class="team-photo" id="tp-2">
+            <img src="Referencias/Xalli.png" data-panel-id="team-xalli" alt="Xalli" />
+          </div>
+          <div class="team-photo" id="tp-3">
+            <img src="Referencias/Alex.png" data-panel-id="team-alex" alt="Alex" />
+          </div>
+          <div class="team-photo" id="tp-4">
+            <img src="Referencias/Ricardo.jpeg" data-panel-id="team-ricardo" alt="Ricardo" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-ZONA 2: Texto de fondo gigante y Stack de fotos -->
+      <div class="team-photos-area">
+        <!-- Texto de fondo gigante (siempre presente, z-index bajo) -->
+        <div class="team-bg-text">
+          <span class="team-bg-line line-1">Nuestro equipo</span>
+          <span class="team-bg-line line-2">hace la</span>
+          <span class="team-bg-line line-3">diferencia</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SEC 13: PRICING ======= -->
+    <section class="pricing-section" id="pricing">
+
+      <!-- HEADER: Label + Títulos rotativos + Subtítulo -->
+      <div class="pricing-header">
+        <span class="pricing-label">(Pricing)</span>
+
+        <div class="pricing-titles-container">
+          <h2 class="pricing-rotating-title active" id="pricingTitle1">
+            <div class="p-char-wrap"><span>P</span></div><div class="p-char-wrap"><span>i</span></div><div class="p-char-wrap"><span>e</span></div><div class="p-char-wrap"><span>n</span></div><div class="p-char-wrap"><span>s</span></div><div class="p-char-wrap"><span>a</span></div><div class="p-char-wrap"><span>&nbsp;</span></div><div class="p-char-wrap"><span>e</span></div><div class="p-char-wrap"><span>n</span></div><div class="p-char-wrap"><span>&nbsp;</span></div><div class="p-char-wrap"><span>g</span></div><div class="p-char-wrap"><span>r</span></div><div class="p-char-wrap"><span>a</span></div><div class="p-char-wrap"><span>n</span></div><div class="p-char-wrap"><span>d</span></div><div class="p-char-wrap"><span>e</span></div><div class="p-char-wrap"><span>.</span></div>
+          </h2>
+          <h2 class="pricing-rotating-title" id="pricingTitle2">
+            <div class="p-char-wrap"><span>I</span></div><div class="p-char-wrap"><span>n</span></div><div class="p-char-wrap"><span>v</span></div><div class="p-char-wrap"><span>i</span></div><div class="p-char-wrap"><span>e</span></div><div class="p-char-wrap"><span>r</span></div><div class="p-char-wrap"><span>t</span></div><div class="p-char-wrap"><span>e</span></div><div class="p-char-wrap"><span>&nbsp;</span></div><div class="p-char-wrap"><span>b</span></div><div class="p-char-wrap"><span>i</span></div><div class="p-char-wrap"><span>e</span></div><div class="p-char-wrap"><span>n</span></div><div class="p-char-wrap"><span>.</span></div>
+          </h2>
+          <h2 class="pricing-rotating-title" id="pricingTitle3">
+            <div class="p-char-wrap"><span>P</span></div><div class="p-char-wrap"><span>a</span></div><div class="p-char-wrap"><span>g</span></div><div class="p-char-wrap"><span>a</span></div><div class="p-char-wrap"><span>&nbsp;</span></div><div class="p-char-wrap"><span>m</span></div><div class="p-char-wrap"><span>e</span></div><div class="p-char-wrap"><span>n</span></div><div class="p-char-wrap"><span>o</span></div><div class="p-char-wrap"><span>s</span></div><div class="p-char-wrap"><span>.</span></div>
+          </h2>
+        </div>
+
+        <p class="pricing-subtitle">Elige el mejor plan para tu visión.</p>
+      </div>
+
+      <!-- CONTENEDOR GRIS: 3 columnas (STARTER | PRO | Q&A) -->
+      <div class="pricing-container">
+
+        <!-- COLUMNA 1: STARTER -->
+        <div class="pricing-column">
+          <!-- Box 1: Info del plan -->
+          <div class="plan-box plan-info-box laser-box">
+            <div class="plan-header">
+              <div class="plan-logo-name">
+                <img src="Recursos/Logo Blanco.png" data-panel-id="logo-blanco" class="plan-logo" alt="Tomato King">
+                <span class="plan-name">STARTER</span>
+              </div>
+              <span class="plan-badge">Essential</span>
+            </div>
+            <div class="plan-desde">Desde</div>
+            <div class="plan-price">$8,000<span class="plan-currency">MXN</span><span class="plan-per">/paquete Essential</span></div>
+            <p class="plan-desc">Plan esencial de marketing digital diseñado para marcas que buscan dar sus primeros pasos con presencia e impacto real.</p>
+          </div>
+
+          <!-- Box 2: Botón CTA -->
+          <div class="plan-box plan-cta-box">
+            <a href="contacto.html" class="plan-cta-btn laser-btn" id="ctaStarter">
+              <span class="cta-char-wrap"><span>E</span></span><span class="cta-char-wrap"><span>m</span></span><span class="cta-char-wrap"><span>p</span></span><span class="cta-char-wrap"><span>i</span></span><span class="cta-char-wrap"><span>e</span></span><span class="cta-char-wrap"><span>z</span></span><span class="cta-char-wrap"><span>a</span></span><span class="cta-char-wrap"><span>&nbsp;</span></span><span class="cta-char-wrap"><span>a</span></span><span class="cta-char-wrap"><span>h</span></span><span class="cta-char-wrap"><span>o</span></span><span class="cta-char-wrap"><span>r</span></span><span class="cta-char-wrap"><span>a</span></span>
+            </a>
+          </div>
+
+          <!-- Box 3: Incluye -->
+          <div class="plan-box plan-features-box laser-box">
+            <p class="plan-features-title">Incluye:</p>
+            <ul class="plan-features-list">
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>Planificación</strong> de 2 semanas de contenido</span></li>
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>Gestión</strong> de redes sociales</span></li>
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>Diseño</strong> de contenido mensual</span></li>
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>3 Reels</strong> profesionales</span></li>
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>1 Reporte</strong> de resultados</span></li>
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>Soporte</strong> por correo</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- COLUMNA 2: PRO -->
+        <div class="pricing-column">
+          <!-- Box 1: Info del plan -->
+          <div class="plan-box plan-info-box laser-box">
+            <div class="plan-header">
+              <div class="plan-logo-name">
+                <img src="Recursos/Logo Verde.png" data-panel-id="logo-verde" class="plan-logo" alt="Tomato King Pro">
+                <span class="plan-name">PRO</span>
+              </div>
+              <span class="plan-badge plan-badge-pro">Advanced</span>
+            </div>
+            <div class="plan-desde">Desde</div>
+            <div class="plan-price">$16,000<span class="plan-currency">MXN</span><span class="plan-per">/paquete Pro</span></div>
+            <p class="plan-desc">Solución integral de producción audiovisual y marketing para marcas que buscan escalar y dominar su industria.</p>
+          </div>
+
+          <!-- Box 2: Botón CTA -->
+          <div class="plan-box plan-cta-box">
+            <a href="contacto.html" class="plan-cta-btn laser-btn" id="ctaPro">
+              <span class="cta-char-wrap"><span>E</span></span><span class="cta-char-wrap"><span>m</span></span><span class="cta-char-wrap"><span>p</span></span><span class="cta-char-wrap"><span>i</span></span><span class="cta-char-wrap"><span>e</span></span><span class="cta-char-wrap"><span>z</span></span><span class="cta-char-wrap"><span>a</span></span><span class="cta-char-wrap"><span>&nbsp;</span></span><span class="cta-char-wrap"><span>a</span></span><span class="cta-char-wrap"><span>h</span></span><span class="cta-char-wrap"><span>o</span></span><span class="cta-char-wrap"><span>r</span></span><span class="cta-char-wrap"><span>a</span></span>
+            </a>
+          </div>
+
+          <!-- Box 3: Incluye -->
+          <div class="plan-box plan-features-box laser-box">
+            <p class="plan-features-title">Incluye:</p>
+            <ul class="plan-features-list">
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>Planificación</strong> de 1 mes de contenido</span></li>
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>Video</strong> con dron profesional</span></li>
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>Manejo</strong> completo de redes <span style="color: #a0a0a0; font-weight: 700;">+ manual</span></span></li>
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>6+ Reels</strong> profesionales</span></li>
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>Reportes</strong> semanales</span></li>
+              <li><span class="check-bubble"><i class="fas fa-check"></i></span> <span><strong>Soporte</strong> prioritario 24/7</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- COLUMNA 3: Q&A -->
+        <div class="pricing-column pricing-faq-column">
+          <div class="faq-item-box" id="faq1">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
+              <span class="faq-question-text">1. ¿Cuánto tarda un proyecto?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-ans-1" hidden>
+              El tiempo varía según el alcance del proyecto. Un branding completo toma entre 2-4 semanas, un sitio web entre 3-6 semanas, y las campañas de marketing son continuas con resultados visibles desde el primer mes.
+            </div>
+          </div>
+          <div class="faq-item-box" id="faq2">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
+              <span class="faq-question-text">2. ¿Trabajan con contratos?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-ans-2" hidden>
+              Sí, todos nuestros proyectos están respaldados por un contrato de servicio que protege tanto al cliente como a nuestra agencia. Esto garantiza transparencia, plazos y entregables claros.
+            </div>
+          </div>
+          <div class="faq-item-box" id="faq3">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
+              <span class="faq-question-text">3. ¿Trabajan con marcas pequeñas?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-ans-3" hidden>
+              ¡Absolutamente! Algunas de nuestras historias de éxito más satisfactorias son de marcas que comenzaron desde cero. El potencial no depende del tamaño — depende de la visión.
+            </div>
+          </div>
+          <div class="faq-item-box" id="faq4">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
+              <span class="faq-question-text">4. ¿Tienen planes personalizados?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-ans-4" hidden>
+              Sí. Entendemos que cada marca es única. Contáctanos y diseñamos una propuesta 100% a la medida de tus necesidades, objetivos y presupuesto.
+            </div>
+          </div>
+          
+          <!-- FAQ Footer -->
+          <div class="faq-footer">
+            <div class="faq-footer-left">
+              <span class="faq-rhombus">✦</span>
+              <span>¿TODAVÍA TIENES DUDAS?</span>
+            </div>
+            <a href="contacto.html" class="faq-footer-right">
+              <span>CONTACTANOS</span>
+              <i class="fas fa-arrow-right" style="transform: rotate(-45deg);"></i>
+            </a>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SEC 14: CONTACTO ======= -->
+    <section class="contact-section" id="contacto">
+      <div class="contact-bg">
+        <img src="Recursos/Madera.jpg" data-panel-id="texture-madera" alt="" class="contact-bg-img" loading="lazy" aria-hidden="true" />
+        <div class="contact-bg-overlay"></div>
+      </div>
+      <div class="contact-content">
+        <div class="contact-left">
+          <span class="contact-label">King Tomato</span>
+          <h2 class="contact-title">¡TOMATE lo enserio!</h2>
+          <p class="contact-subtitle">Comparte con nosotros los detalles de tu proyecto, ya sea, MKT, web, o IA.</p>
+          <img src="Recursos/Logo Blanco.png" data-panel-id="logo-blanco" alt="King Tomato" class="contact-logo" />
+          <p class="contact-quote">"Tu visión es tu mayor activo: protégela, aliméntala y deja que crezca sin límites."</p>
+        </div>
+        <div class="contact-right">
+          <div class="contact-form-card">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="contactFirstName">NAME</label>
+                <div class="form-name-row">
+                  <input type="text" id="contactFirstName" name="nombre" class="form-input" placeholder="Nombre" required />
+                  <input type="text" id="contactLastName" name="apellido" class="form-input" placeholder="Apellido" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactEmail">EMAIL</label>
+                <input type="email" id="contactEmail" name="correo" class="form-input" placeholder="Tu Email" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactMessage">MESSAGE</label>
+                <textarea id="contactMessage" name="mensaje" class="form-input form-textarea" placeholder="¿Cómo te podemos ayudar?" rows="5" required></textarea>
+              </div>
+              <button type="submit" class="form-submit" id="formSubmit">
+                <span>CONTACTANOS</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+    <!-- ======= SEC 15: FOOTER (CON VELO) ======= -->
+    <div id="footer-veil-wrapper">
+      <footer class="footer" id="footer">
+        <!-- Marquee de fondo -->
+        <div class="footer-marquee-container">
+          <div class="footer-marquee">
+            <span class="marquee-text">KING TOMATO</span>
+            <img src="Recursos/Logo Blanco.png" data-panel-id="logo-blanco" alt="KT" class="marquee-logo" />
+            <span class="marquee-text">KING TOMATO</span>
+            <img src="Recursos/Logo Blanco.png" data-panel-id="logo-blanco" alt="KT" class="marquee-logo" />
+            <span class="marquee-text">KING TOMATO</span>
+          </div>
+        </div>
+
+        <div class="footer-top">
+          <!-- Izquierda -->
+          <div class="footer-left">
+            <div class="footer-socials">
+              <a href="#" class="footer-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="footer-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="footer-social" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="footer-copy">
+              <p>© 2026 King Tomato.</p>
+              <p>Desarrollado por King Tomato <img src="Recursos/Logo Blanco.png" data-panel-id="logo-blanco" class="footer-mini-logo" alt="kt" /></p>
+            </div>
+          </div>
+
+          <!-- Derecha -->
+          <div class="footer-right">
+            <div class="footer-links-col">
+              <span class="footer-links-title">Secciones</span>
+              <a href="index.html" class="footer-link">Inicio</a>
+              <a href="nosotros.html" class="footer-link">Nosotros</a>
+              <a href="portafolio.html" class="footer-link">Portafolio</a>
+              <a href="contacto.html" class="footer-link">Contacto</a>
+            </div>
+            <div class="footer-links-col footer-contact-col">
+              <span class="footer-links-title">Contacto</span>
+              <a href="mailto:hola@kingtomato.mx" class="footer-link" style="text-transform:none;">hola@kingtomato.mx</a>
+              <a href="aviso-de-privacidad.html" class="footer-link">Aviso de Privacidad</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+  <!-- ======= BOTTOM FLOATING NAVBAR ======= -->
+  <nav class="bottom-nav" id="bottomNav">
+    <a href="#inicio" class="bottom-nav-link">Inicio</a>
+    <a href="nosotros.html" class="bottom-nav-link">Nosotros</a>
+    <a href="#inicio" class="bottom-nav-logo" aria-label="Volver al inicio">
+      <img src="Recursos/Logo Verde.png" data-panel-id="logo-verde" alt="King Tomato" />
+    </a>
+    <a href="portafolio.html" class="bottom-nav-link">Portafolio</a>
+    <a href="contacto.html" class="bottom-nav-link">Contacto</a>
+  </nav>
+
+  </div> <!-- /page-wrapper -->
+
+  <!-- Curtain overlay — OUTSIDE page-wrapper for z-index independence -->
+  <div class="services-curtain" id="servicesCurtain">
+    <img src="https://picsum.photos/seed/marketing7/1600/900" data-panel-id="idx-service-curtain" alt="Marketing Curtain" class="services-curtain-img" id="servicesCurtainImg" />
+  </div>
+
+  <!-- ======= SCRIPTS ======= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <script src="assets/js/panel-inject.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
