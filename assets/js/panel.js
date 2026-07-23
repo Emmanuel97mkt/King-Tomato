@@ -213,7 +213,7 @@ let db;
 
 function initDB() {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 1);
+    const request = indexedDB.open(DB_NAME, 2);
     request.onerror = (e) => reject('IndexedDB error: ' + e.target.errorCode);
     request.onsuccess = (e) => {
       db = e.target.result;
