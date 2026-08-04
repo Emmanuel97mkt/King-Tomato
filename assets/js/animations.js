@@ -844,12 +844,12 @@ gsap.registerPlugin(ScrollTrigger);
         { x: "-35vw", y: isMobile ? "55vh" : "70vh" } 
       ];
     } else if (i === 1) {
-      // Xalli (Abajo Izquierda)
+      // Xalli (Abajo Centro)
       photoPath = [
         { x: "0vw", y: "0vh" }, 
         { x: "-30vw", y: "30vh" }, 
         { x: "-45vw", y: "75vh" }, 
-        { x: "-15vw", y: isMobile ? "105vh" : "120vh" } 
+        { x: "0vw", y: isMobile ? "105vh" : "120vh" } 
       ];
     } else {
       // Ricardo (Arriba Derecha)
