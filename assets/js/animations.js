@@ -829,7 +829,7 @@ gsap.registerPlugin(ScrollTrigger);
 
   photos.forEach((photo, i) => {
     let delay = i * 0.3; 
-    let finalRotation = [-15, -10, 10, 15][i];
+    let finalRotation = [-15, -10, 15][i];
     
     // Definimos la ruta exacta de cada foto basándonos en tu dibujo.
     // Todas siguen la misma línea amarilla de la 'U', pero cada una frena en su estación.
@@ -850,15 +850,6 @@ gsap.registerPlugin(ScrollTrigger);
         { x: "-30vw", y: "30vh" }, 
         { x: "-45vw", y: "75vh" }, 
         { x: "-15vw", y: isMobile ? "105vh" : "120vh" } 
-      ];
-    } else if (i === 2) {
-      // Alex (Abajo Derecha)
-      photoPath = [
-        { x: "0vw", y: "0vh" }, 
-        { x: "-30vw", y: "30vh" }, 
-        { x: "-45vw", y: "75vh" }, 
-        { x: "-15vw", y: "145vh" }, 
-        { x: "15vw", y: isMobile ? "105vh" : "120vh" }   
       ];
     } else {
       // Ricardo (Arriba Derecha)

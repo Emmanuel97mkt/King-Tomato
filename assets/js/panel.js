@@ -40,7 +40,6 @@ const IMAGE_REGISTRY = [
         items: [
           { id: 'team-emmanuel', label: 'Emmanuel Moreno', defaultSrc: 'Referencias/Emmanuel.jpeg', type: 'img' },
           { id: 'team-xalli', label: 'Xalli Moreno', defaultSrc: 'Referencias/Xalli.png', type: 'img' },
-          { id: 'team-alex', label: 'Alex Tyler', defaultSrc: 'Referencias/Alex.png', type: 'img' },
           { id: 'team-ricardo', label: 'Ricardo Rodriguez', defaultSrc: 'Referencias/Ricardo.jpeg', type: 'img' },
         ]
       },

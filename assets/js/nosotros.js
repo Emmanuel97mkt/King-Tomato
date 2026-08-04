@@ -380,12 +380,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const isMobile = window.innerWidth <= 768;
 
       // Mobile-only position overrides for aesthetic scatter
-      // i=0 Alex: higher up | i=1 Xalli: unchanged | i=2 Ricardo: lower | i=3 Emmanuel: unchanged
+      // i=0 Xalli: top-center | i=1 Ricardo: bottom-left | i=2 Emmanuel: bottom-right
       const mobileOverrides = [
-        { x: '-32vw', y: '-28vh' }, // Alex — more up to clear center text
-        { x:  '32vw', y: '-10vh' }, // Xalli — stays exactly as is
-        { x: '-18vw', y:  '42vh' }, // Ricardo — a bit lower than Emmanuel
-        { x:  '18vw', y:  '30vh' }, // Emmanuel — unchanged
+        { x:   '0vw', y: '-22vh' }, // Xalli — top center
+        { x: '-26vw', y:  '34vh' }, // Ricardo — bottom-left
+        { x:  '26vw', y:  '34vh' }, // Emmanuel — bottom-right
       ];
 
       let finalX, finalY;
