@@ -1,5 +1,6 @@
 {
-  "dependencies": {
-    "jsdom": "^29.1.1"
-  }
+  "name": "king-tomato",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
 }
