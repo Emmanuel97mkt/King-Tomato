@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /paneldegestion.html
+Disallow: /Referencias/
+Disallow: /node_modules/
+
+Sitemap: https://kingtomato.com.mx/sitemap.xml

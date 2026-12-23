@@ -24,7 +24,19 @@ http.createServer((req, res) => {
   const enviar = (f, code) => {
     const tipo = TIPOS[path.extname(f).toLowerCase()] || "application/octet-stream";
     const st = fs.statSync(f);
-    res.writeHead(code, Object.assign({ "Content-Type": tipo, "Content-Length": st.size, "Cache-Control": tipo.startsWith("text/html") ? "public, max-age=0, must-revalidate" : "public, max-age=604800" }, SEG));
+    const cab = Object.assign({ "Content-Type": tipo, "Content-Length": st.size, "Accept-Ranges": "bytes", "Cache-Control": tipo.startsWith("text/html") ? "public, max-age=0, must-revalidate" : "public, max-age=604800" }, SEG);
+    // Safari (iPhone) solo reproduce video si el servidor entrega el archivo por partes
+    const r = code === 200 && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+    if (r && (r[1] || r[2])) {
+      const ini = r[1] ? +r[1] : Math.max(0, st.size - +r[2]);
+      const fin = r[1] && r[2] ? Math.min(+r[2], st.size - 1) : st.size - 1;
+      if (ini > fin) { res.writeHead(416, { "Content-Range": "bytes */" + st.size }); return res.end(); }
+      cab["Content-Length"] = fin - ini + 1; cab["Content-Range"] = "bytes " + ini + "-" + fin + "/" + st.size;
+      res.writeHead(206, cab);
+      if (req.method === "HEAD") return res.end();
+      return fs.createReadStream(f, { start: ini, end: fin }).pipe(res);
+    }
+    res.writeHead(code, cab);
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(f).pipe(res);
   };

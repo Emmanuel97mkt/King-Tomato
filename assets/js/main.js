@@ -195,26 +195,7 @@ lenis.on('scroll', ({ scroll }) => {
 })();
 
 /* ─── Contact Form ─── */
-(function initContactForm() {
-  const form   = document.getElementById('contactForm');
-  const submit = document.getElementById('formSubmit');
-  if (!form || !submit) return;
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    submit.innerHTML = '<span>ENVIANDO...</span>';
-    submit.disabled = true;
-
-    setTimeout(() => {
-      submit.innerHTML = '<span>¡MENSAJE ENVIADO!</span>';
-      form.reset();
-      setTimeout(() => {
-        submit.innerHTML = '<span>CONTACTANOS</span>';
-        submit.disabled = false;
-      }, 3000);
-    }, 1500);
-  });
-})();
+/* El envío real vive en assets/js/form-handler.js (FormSubmit + respaldo por correo). */
 
 /* ─── Smooth anchor scroll (override native) ─── */
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
