@@ -6,7 +6,8 @@ const EN_RAILWAY = !!ENV.RAILWAY_ENVIRONMENT, CARPETA = ENV.RAILWAY_VOLUME_MOUNT
 const URL_SITIO = ENV.URL_SITIO || "https://kingtomato.com.mx";
 const REMITE = ENV.ACADEMIA_REMITE || "Academia King Tomato <academia@kingtomato.com.mx>";
 const ADMINS = String(ENV.ACADEMIA_ADMINS || "").toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
-const RUTAS = ["raices", "impulso", "chispa"], HORAS = ["manana", "tarde", "noche"], LECCIONES = 11;
+const RUTAS = ["raices", "impulso", "chispa"], MINUTOS = [5, 10, 20, 40], LECCIONES = 11;
+const plan = b => RUTAS.includes(b.ruta) && MINUTOS.includes(b.minutos) && [0, 1, 2].includes(b.meta);
 const MIN = 60e3, DIA = 864e5;
 
 let db = null;
@@ -16,7 +17,7 @@ try {
     const { DatabaseSync } = require("node:sqlite");
     db = new DatabaseSync(path.join(CARPETA, "academia.db"));
     db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
-      CREATE TABLE IF NOT EXISTS alumnos(id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, correo TEXT NOT NULL UNIQUE, whatsapp TEXT, ruta TEXT NOT NULL, hora TEXT NOT NULL, estado TEXT NOT NULL, avisos INTEGER NOT NULL, alta INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS alumnos(id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, correo TEXT NOT NULL UNIQUE, whatsapp TEXT, ruta TEXT NOT NULL, minutos INTEGER NOT NULL, meta INTEGER NOT NULL, estado TEXT NOT NULL, avisos INTEGER NOT NULL, alta INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS enlaces(hash TEXT PRIMARY KEY, alumno INTEGER NOT NULL REFERENCES alumnos(id) ON DELETE CASCADE, expira INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS sesiones(hash TEXT PRIMARY KEY, alumno INTEGER NOT NULL REFERENCES alumnos(id) ON DELETE CASCADE, expira INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS avance(alumno INTEGER NOT NULL REFERENCES alumnos(id) ON DELETE CASCADE, leccion INTEGER NOT NULL, dia TEXT NOT NULL, cara INTEGER, PRIMARY KEY(alumno, leccion));`);
@@ -66,7 +67,7 @@ const esAdmin = a => !!a && ADMINS.includes(a.correo);
 
 function ficha(a) {
   const av = q("SELECT leccion, dia, cara FROM avance WHERE alumno=? ORDER BY leccion", a.id);
-  return { nombre: a.nombre, ruta: a.ruta, hora: a.hora, hechas: av.map(x => x.leccion), racha: racha(av.map(x => x.dia)), hoy: av.some(x => x.dia === hoy()), admin: esAdmin(a) };
+  return { nombre: a.nombre, ruta: a.ruta, minutos: a.minutos, meta: a.meta, hechas: av.map(x => x.leccion), racha: racha(av.map(x => x.dia)), hoy: av.filter(x => x.dia === hoy()).map(x => x.leccion), admin: esAdmin(a) };
 }
 
 module.exports = async function academia(req, res, ruta, SEG) {
@@ -79,7 +80,7 @@ module.exports = async function academia(req, res, ruta, SEG) {
       if (que === "yo") return a ? di(200, ficha(a)) : di(401, { error: "Entra con tu correo." });
       if (que === "panel" && esAdmin(a)) {
         const av = q("SELECT alumno, leccion, dia, cara FROM avance");
-        return di(200, { alumnos: q("SELECT id,nombre,correo,whatsapp,ruta,hora,estado,alta FROM alumnos ORDER BY alta DESC").map(x => { const m = av.filter(v => v.alumno === x.id); return Object.assign({}, x, { hechas: m.length, racha: racha(m.map(v => v.dia)), ultima: m.map(v => v.dia).sort().pop() || "" }); }), caras: av.map(v => [v.leccion, v.cara]) });
+        return di(200, { alumnos: q("SELECT id,nombre,correo,whatsapp,ruta,minutos,meta,estado,alta FROM alumnos ORDER BY alta DESC").map(x => { const m = av.filter(v => v.alumno === x.id); return Object.assign({}, x, { hechas: m.length, racha: racha(m.map(v => v.dia)), ultima: m.map(v => v.dia).sort().pop() || "" }); }), caras: av.map(v => [v.leccion, v.cara]) });
       }
       return di(que === "panel" ? 403 : 404, { error: "Sin acceso." });
     }
@@ -95,11 +96,11 @@ module.exports = async function academia(req, res, ruta, SEG) {
       if (nombre.length < 2) return di(400, { error: "Escribe tu nombre." });
       if (!/^[^\s@"<>]+@[^\s@"<>]+\.[a-z]{2,}$/.test(mail)) return di(400, { error: "Revisa tu correo, parece que le falta algo." });
       if (wa && wa.length < 10) return di(400, { error: "Tu WhatsApp lleva 10 números." });
-      if (!RUTAS.includes(b.ruta) || !HORAS.includes(b.hora)) return di(400, { error: "Elige tu camino y tu hora." });
+      if (!plan(b)) return di(400, { error: "Elige tu camino, tu meta y tus minutos." });
       if (b.acepta !== true) return di(400, { error: "Acepta el aviso de privacidad para continuar." });
       const entra = ENV.ACADEMIA_ABIERTA === "si" || ADMINS.includes(mail) || (!!ENV.ACADEMIA_CODIGO && String(b.codigo || "").trim().toLowerCase() === ENV.ACADEMIA_CODIGO.toLowerCase());
       let a = uno("SELECT * FROM alumnos WHERE correo=?", mail);
-      if (!a) { run("INSERT INTO alumnos(nombre,correo,whatsapp,ruta,hora,estado,avisos,alta) VALUES(?,?,?,?,?,?,?,?)", nombre, mail, wa, b.ruta, b.hora, entra ? "activo" : "espera", b.avisos === true ? 1 : 0, Date.now()); a = uno("SELECT * FROM alumnos WHERE correo=?", mail); }
+      if (!a) { run("INSERT INTO alumnos(nombre,correo,whatsapp,ruta,minutos,meta,estado,avisos,alta) VALUES(?,?,?,?,?,?,?,?,?)", nombre, mail, wa, b.ruta, b.minutos, b.meta, entra ? "activo" : "espera", b.avisos === true ? 1 : 0, Date.now()); a = uno("SELECT * FROM alumnos WHERE correo=?", mail); }
       else if (entra && a.estado === "espera") { run("UPDATE alumnos SET estado='activo' WHERE id=?", a.id); a.estado = "activo"; }
       // La respuesta depende solo de lo enviado, así no revela si un correo ya existía
       if (a.estado === "activo" && !tope("c" + mail, 4, 60 * MIN) && !(await mandarEnlace(a)) && entra) return di(502, { error: "Tu registro quedó listo, pero el correo tardó. Intenta entrar en unos minutos." });
@@ -125,7 +126,7 @@ module.exports = async function academia(req, res, ruta, SEG) {
       if (!Number.isInteger(n) || n < 1 || n > LECCIONES || n > max) return di(400, { error: "Termina primero la lección anterior." });
       run("INSERT INTO avance VALUES(?,?,?,?) ON CONFLICT(alumno,leccion) DO UPDATE SET cara=excluded.cara", a.id, n, hoy(), cara); return di(200, ficha(a));
     }
-    if (que === "ruta" && RUTAS.includes(b.ruta)) { run("UPDATE alumnos SET ruta=? WHERE id=?", b.ruta, a.id); return di(200, ficha(uno("SELECT * FROM alumnos WHERE id=?", a.id))); }
+    if (que === "plan" && plan(b)) { run("UPDATE alumnos SET ruta=?, minutos=?, meta=? WHERE id=?", b.ruta, b.minutos, b.meta, a.id); return di(200, ficha(uno("SELECT * FROM alumnos WHERE id=?", a.id))); }
     if (que === "salir") { run("DELETE FROM sesiones WHERE hash=?", huella(galleta(req))); return di(200, { ok: true }, { "Set-Cookie": "academia=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0" }); }
     if (que === "borrar" && b.confirmo === true) { run("DELETE FROM alumnos WHERE id=?", a.id); return di(200, { ok: true }, { "Set-Cookie": "academia=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0" }); }
     if (que === "activar" && esAdmin(a)) { const x = uno("SELECT * FROM alumnos WHERE id=?", Number(b.id) || 0); if (!x) return di(404, { error: "No está ese alumno." }); run("UPDATE alumnos SET estado='activo' WHERE id=?", x.id); return di(200, { ok: await mandarEnlace(x) }); }
