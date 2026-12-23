@@ -19,6 +19,16 @@ async function api(que, datos) {
   const r = await fetch("/api/academia/" + que, datos ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) } : {});
   const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.error || "Intenta de nuevo en un momento."); e.code = r.status; throw e; } return j;
 }
+const quieto = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+// Pasa solo por las opciones mientras la sección está a la vista. Si la persona elige una, le da tiempo de verla y después sigue.
+function rondas(caja, botones, seg, cambia, lista = () => true) {
+  const g = botones[0].parentElement, p = g.parentElement.querySelector(".pq"); let vista = false, t = 0;
+  const pon = (b, s) => { clearTimeout(t); g.style.setProperty("--s", s + "s"); botones.forEach(x => x.classList.remove("va")); if (!vista || quieto()) return; void b.offsetWidth; b.classList.add("va"); t = setTimeout(sigue, s * 1000); };
+  const act = () => botones.find(x => x.getAttribute("aria-pressed") === "true");
+  const sigue = () => { if (!g.isConnected) return; const b = botones[(botones.indexOf(act()) + 1) % botones.length]; if (!lista(b)) return void (t = setTimeout(sigue, 700)); p.setAttribute("aria-live", "off"); cambia(b); pon(b, seg); };
+  botones.forEach(b => b.addEventListener("click", () => { p.setAttribute("aria-live", "polite"); cambia(b); pon(b, seg * 2.5); }));
+  new IntersectionObserver(e => { const v = e[e.length - 1].isIntersecting; if (v === vista) return; vista = v; pon(act(), seg); }, { threshold: .35 }).observe(caja);
+}
 const ir = h => { if (location.hash === "#" + h) ruta(); else location.hash = h; };
 const pinta = (h, foco = true) => { app.innerHTML = h; scrollTo(0, 0); const t = $("h1"); if (foco && t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } };
 const error = e => { const b = $(".er"); if (b) { b.textContent = e.message; b.scrollIntoView({ block: "center" }); } };
@@ -38,7 +48,7 @@ const prox = () => `<div class="pv"><article class="pa op"><div class="dash" ari
   <div class="pt"><span class="b">Próximamente</span><h3>Operación pro</h3><p>Llegas con tus archivos y sales con el tablero que tu área revisa cada semana.</p></div></article>
   <article class="pa ed"><video class="lazy" data-src="${B}pro.mp4" poster="${B}pro.webp" muted loop playsinline preload="none" aria-label="Trabajos reales editados por Emmanuel"></video><div class="pt"><span class="b">Próximamente</span><h3>Edición pro</h3><p>El mismo proceso con el que edito para mis clientes, de la primera toma a la campaña completa.</p></div></article></div>`;
 // Los videos se cargan y corren solo cuando están a la vista
-const quieto = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+
 const mira = () => { const o = new IntersectionObserver(es => es.forEach(({ target: t, isIntersecting: v }) => { if (!v) return t.pause(); if (!t.getAttribute("src")) t.src = t.dataset.src; if (!quieto()) t.play().catch(() => {}); }), { rootMargin: "200px 0px" }); $$("video.lazy").forEach(v => o.observe(v)); };
 // Casos operativos del inicio: cada hoja calcula sus resultados con los datos que muestra
 const pes = n => "$" + Math.round(n).toLocaleString("es-MX"), pct = n => (n > 0 ? "+" : "") + Math.round(n * 100) + "%";
@@ -60,15 +70,15 @@ function hoja(i) {
 function inicio() {
   const cta = cerrada ? ["#pronto", "Abre muy pronto"] : yo ? ["#camino", "Seguir mi curso"] : ["#registro", inv ? "Activar mi cupón" : "Registrarme"];
   const lista = () => NIV.map((nv, v) => `<li class="nv"><h3>${nv}</h3><ol>${N.slice(v * 4, v * 4 + 4).map((l, k) => `<li style="--n:${v * 4 + k}"><span class="b">${num(v * 4 + k + 1)}</span>${l.g[tab]}</li>`).join("")}</ol></li>`).join("");
-  const CV = [["original", "Original", "Así salió del dron, con el día nublado y los colores apagados."], ["color", "Color", "“Aclara las sombras, da vida a los verdes y a las flores, y conserva el cielo natural.”"], ["subtitulos", "Subtítulos", "“Pon subtítulos amarillos con contorno negro, máximo dos palabras a la vez.”"], ["vertical", "Vertical", "“Dame la versión 9:16 para historias, con los subtítulos en zona segura.”"]];
+  const CV = [["original", "Original", "Así salió del dron, con el día nublado y los colores apagados."], ["color", "Color", "“Aclara las sombras, da vida a los verdes y a las flores, y conserva el cielo natural.”"], ["subtitulos", "Subtítulos", "“Pon subtítulos amarillos con contorno negro, máximo dos palabras a la vez.”"]];
   const mx = n => "$" + Math.round(n).toLocaleString("es-MX");
   const V = [["Ene", 48200], ["Feb", 51900], ["Mar", 47300], ["Abr", 58600], ["May", 63100], ["Jun", 71400]], tot = V.reduce((a, v) => a + v[1], 0), cre = Math.round((V[5][1] / V[0][1] - 1) * 100);
   const Q = [["Menú de 3 tiempos", 60, 280], ["Meseros", 3, 850], ["Mobiliario", 1, 4500]], sub = Q.reduce((a, x) => a + x[1] * x[2], 0);
-  pinta(`<header class="he">${nav(`<a href="https://kingtomato.com.mx/">King Tomato</a>${yo ? `<a href="#camino">Mi curso</a>` : cerrada ? "" : `<a href="#entrar">Entrar</a><a class="nb" href="#registro">Registrarme</a>`}`)}
+  pinta(`<header class="he"><nav class="w b in"><a class="lg" href="https://kingtomato.com.mx/" aria-label="Ir a la página de King Tomato">${TOM}<span>King Tomato</span></a><div class="r">${yo ? `<a class="nb" href="#camino">Mi curso</a>` : `<a href="#entrar">Entrar</a><a class="nb" href="#registro">Registrarme</a>`}<button class="mn" aria-expanded="false" aria-controls="menu" aria-label="Menú"><i></i><i></i></button></div><div class="mu" id="menu" hidden>${[["k1", "Fotos con IA"], ["k2", "Reportes"], ["k5", "Excel"], ["k3", "Cotizaciones"], ["k4", "Video"], ["rs", "Los 12 proyectos"], ["px", "Próximos cursos"]].map(([c, t]) => `<button data-ir="${c}">${t}</button>`).join("")}</div></nav>
   <div class="cu w"><h1><span>thinKING</span>${capsula(nuevo.minutos)}<span class="n2">con <span style="color:var(--teal)">IA</span></span></h1></div>
   <div class="w"><div class="ab"><p>12 proyectos reales de tu trabajo con Emmanuel Moreno: Excel, reportes, ventas, propuestas, foto y video. ${inv ? `<b>Tu cupón cubre los $${PRECIO}.</b>` : `<b>$${PRECIO} MXN.</b>`}</p><div class="fe" aria-live="polite"><span class="b">Tú eliges: <span id="mi"></span></span><b id="fe"></b></div><a class="bt" href="${cta[0]}">${cta[1]}</a></div></div></header>
-  <section class="k1"><div class="fz" id="fz">${["original", "quitar", "agregar", "vertical"].map((k, n) => `<img src="${B}sala-${k}.webp" data-k="${k}" class="${n ? "" : "on"}" alt="${["Sala original", "La misma sala, sin cuadros ni objetos", "La misma sala al atardecer, con un perro y un olivo", "La misma sala en formato vertical"][n]}">`).join("")}</div>
-  <div class="w kx"><h2>Una foto. Las versiones que necesites.</h2><div><div class="tb b" role="group" aria-label="Versiones de la foto">${[["original", "Original"], ["quitar", "Quitar"], ["agregar", "Agregar"], ["vertical", "Vertical"]].map(([k, t], n) => `<button data-f="${k}" aria-pressed="${!n}">${t}</button>`).join("")}</div><p class="pq" id="pq" aria-live="polite"></p></div></div></section>
+  <section class="k1"><div class="fz" id="fz">${["original", "quitar", "agregar"].map((k, n) => `<img src="${B}sala-${k}.webp" data-k="${k}" class="${n ? "" : "on"}" alt="${["Sala original", "La misma sala, sin cuadros ni objetos", "La misma sala al atardecer, con un perro y un olivo"][n]}">`).join("")}</div>
+  <div class="w kx"><h2>Una foto. Las versiones que necesites.</h2><div><div class="tb b" role="group" aria-label="Versiones de la foto">${[["original", "Original"], ["quitar", "Quitar"], ["agregar", "Agregar"]].map(([k, t], n) => `<button data-f="${k}" aria-pressed="${!n}">${t}</button>`).join("")}</div><p class="pq" id="pq" aria-live="polite"></p></div></div></section>
   <section class="k2"><div class="w"><div class="kh"><h2>De una tabla a un reporte ejecutivo</h2><p>Subes tus datos y pides la conclusión, las gráficas y qué hacer después.</p></div>
   <div class="ad"><div class="cr2"><span class="b">Lo que tienes</span><pre>${V.map(v => v[0].toLowerCase() + "   " + v[1]).join("\n")}</pre></div>
   <div class="rp2"><span class="b">Lo que entregas</span><h3>Junio vendió ${cre}% más que enero</h3><div class="bars" role="img" aria-label="Ventas por mes: ${V.map(v => v[0] + " " + mx(v[1])).join(", ")}">${V.map((v, n) => `<div><span>${mx(v[1] / 1000)}k</span><i style="height:calc((100% - 66px)*${(v[1] / 71400).toFixed(3)})"${n === 5 ? ' class="on"' : ""}></i><span>${v[0]}</span></div>`).join("")}</div><div class="kp"><div><b>${mx(tot)}</b><span>en 6 meses</span></div><div><b>${mx(tot / 6)}</b><span>promedio mensual</span></div></div><p><b>Qué sigue:</b> marzo fue el único mes a la baja. Revisa qué cambió en abril y repítelo.</p></div></div></div></section>
@@ -84,14 +94,21 @@ function inicio() {
   <section class="em"><div class="tx"><h2>Lo enseña quien lo usa para trabajar</h2><p>King Tomato hace campañas, fotos y videos para marcas reales, con IA en el proceso y criterio humano en cada decisión. Emmanuel Moreno abre y cierra cada nivel en video contigo.</p></div><video id="rl" src="${B}reel.mp4" poster="${B}reel.webp" muted loop playsinline preload="none" aria-label="Trabajos de King Tomato para distintas marcas"></video></section>
   <section class="px"><div class="w kh"><h2>Esto apenas empieza</h2><p>Preparo dos cursos avanzados, conmigo mucho más presente y con tu trabajo sobre la mesa. La primera generación de thinKING decide cuál abre primero.</p></div>${prox()}</section>
   <section class="ce"><div class="w g"><div><h2>Tu nombre va aquí</h2><p class="t">Termina los 12 proyectos, gana tu corona y llévate tu reconocimiento y un portafolio para enseñar.</p><a class="bt m" href="${cta[0]}">${cta[1]}</a></div>${diploma("Tu nombre", "")}</div><div class="gi" aria-hidden="true">KING TOMATO</div><div class="w pi"><span>© 2026 King Tomato Marketing, Guadalajara</span><a href="${DOM}/aviso-de-privacidad">Aviso de privacidad</a></div></section>`, false);
+  const mb = $(".mn"), mu = $("#menu"), menu = v => { mu.hidden = !v; mb.setAttribute("aria-expanded", v); };
+  mb.addEventListener("click", () => menu(mu.hidden));
+  $("nav.in").addEventListener("keydown", e => { if (e.key === "Escape" && !mu.hidden) { menu(false); mb.focus(); } });
+  app.onclick = e => { if (!mu.hidden && !e.target.closest("nav.in")) menu(false); };
+  $$("[data-ir]").forEach(b => b.addEventListener("click", () => { menu(false); $("." + b.dataset.ir).scrollIntoView({ behavior: quieto() ? "auto" : "smooth" }); }));
   const f = () => { $("#mi").textContent = nuevo.minutos + " minutos al día"; $("#fe").textContent = RIT[nuevo.minutos]; }; f(); mueve(f);
-  const PQ = { original: "Esta es la foto original. Toca las otras opciones para ver qué hizo la IA y cómo se lo pedimos.", quitar: "“Quita los cuadros, los cojines y todo lo que está sobre la mesa. Conserva la sala igual.”", agregar: "“Agrega un golden retriever en el tapete, un olivo junto a la cortina y luz de atardecer. Cambia los cojines naranjas a verde.”", vertical: "“Extiende la foto a formato vertical 9:16 para historias. Continúa la pared, el techo y el piso.”" };
+  const PQ = { original: "Esta es la foto original. Mira qué hizo la IA con cada instrucción que le dimos.", quitar: "“Quita los cuadros, los cojines y todo lo que está sobre la mesa. Conserva la sala igual.”", agregar: "“Agrega un golden retriever en el tapete, un olivo junto a la cortina y luz de atardecer. Cambia los cojines naranjas a verde.”" };
   const foto = k => { $("#pq").textContent = PQ[k]; $$("[data-f]").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === k)); $$("#fz img").forEach(x => x.classList.toggle("on", x.dataset.k === k)); }; foto("original");
-  $$("[data-f]").forEach(b => b.addEventListener("click", () => foto(b.dataset.f)));
+  rondas($("#fz"), $$("[data-f]"), 4.5, b => foto(b.dataset.f));
   const toma = k => { $("#pv").textContent = CV.find(c => c[0] === k)[2]; $$("[data-v]").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === k)); const de = $("#vz .on"), a = $(`#vz [data-k=${k}]`); if (!a.getAttribute("src")) a.src = `${B}video-${k}.mp4`; const pon = () => { if (a.dataset.k !== $("[data-v][aria-pressed=true]")?.dataset.v) return; $$("#vz video").forEach(x => { x.classList.toggle("on", x === a); if (x !== a) x.pause(); }); }; if (a === de) return; if (de.currentTime && a.readyState) a.currentTime = de.currentTime; a.play().then(pon, pon); };
   mira();
   $$("[data-q]").forEach(b => b.addEventListener("click", () => { $$("[data-q]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#ho").innerHTML = hoja(+b.dataset.q); }));
-  $("#pv").textContent = CV[0][2]; $$("[data-v]").forEach(b => b.addEventListener("click", () => toma(b.dataset.v)));
+  $("#pv").textContent = CV[0][2]; 
+  // El siguiente video se prepara antes de cambiar, para que nunca se vea un corte
+  rondas($("#vz"), $$("[data-v]"), 6.5, b => toma(b.dataset.v), b => { const x = $(`#vz [data-k=${b.dataset.v}]`); if (!x.getAttribute("src")) { x.preload = "auto"; x.src = `${B}video-${x.dataset.k}.mp4`; } return x.readyState > 2; });
   // Los videos se cargan y corren solo cuando están a la vista
   const ver = new IntersectionObserver(es => es.forEach(({ target: t, isIntersecting: v }) => { const x = t.id === "vz" ? t.querySelector(".on") : t; if (!v) return t.id === "vz" ? t.querySelectorAll("video").forEach(y => y.pause()) : x.pause(); if (!x.getAttribute("src")) x.src = `${B}video-${x.dataset.k}.mp4`; if (!matchMedia("(prefers-reduced-motion:reduce)").matches) x.play().catch(() => {}); }), { rootMargin: "200px 0px" }); ver.observe($("#vz")); ver.observe($("#rl"));
   $$("[data-t]").forEach(b => b.addEventListener("click", () => { tab = nuevo.ruta = b.dataset.t; $$("[data-t]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#li").innerHTML = lista(); }));
@@ -232,7 +249,7 @@ let ult = null;
 async function ruta() {
   const h = location.hash.slice(1), m = /^leccion-(\d+)$/.exec(h), w = /^video-(\d)$/.exec(h), iv = /^cupon=(\w+)$/.exec(h), e = /^entrar=(.+)$/.exec(h);
   if (h !== ult) { paso = 0; cara = null; vistas = new Set(); } ult = h;
-  if (cerrada && h && h !== "inicio") return una(`<h1>La Academia abre muy pronto</h1><p class="sb">Mientras, puedes ver los 12 proyectos que vas a hacer.</p><div class="ac"><a class="bt" href="#inicio">Ver el curso</a></div>`);
+  if (cerrada && h && h !== "inicio") return una(`<h1>La Academia abre muy pronto</h1><p class="sb">Mándame un WhatsApp y te aviso en cuanto abra el registro.</p><div class="ac"><a class="bt" href="https://wa.me/523313851040?text=${encodeURIComponent("Hola, quiero que me avisen cuando abra el curso thinKING con IA.")}" target="_blank" rel="noopener">Avísame por WhatsApp</a><a class="lk" href="#inicio">Ver el curso</a></div>`);
   if (e) return puerta(e[1]); if (iv) return conCupon(iv[1]);
   if (["camino", "panel", "plan", "resultado", "empieza"].includes(h) || m || w) { try { if (!yo) yo = await api("yo"); } catch (x) { return entrar(x.code === 401 ? "" : x.message); } }
   if (m) leccion(+m[1]); else if (w) video(+w[1]); else if (h === "camino") camino(); else if (h === "panel") panel(); else if (h === "resultado") resultado(); else if (h === "empieza") empieza(); else if (h === "plan") { Object.assign(nuevo, { ruta: yo.ruta, meta: yo.meta, minutos: yo.minutos }); registro(1, true); }
