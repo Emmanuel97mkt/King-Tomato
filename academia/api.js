@@ -22,7 +22,9 @@ try {
       CREATE TABLE IF NOT EXISTS sesiones(hash TEXT PRIMARY KEY, alumno INTEGER NOT NULL REFERENCES alumnos(id) ON DELETE CASCADE, expira INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS avance(alumno INTEGER NOT NULL REFERENCES alumnos(id) ON DELETE CASCADE, leccion INTEGER NOT NULL, dia TEXT NOT NULL, cara INTEGER, PRIMARY KEY(alumno, leccion));
       CREATE TABLE IF NOT EXISTS cupones(codigo TEXT PRIMARY KEY, lugares INTEGER NOT NULL, creada INTEGER NOT NULL, vence INTEGER NOT NULL);
-      CREATE TABLE IF NOT EXISTS opiniones(alumno INTEGER PRIMARY KEY REFERENCES alumnos(id) ON DELETE CASCADE, texto TEXT NOT NULL, publicar INTEGER NOT NULL, sigue TEXT NOT NULL, fecha INTEGER NOT NULL);`);
+      CREATE TABLE IF NOT EXISTS opiniones(alumno INTEGER PRIMARY KEY REFERENCES alumnos(id) ON DELETE CASCADE, texto TEXT NOT NULL, publicar INTEGER NOT NULL, sigue TEXT NOT NULL, fecha INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS pagos(id INTEGER PRIMARY KEY, alumno INTEGER REFERENCES alumnos(id) ON DELETE SET NULL, monto INTEGER NOT NULL, metodo TEXT NOT NULL, fecha TEXT NOT NULL, nota TEXT NOT NULL, creado INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS gestion(hash TEXT PRIMARY KEY, tipo TEXT NOT NULL, correo TEXT NOT NULL, expira INTEGER NOT NULL);`);
   }
 } catch (e) { console.error("Academia sin base de datos:", e.message); db = null; }
 
@@ -43,7 +45,7 @@ function racha(dias, ref = hoy()) {
 
 const cuentas = new Map();
 function tope(k, max, ms) { const t = Date.now(), v = (cuentas.get(k) || []).filter(x => t - x < ms); if (v.length >= max) { cuentas.set(k, v); return true; } v.push(t); cuentas.set(k, v); return false; }
-setInterval(() => { const t = Date.now(); for (const [k, v] of cuentas) if (!v.length || t - v[v.length - 1] > DIA) cuentas.delete(k); if (db) { run("DELETE FROM enlaces WHERE expira<?", t); run("DELETE FROM sesiones WHERE expira<?", t); } }, 60 * MIN).unref();
+setInterval(() => { const t = Date.now(); for (const [k, v] of cuentas) if (!v.length || t - v[v.length - 1] > DIA) cuentas.delete(k); if (db) { run("DELETE FROM enlaces WHERE expira<?", t); run("DELETE FROM sesiones WHERE expira<?", t); run("DELETE FROM gestion WHERE expira<?", t); } }, 60 * MIN).unref();
 
 async function correo(para, asunto, html, texto) {
   if (!ENV.RESEND_API_KEY) { if (!EN_RAILWAY) console.log("[correo de prueba]", para, texto); return !EN_RAILWAY; }
@@ -85,6 +87,10 @@ const leer = req => new Promise((ok, mal) => { let b = ""; req.on("data", c => {
 const galleta = req => (/(?:^|;\s*)academia=([\w-]{20,})/.exec(req.headers.cookie || "") || [])[1];
 const seguro = req => (req.headers["x-forwarded-proto"] || "") === "https" ? "; Secure" : "";
 const quien = req => { const g = galleta(req); return g && uno("SELECT a.* FROM sesiones s JOIN alumnos a ON a.id=s.alumno WHERE s.hash=? AND s.expira>? AND a.estado='activo'", huella(g), Date.now()); };
+// El Panel de Gestión tiene su propia entrada por correo, sin registrarse como alumno
+const METODOS = ["transferencia", "efectivo", "tarjeta", "otro"];
+const llave = req => (/(?:^|;\s*)gestion=([\w-]{20,})/.exec(req.headers.cookie || "") || [])[1];
+const gestor = req => { const g = llave(req), x = g && uno("SELECT correo FROM gestion WHERE hash=? AND tipo='sesion' AND expira>?", huella(g), Date.now()); return !!x && ADMINS.includes(x.correo); };
 const esAdmin = a => !!a && ADMINS.includes(a.correo);
 
 function ficha(a) {
@@ -100,9 +106,9 @@ module.exports = async function academia(req, res, ruta, SEG) {
     if (req.method === "GET") {
       const a = quien(req);
       if (que === "yo") return a ? di(200, ficha(a)) : di(401, { error: "Entra con tu correo." });
-      if (que === "panel" && esAdmin(a)) {
+      if (que === "panel" && (gestor(req) || esAdmin(a))) {
         const av = q("SELECT alumno, leccion, dia, cara FROM avance");
-        return di(200, { alumnos: q("SELECT id,nombre,correo,whatsapp,instagram,ruta,minutos,meta,estado,avisos,alta,cupon,confirmado,inicio FROM alumnos ORDER BY alta DESC").map(x => { const m = av.filter(v => v.alumno === x.id); return Object.assign({}, x, { hechas: m.length, racha: racha(m.map(v => v.dia)), ultima: m.map(v => v.dia).sort().pop() || "" }); }), caras: av.map(v => [v.leccion, v.cara]), cupones: q("SELECT codigo,lugares,vence FROM cupones ORDER BY creada DESC").map(c => Object.assign({}, c, { usados: usados(c.codigo) })), opiniones: q("SELECT a.nombre, o.texto, o.publicar, o.sigue FROM opiniones o JOIN alumnos a ON a.id=o.alumno ORDER BY o.fecha DESC") });
+        return di(200, { alumnos: q("SELECT id,nombre,correo,whatsapp,instagram,ruta,minutos,meta,estado,avisos,alta,cupon,confirmado,inicio FROM alumnos ORDER BY alta DESC").filter(x => !ADMINS.includes(x.correo)).map(x => { const m = av.filter(v => v.alumno === x.id); return Object.assign({}, x, { hechas: m.length, racha: racha(m.map(v => v.dia)), ultima: m.map(v => v.dia).sort().pop() || "" }); }), caras: av.map(v => [v.leccion, v.cara]), cupones: q("SELECT codigo,lugares,vence FROM cupones ORDER BY creada DESC").map(c => Object.assign({}, c, { usados: usados(c.codigo) })), opiniones: q("SELECT a.nombre, o.texto, o.publicar, o.sigue FROM opiniones o JOIN alumnos a ON a.id=o.alumno ORDER BY o.fecha DESC"), pagos: q("SELECT p.id, p.alumno, a.nombre, p.monto, p.metodo, p.fecha, p.nota FROM pagos p LEFT JOIN alumnos a ON a.id=p.alumno ORDER BY p.fecha DESC, p.id DESC"), hoy: hoy() });
       }
       return di(que === "panel" ? 403 : 404, { error: "Sin acceso." });
     }
@@ -151,7 +157,39 @@ module.exports = async function academia(req, res, ruta, SEG) {
       if (nuevo) { run("UPDATE alumnos SET confirmado=? WHERE id=?", Date.now(), al.id); bienvenida(al); }
       return di(200, { ok: true, nuevo }, { "Set-Cookie": `academia=${s}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${90 * 86400}${seguro(req)}` });
     }
-    const a = quien(req); if (!a) return di(401, { error: "Entra con tu correo." });
+    if (que === "gestion-entrar") {
+      const mail = String(b.correo || "").trim().toLowerCase().slice(0, 120);
+      if (tope("g" + ip, 8, 60 * MIN)) return di(429, { error: "Espera unos minutos e intenta de nuevo." });
+      if (ADMINS.includes(mail) && !tope("gc" + mail, 5, 60 * MIN)) {
+        const t = clave(), liga = `${URL_SITIO}/paneldegestion#entrar=${t}`; run("INSERT INTO gestion VALUES(?,?,?,?)", huella(t), "enlace", mail, Date.now() + 15 * MIN);
+        correo(mail, "Entra a tu Panel de Gestión", plantilla("Tu Panel de Gestión", "Toca el botón para entrar. Funciona una vez y dura 15 minutos. Si no lo pediste, ignora este correo.", "Entrar al panel", liga), `Entra a tu Panel de Gestión: ${liga} (funciona una vez y dura 15 minutos)`);
+      }
+      return di(200, { ok: true });
+    }
+    if (que === "gestion-canje") {
+      if (tope("gk" + ip, 20, 60 * MIN)) return di(429, { error: "Espera unos minutos e intenta de nuevo." });
+      const h = huella(String(b.t || "")), e = uno("SELECT * FROM gestion WHERE hash=? AND tipo='enlace' AND expira>?", h, Date.now());
+      if (!e || !run("DELETE FROM gestion WHERE hash=?", h).changes) return di(410, { error: "Este enlace ya se usó o venció. Pide uno nuevo." });
+      const s = clave(); run("INSERT INTO gestion VALUES(?,?,?,?)", huella(s), "sesion", e.correo, Date.now() + 30 * DIA);
+      return di(200, { ok: true }, { "Set-Cookie": `gestion=${s}; Path=/api/academia; HttpOnly; SameSite=Strict; Max-Age=${30 * 86400}${seguro(req)}` });
+    }
+    if (que === "gestion-salir") { run("DELETE FROM gestion WHERE hash=?", huella(llave(req) || "")); return di(200, { ok: true }, { "Set-Cookie": "gestion=; Path=/api/academia; HttpOnly; SameSite=Strict; Max-Age=0" }); }
+    const a = quien(req), jefe = gestor(req) || esAdmin(a);
+    if (jefe && ["pago", "quitar-pago", "acceso", "reenviar", "cerrar-cupon"].includes(que)) {
+      if (que === "quitar-pago") return di(200, { ok: !!run("DELETE FROM pagos WHERE id=?", Number(b.id) || 0).changes });
+      if (que === "cerrar-cupon") return di(200, { ok: !!run("UPDATE cupones SET vence=? WHERE codigo=? AND vence>?", Date.now(), String(b.codigo || ""), Date.now()).changes });
+      const x = uno("SELECT * FROM alumnos WHERE id=?", Number(b.id) || 0); if (!x) return di(404, { error: "No está ese alumno." });
+      if (que === "acceso") { run("UPDATE alumnos SET estado=? WHERE id=?", b.activo === true ? "activo" : "pausa", x.id); return di(200, { ok: true }); }
+      if (que === "reenviar") return x.estado === "activo" ? di(200, { ok: await mandarEnlace(x) }) : di(400, { error: "Primero dale acceso." });
+      const m = Math.round(Number(b.monto) * 100), f = String(b.fecha || "");
+      if (!(m > 0 && m <= 10000000)) return di(400, { error: "Escribe el monto que recibiste." });
+      if (!METODOS.includes(b.metodo)) return di(400, { error: "Elige cómo te pagó." });
+      if (!/^\d{4}-\d\d-\d\d$/.test(f) || isNaN(Date.parse(f)) || f > hoy()) return di(400, { error: "Revisa la fecha del pago." });
+      run("INSERT INTO pagos(alumno,monto,metodo,fecha,nota,creado) VALUES(?,?,?,?,?,?)", x.id, m, b.metodo, f, String(b.nota || "").replace(/[<>]/g, "").trim().slice(0, 160), Date.now());
+      if (b.acceso !== true || x.estado === "activo") return di(200, { ok: true, correo: true });
+      run("UPDATE alumnos SET estado='activo' WHERE id=?", x.id); return di(200, { ok: true, correo: await mandarEnlace(x) });
+    }
+    if (!a && !(jefe && ["crear-cupon", "activar"].includes(que))) return di(401, { error: "Entra con tu correo." });
     if (que === "hecho") {
       const n = Number(b.leccion), cara = [1, 2, 3].includes(b.cara) ? b.cara : null, max = (uno("SELECT MAX(leccion) m FROM avance WHERE alumno=?", a.id).m || 0) + 1;
       if (!Number.isInteger(n) || n < 1 || n > LECCIONES || n > max) return di(400, { error: "Termina primero la lección anterior." });
@@ -170,13 +208,13 @@ module.exports = async function academia(req, res, ruta, SEG) {
       if (t.length < 20) return di(400, { error: "Cuéntame un poco más, con una o dos frases está bien." });
       run("INSERT INTO opiniones VALUES(?,?,?,?,?) ON CONFLICT(alumno) DO UPDATE SET texto=excluded.texto, publicar=excluded.publicar, sigue=excluded.sigue, fecha=excluded.fecha", a.id, t, b.publicar === true ? 1 : 0, CURSOS.includes(b.sigue) ? b.sigue : "", Date.now()); return di(200, ficha(a));
     }
-    if (que === "crear-cupon" && esAdmin(a)) {
+    if (que === "crear-cupon" && jefe) {
       const c = String(b.codigo || "").trim().toUpperCase(), l = Number(b.lugares), d = Number(b.dias);
       if (!/^[A-Z0-9]{4,16}$/.test(c)) return di(400, { error: "El código lleva de 4 a 16 letras o números, sin espacios." });
       if (!Number.isInteger(l) || l < 1 || l > 500 || !Number.isInteger(d) || d < 1 || d > 60) return di(400, { error: "Escribe de 1 a 500 lugares y de 1 a 60 días." });
       run("INSERT INTO cupones VALUES(?,?,?,?) ON CONFLICT(codigo) DO UPDATE SET lugares=excluded.lugares, vence=excluded.vence", c, l, Date.now(), Date.now() + d * DIA); return di(200, { codigo: c });
     }
-    if (que === "activar" && esAdmin(a)) { const x = uno("SELECT * FROM alumnos WHERE id=?", Number(b.id) || 0); if (!x) return di(404, { error: "No está ese alumno." }); run("UPDATE alumnos SET estado='activo' WHERE id=?", x.id); return di(200, { ok: await mandarEnlace(x) }); }
+    if (que === "activar" && jefe) { const x = uno("SELECT * FROM alumnos WHERE id=?", Number(b.id) || 0); if (!x) return di(404, { error: "No está ese alumno." }); run("UPDATE alumnos SET estado='activo' WHERE id=?", x.id); return di(200, { ok: await mandarEnlace(x) }); }
     return di(404, { error: "Sin acceso." });
   } catch (e) { console.error("Academia:", e); if (!res.headersSent) di(500, { error: "Algo falló de nuestro lado. Intenta de nuevo." }); }
 };

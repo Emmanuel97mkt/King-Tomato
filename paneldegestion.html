@@ -1,72 +1,21 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
-  <meta charset="UTF-8">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel de Gestión - King Tomato</title>
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/panel.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de Gestión | King Tomato</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/academia/academia.css?v=12">
+<link rel="stylesheet" href="/assets/academia/gestion.css?v=1">
 </head>
 <body>
-  <!-- Login Screen -->
-  <div id="login-screen" class="active">
-    <div class="login-card">
-      <img src="Recursos/Logo Verde.png" alt="King Tomato" class="login-logo" onerror="this.src='https://via.placeholder.com/150x50?text=King+Tomato';">
-      <h1>Panel de Gestión</h1>
-      <div class="input-group">
-        <input type="password" id="password-input" placeholder="Contraseña">
-        <button id="toggle-password" type="button" class="icon-btn">👁️</button>
-      </div>
-      <button id="login-btn" class="btn-primary">Ingresar</button>
-    </div>
-  </div>
-
-  <!-- Dashboard -->
-  <div id="dashboard" class="hidden">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <img src="Recursos/Logo Verde.png" alt="King Tomato" onerror="this.src='https://via.placeholder.com/150x50?text=King+Tomato';">
-      </div>
-      <nav id="sidebar-nav">
-        <!-- Injected via JS -->
-      </nav>
-      <div class="sidebar-footer">
-        <button id="export-zip-btn" class="btn-secondary">📦 Exportar .zip</button>
-        <button id="restore-all-btn" class="btn-danger">🗑️ Restaurar Todo</button>
-        <button id="logout-btn" class="btn-ghost">🚪 Salir</button>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="main-content">
-      <header class="top-bar">
-        <h2 id="current-page-title">Bienvenido</h2>
-        <div class="top-actions">
-          <span id="modified-counter">0 imágenes modificadas</span>
-          <select id="preview-dropdown" class="btn-outline">
-            <option value="">👁️ Vista Previa</option>
-            <option value="index.html">Inicio</option>
-            <option value="nosotros.html">Nosotros</option>
-            <option value="portafolio.html">Portafolio</option>
-            <option value="contacto.html">Contacto</option>
-          </select>
-          <button id="save-changes-btn" class="btn-primary">💾 Guardar Cambios</button>
-        </div>
-      </header>
-
-      <div id="content-area" class="content-area">
-        <!-- Injected via JS -->
-      </div>
-    </main>
-  </div>
-
-  <!-- Toast Container -->
-  <div id="toast-container"></div>
-
-  <script src="assets/js/panel.js?v=20261209"></script>
+<div id="app"><noscript>Activa JavaScript en tu navegador para usar el panel.</noscript></div>
+<script src="/assets/academia/nivel1.js?v=12"></script>
+<script src="/assets/academia/gestion.js?v=1"></script>
 </body>
 </html>

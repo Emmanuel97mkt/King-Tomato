@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /paneldegestion.html
+Disallow: /paneldegestion
+Disallow: /panel-imagenes
 Disallow: /Referencias/
 Disallow: /node_modules/
 
