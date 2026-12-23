@@ -95,7 +95,7 @@ function ficha(a) {
 module.exports = async function academia(req, res, ruta, SEG) {
   const di = (code, obj, extra) => { res.writeHead(code, Object.assign({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }, SEG, extra)); res.end(JSON.stringify(obj)); };
   try {
-    if (!db) return di(503, { error: "La Academia abre muy pronto." });
+    if (!db || (EN_RAILWAY && !ENV.RESEND_API_KEY)) return di(503, { error: "La Academia abre muy pronto." });
     const que = ruta.replace("/api/academia/", ""), ip = String(req.headers["x-real-ip"] || req.socket.remoteAddress || "");
     if (req.method === "GET") {
       const a = quien(req);
