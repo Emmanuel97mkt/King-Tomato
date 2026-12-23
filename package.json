@@ -2,5 +2,5 @@
   "name": "king-tomato",
   "private": true,
   "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=22.13" }
 }
