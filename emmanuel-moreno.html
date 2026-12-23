@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emmanuel Moreno · Portafolio</title>
+<meta name="description" content="Convierto atención en ventas. Estrategia, marca, pauta y contenido. +80 marcas, +250 campañas, +$10 MDP en ventas generadas.">
+<meta name="theme-color" content="#070c0b">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0f1716;--dark:#0b1110;--cream:#F0EDE3;--mint:#94C4B4;--teal:#164c4a;--gray:#8a9493;--line:rgba(15,23,22,.12);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.big{font-weight:800;letter-spacing:-.025em;line-height:1;text-wrap:balance;text-transform:uppercase;margin:0}
+.lbl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--gray)}
+.lbl svg{width:16px;height:16px;color:var(--mint)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.rv.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;cursor:pointer;border:0;font-family:inherit;transition:transform .3s var(--ease),background .3s}
+.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,32px);height:60px;color:#fff;transition:background .4s,backdrop-filter .4s}
+nav.solid{background:rgba(11,17,16,.94);backdrop-filter:blur(14px)}
+.logo{font-weight:700;letter-spacing:.32em;font-size:14px;display:flex;align-items:center;gap:6px}
+.logo svg{width:12px;height:12px;color:var(--mint)}
+.links{display:flex;gap:clamp(18px,5vw,72px);font-weight:600;font-size:15px}
+.roll{position:relative;display:inline-block;overflow:hidden;height:1.4em;line-height:1.4em}
+.roll span{display:block;transition:transform .45s var(--ease)}
+.roll span::after{content:attr(data-t);position:absolute;left:0;top:100%;color:var(--mint)}
+.roll:hover span{transform:translateY(-100%)}
+@media(max-width:700px){.links{gap:20px}.links a:nth-child(3),.links a:nth-child(1){display:none}}
+</style>
+<nav id="nav">
+<a href="#top" class="logo">EMMANUEL<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z"/></svg></a>
+<div class="links">
+<a href="#metodo" class="roll"><span data-t="Método">Método</span></a>
+<a href="#trabajo" class="roll"><span data-t="Trabajo">Trabajo</span></a>
+<a href="#sobre" class="roll"><span data-t="Sobre mí">Sobre mí</span></a>
+<a href="#contacto" class="roll"><span data-t="Contacto">Contacto</span></a>
+</div>
+</nav>
+
+<style>
+.hero{position:relative;height:100svh;min-height:680px;color:#fff;overflow:hidden;background:#070c0b;isolation:isolate}
+.hero .glow{position:absolute;inset:-10%;background:radial-gradient(42% 55% at 62% 48%,rgba(148,196,180,.55),rgba(148,196,180,0) 70%),radial-gradient(35% 40% at 12% 95%,rgba(22,76,74,.9),transparent 70%),radial-gradient(30% 35% at 95% 10%,rgba(22,76,74,.7),transparent 70%);animation:breathe 9s ease-in-out infinite alternate;z-index:-3}
+@keyframes breathe{to{transform:scale(1.08) translate(-1%,1%)}}
+.spot{position:absolute;inset:0;z-index:-2;background:radial-gradient(380px circle at var(--x,60%) var(--y,40%),rgba(240,237,227,.14),transparent 60%);pointer-events:none}
+.name{position:absolute;left:0;right:0;top:max(19vh,168px);text-align:center;font-weight:800;letter-spacing:-.06em;line-height:.8;font-size:min(16.5vw,28vh);text-transform:uppercase;z-index:-1;white-space:nowrap;will-change:transform}
+.name span{display:inline-block;animation:nm 1.4s var(--ease) both;background:linear-gradient(180deg,rgba(240,237,227,.95) 0%,rgba(148,196,180,.5) 55%,rgba(148,196,180,0) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes nm{from{opacity:0;transform:translateY(40%) scale(.9);filter:blur(12px)}}
+.me{position:absolute;left:50%;bottom:0;height:min(88vh,980px);transform:translateX(-38%);z-index:0;will-change:transform;filter:drop-shadow(0 0 60px rgba(148,196,180,.35)) drop-shadow(0 30px 40px rgba(0,0,0,.5));animation:meIn 1.6s .5s var(--ease) both}
+@keyframes meIn{from{opacity:0;transform:translate(-38%,6%)}to{opacity:1;transform:translate(-38%,0)}}
+.gridfx{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(240,237,227,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(240,237,227,.35) 1px,transparent 1px),linear-gradient(45deg,transparent 49.6%,rgba(240,237,227,.18) 50%,transparent 50.4%),linear-gradient(-45deg,transparent 49.6%,rgba(240,237,227,.18) 50%,transparent 50.4%);background-size:56px 56px;-webkit-mask:radial-gradient(40% 60% at 58% 45%,#000 30%,transparent 75%);mask:radial-gradient(40% 60% at 58% 45%,#000 30%,transparent 75%)}
+.fade{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(0deg,#070c0b 8%,rgba(7,12,11,.6) 50%,transparent);z-index:1;pointer-events:none}
+.grain{position:absolute;inset:-50%;z-index:2;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}33%{transform:translate(-5%,3%)}66%{transform:translate(4%,-4%)}100%{transform:translate(-2%,5%)}}
+.ht{position:absolute;top:84px;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);display:flex;justify-content:space-between;gap:20px;z-index:3}
+.tick{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.tick i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(148,196,180,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(148,196,180,0)}100%{box-shadow:0 0 0 0 rgba(148,196,180,0)}}
+.swap{display:inline-block;height:1.6em;line-height:1.6em;overflow:hidden;vertical-align:bottom;color:var(--mint)}
+.swap b{display:block;font-weight:600;animation:sw 10s var(--ease) infinite}
+@keyframes sw{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-1.6em)}50%,70%{transform:translateY(-3.2em)}75%,95%{transform:translateY(-4.8em)}100%{transform:translateY(-6.4em)}}
+.swap b span{display:block;height:1.6em}
+.addr{font-size:12px;font-weight:600;line-height:1.55;text-transform:uppercase;opacity:.7;margin-top:10px}
+.hl{position:absolute;left:clamp(16px,4vw,48px);bottom:132px;z-index:3;font-size:clamp(46px,min(6.6vw,10.4vh),132px)}
+.ln{display:block;overflow:hidden;margin-top:-.2em}
+.ln b{padding:.22em .04em .04em 0;line-height:.95;display:inline-flex;align-items:center;gap:.12em;animation:up 1.2s var(--ease) both;will-change:transform}
+.ln:nth-child(1) b{animation-delay:.9s}.ln:nth-child(2) b{animation-delay:1.02s}.ln:nth-child(3) b{animation-delay:1.14s}
+@keyframes up{from{transform:translateY(110%)}}
+.l1{color:var(--mint)}
+.l2{background:linear-gradient(90deg,#fff,#F0EDE3 40%,#94C4B4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.l3{-webkit-text-stroke:1.5px rgba(240,237,227,.7);color:transparent}
+.star{width:.5em;height:.5em;color:var(--mint);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reelbtn{position:absolute;right:clamp(16px,4vw,48px);bottom:132px;z-index:3;width:150px;height:150px;border:0;padding:0;background:none;cursor:pointer;animation:pop 1s 2.2s var(--ease) both}
+.reelbtn video{position:absolute;inset:22px;width:106px;height:106px;border-radius:50%;object-fit:cover;transition:transform .5s var(--ease)}
+.reelbtn:hover video{transform:scale(1.1)}
+.reelbtn svg.ring{position:absolute;inset:0;width:150px;height:150px;animation:spin 14s linear infinite;color:#F0EDE3;font:700 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.22em}
+.reelbtn .pl{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center}
+.strip{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);padding:0 clamp(16px,4vw,48px);height:104px;align-items:center;border-top:1px solid rgba(255,255,255,.14);background:rgba(7,12,11,.62)}
+.strip div{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.25;color:#cfdcd8}
+.strip b{font-size:clamp(30px,3.2vw,52px);font-weight:800;letter-spacing:-.03em;color:#fff;white-space:nowrap;flex:none}
+.go{display:inline-flex;margin-top:22px;letter-spacing:0;text-transform:none}
+@media(max-width:820px){.hero{min-height:600px}.me{height:min(60svh,560px);bottom:150px;transform:translateX(-46%);animation-name:meM}@keyframes meM{from{opacity:0;transform:translate(-46%,6%)}to{opacity:1;transform:translate(-46%,0)}}.addr{display:none}.name{top:max(15.5svh,122px);font-size:18.6vw;letter-spacing:-.05em}.fade{height:62%;background:linear-gradient(0deg,#070c0b 26%,rgba(7,12,11,.72) 52%,transparent)}.hl.big{font-size:min(14.2vw,9svh);bottom:104px}.go{margin-top:16px}.ht{top:74px}.ht .side,.addr br+*{display:none}.reelbtn{width:88px;height:88px;bottom:112px;right:12px}.reelbtn svg.ring{width:88px;height:88px}.reelbtn video{inset:13px;width:62px;height:62px}.reelbtn .pl{width:28px;height:28px;margin:-14px 0 0 -14px}.strip{height:88px;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px}.strip div{flex-direction:column;align-items:flex-start;gap:2px;font-size:13px}.strip b{font-size:clamp(22px,6.6vw,30px)}.strip div:last-child{display:none}}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(7,12,11,.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal video{width:min(92vw,152vh);aspect-ratio:16/9;border-radius:24px;transform:scale(.92);transition:transform .6s var(--ease);background:#000}
+.modal.open video{transform:none}
+.modal button{position:absolute;top:20px;right:20px;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:22px;cursor:pointer}
+.pre{position:fixed;inset:0;z-index:100;background:#070c0b;display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(20px,4vw,48px);color:var(--cream);transition:transform 1s var(--ease)}
+.pre.done{transform:translateY(-100%)}
+.pre b{font-size:clamp(64px,12vw,180px);font-weight:800;letter-spacing:-.05em;line-height:.8}
+.pre span{font-size:14px;font-weight:600;color:var(--mint)}
+</style>
+<div class="pre" id="pre"><span>Emmanuel Moreno · Portafolio 2026</span><b id="pct">0</b></div>
+<header class="hero" id="top">
+<div class="glow"></div><div class="spot" id="spot"></div>
+<div class="name" id="nm" aria-hidden="true"></div>
+<img class="me" id="me" src="assets/emmanuel/emmanuel-cut.webp" srcset="assets/emmanuel/emmanuel-cut-m.webp 795w, assets/emmanuel/emmanuel-cut.webp 1056w" sizes="(max-width:820px) 80vw, 860px" width="1056" height="1196" fetchpriority="high" alt="Emmanuel Moreno">
+<div class="gridfx"></div><div class="fade"></div>
+<div class="ht">
+<div>
+<div class="tick"><i></i>Soy <span class="swap"><b><span>estratega comercial</span><span>brand manager</span><span>publicista</span><span>creador con IA</span><span>estratega comercial</span></b></span></div>
+<div class="addr">Guadalajara, México · Remoto o reubicación<br>7+ años en ventas, marketing y RP</div>
+</div>
+<p class="side" style="max-width:290px;font-size:15px;line-height:1.5;opacity:.8;margin:0;text-align:right">Que te vean, que te crean, que te escriban y que te compren. En ese orden.</p>
+</div>
+<h1 class="hl big" id="hl">
+<span class="ln"><b class="l1">Convierto <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z"/></svg></b></span>
+<span class="ln"><b class="l2">atención</b></span>
+<span class="ln"><b class="l3">en ventas</b></span>
+<a class="btn mint go" href="#contacto">Trabajemos juntos</a>
+</h1>
+<button class="reelbtn" id="reelbtn" aria-label="Ver showreel">
+<video src="assets/emmanuel/reel-thumb.mp4" autoplay muted loop playsinline></video>
+<svg class="ring" viewBox="0 0 150 150"><defs><path id="c" d="M75,75 m-64,0 a64,64 0 1,1 128,0 a64,64 0 1,1 -128,0"/></defs><text fill="currentColor"><textPath href="#c">VER SHOWREEL ✱ 2022 A 2026 ✱ </textPath></text></svg>
+<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="#0b1110"><path d="M6 4l14 8-14 8z"/></svg></span>
+</button>
+
+<div class="strip"><div><b>+$10 MDP</b>en ventas generadas</div><div><b>+250</b>campañas</div><div><b>+80</b>marcas</div><div><b>7+</b>años en ventas y marketing</div></div>
+</header>
+<div class="modal" id="modal"><button id="close" aria-label="Cerrar">✕</button><video id="mv" src="assets/media/v2/showreel-king-tomato-2026.mp4" loop playsinline controls preload="none"></video></div>
+
+
+<style>
+.lead{background:#070c0b;color:var(--cream);padding:clamp(110px,16vw,220px) 0 clamp(90px,12vw,170px);position:relative;overflow:hidden}
+.lead::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(148,196,180,.2),transparent)}
+.lead .wrap,.about .wrap,.end .wrap{max-width:none}
+.lead p{position:relative;max-width:16em;margin:0;font-size:clamp(38px,6.6vw,112px);font-weight:800;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+.lead .w{color:rgba(240,237,227,.2);transition:color .4s}.lead .w.on{color:var(--cream)}.lead .w.k.on{color:var(--mint)}
+.pns{background:#070c0b}
+.pn{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;color:#fff;--d:0}
+.pi{position:absolute;inset:0;overflow:hidden;background:#070c0b;border-radius:36px 36px 0 0;transform-origin:50% 0}
+.pi::after{content:"";position:absolute;inset:0;background:#070c0b;opacity:var(--d);pointer-events:none}
+.pi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,12,11,.94) 8%,rgba(7,12,11,.42) 42%,rgba(7,12,11,.04) 78%),linear-gradient(90deg,rgba(7,12,11,.5),transparent 48%)}
+.gx{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(240,237,227,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(240,237,227,.4) 1px,transparent 1px);background-size:72px 72px;-webkit-mask:radial-gradient(60% 70% at 75% 30%,#000,transparent);mask:radial-gradient(60% 70% at 75% 30%,#000,transparent)}
+.pt{position:absolute;inset:auto 0 0;padding:0 clamp(16px,4vw,48px) clamp(28px,5vh,56px)}
+.dt{display:flex;gap:8px;margin-bottom:18px}.dt i{width:44px;height:4px;border-radius:4px;background:rgba(255,255,255,.25)}.dt i.on{background:var(--mint)}
+.pn h3{margin:0;font-size:min(17.5vw,31vh,330px);font-weight:800;letter-spacing:-.045em;line-height:.88;text-transform:uppercase}
+.pn h3 span{display:block}
+.qt{font-size:.36em;letter-spacing:-.03em;line-height:1.05;color:var(--cream)}
+.vb{padding-bottom:.06em;background:linear-gradient(180deg,#94C4B4 18%,#F0EDE3 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,5vw,80px);align-items:end;margin-top:clamp(16px,3vh,30px);padding-top:clamp(16px,2.6vh,26px);border-top:1px solid rgba(255,255,255,.22)}
+.ds strong{font-size:clamp(18px,1.5vw,24px);font-weight:700}
+.ds p{margin:6px 0 0;max-width:560px;font-size:clamp(16px,1.3vw,20px);line-height:1.45;color:#d9e3df}
+.rs{display:flex;align-items:center;gap:18px}
+.rs b{font-size:clamp(38px,5vw,86px);font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap;flex:none}
+.rs span{font-size:15px;line-height:1.35;max-width:190px;color:#d9e3df}
+@media(max-width:820px){.pi{border-radius:26px 26px 0 0}.pn h3{font-size:min(18.4vw,15svh)}.qt{font-size:.5em}.pb{grid-template-columns:1fr;gap:14px}.dt i{width:32px}.rs{gap:14px}.rs span{max-width:none;font-size:14px}.sh{background:linear-gradient(0deg,rgba(7,12,11,.97) 22%,rgba(7,12,11,.7) 48%,rgba(7,12,11,.1) 82%)}}
+@media(min-width:821px) and (max-height:760px){.hero{min-height:560px}.hl.big{font-size:min(6vw,9.2vh)}.name{font-size:13vw;top:19vh}.addr{display:none}}
+</style>
+<section class="lead"><div class="wrap"><p id="lead">Todo lo que hago empuja hacia el mismo lugar: que alguien pase de verte a *comprarte.</p></div></section>
+<section class="pns" id="metodo">
+<article class="pn" id="p1"><div class="pi"><video data-v="p1" muted loop playsinline preload="none"></video><div class="sh"></div><div class="gx"></div>
+<div class="pt"><div class="dt" aria-hidden="true"><i class=on></i><i></i><i></i><i></i></div><h3><span class="qt">Que te</span><span class="vb">vean</span></h3>
+<div class="pb"><div class="ds"><strong>Contenido y video</strong><p>Guion, cámara, dron y edición pensados para ganarse los dos primeros segundos.</p></div><div class="rs"><b>416,300</b><span>reproducciones en un mes con una campaña</span></div></div></div></div></article>
+<article class="pn" id="p2"><div class="pi"><video data-v="p2" muted loop playsinline preload="none"></video><div class="sh"></div><div class="gx"></div>
+<div class="pt"><div class="dt" aria-hidden="true"><i class=on></i><i class=on></i><i></i><i></i></div><h3><span class="qt">Que te</span><span class="vb">crean</span></h3>
+<div class="pb"><div class="ds"><strong>Marca</strong><p>Una identidad que se ve, suena y responde igual en cada punto donde te encuentran.</p></div><div class="rs"><b>$3.5 MDP</b><span>ticket promedio de lo que mi contenido ha ayudado a vender</span></div></div></div></div></article>
+<article class="pn" id="p3"><div class="pi"><video data-v="p3" muted loop playsinline preload="none"></video><div class="sh"></div><div class="gx"></div>
+<div class="pt"><div class="dt" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i></i></div><h3><span class="qt">Que te</span><span class="vb">escriban</span></h3>
+<div class="pb"><div class="ds"><strong>Pauta digital</strong><p>Meta, Google y TikTok Ads que llevan a la persona correcta directo a tu WhatsApp.</p></div><div class="rs"><b>242</b><span>conversaciones de venta de esa misma campaña</span></div></div></div></div></article>
+<article class="pn" id="p4"><div class="pi"><video data-v="p4" muted loop playsinline preload="none"></video><div class="sh"></div><div class="gx"></div>
+<div class="pt"><div class="dt" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i></div><h3><span class="qt">Que te</span><span class="vb">compren</span></h3>
+<div class="pb"><div class="ds"><strong>Estrategia, CRM e IA</strong><p>Seguimiento y automatización para que cada mensaje llegue a cita y cada cita a la firma.</p></div><div class="rs"><b>272</b><span>citas en un año, a partir de 1,877 leads</span></div></div></div></div></article>
+</section>
+<style>
+.reel{position:relative;background:#070c0b;color:#fff}
+.stage{position:relative;display:block;width:100%;height:min(100vh,56.25vw);padding:0;border:0;background:#070c0b;color:#fff;cursor:pointer;overflow:hidden;font-family:inherit;text-align:left}
+.stage video{width:100%;height:100%;object-fit:cover}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070c0b 2%,rgba(7,12,11,.1) 55%)}
+.stage .cp{position:absolute;z-index:1;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:clamp(20px,4vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.stage strong{display:block;font-size:clamp(38px,8vw,140px);font-weight:800;letter-spacing:-.035em;line-height:.95;text-transform:uppercase;color:var(--cream)}
+.stage small{display:block;margin-top:14px;font-size:clamp(16px,1.3vw,20px);color:#d9e3df}
+.stage i{flex:none;width:clamp(60px,7vw,110px);aspect-ratio:1;border-radius:50%;background:var(--mint);color:#0b1110;display:flex;align-items:center;justify-content:center;transition:transform .4s var(--ease)}
+.stage:hover i{transform:scale(1.08)}.stage i svg{width:34%;margin-left:6%}
+.tls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px 4px clamp(80px,10vw,140px)}
+.tl2{position:relative;aspect-ratio:4/5;overflow:hidden;background:#111a19}
+.tl2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tl2 div{position:absolute;inset:auto 0 0;padding:90px clamp(18px,2vw,32px) clamp(20px,2vw,30px);background:linear-gradient(0deg,rgba(7,12,11,.94) 20%,transparent)}
+.tl2 h3{margin:0;font-size:clamp(24px,2.2vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.tl2 p{margin:6px 0 0;font-size:clamp(16px,1.15vw,19px);line-height:1.4;color:#d9e3df}
+@media(max-width:820px){.stage{height:125vw;max-height:88svh}.tls{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:10px 16px 90px;scrollbar-width:none}.tl2{flex:0 0 82%;aspect-ratio:9/14;border-radius:24px;scroll-snap-align:center}}
+</style>
+<section class="reel" id="trabajo">
+<button class="stage" id="stage" aria-label="Reproducir showreel"><video data-reel muted loop playsinline preload="none"></video>
+<span class="cp"><span><strong>Así se ve<br>la atención</strong><small>Toca para ver el showreel, 20 segundos</small></span><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l16 9-16 9z"/></svg></i></span></button>
+<div class="tls" tabindex="0" aria-label="Proyectos">
+<article class="tl2"><video data-s="carmel" muted loop playsinline preload="none"></video><div><h3>Carmel Residencial</h3><p>242 conversaciones de venta en un mes</p></div></article>
+<article class="tl2"><video data-s="barrica" muted loop playsinline preload="none"></video><div><h3>Casa Barrica</h3><p>Una inversión explicada en 28 segundos</p></div></article>
+<article class="tl2"><video data-s="madeira" muted loop playsinline preload="none"></video><div><h3>Madeira Residencial</h3><p>1,877 leads en un año</p></div></article>
+<article class="tl2"><video data-s="altata" muted loop playsinline preload="none"></video><div><h3>Altata</h3><p>Una playa que se antoja en 33 segundos</p></div></article>
+<article class="tl2"><video data-s="yeucate" muted loop playsinline preload="none"></video><div><h3>Yéucate</h3><p>Un lugar que primero se vive y luego se compra</p></div></article>
+<article class="tl2"><video data-s="brinco" muted loop playsinline preload="none"></video><div><h3>Brincobebetos</h3><p>Una fábrica contada desde adentro</p></div></article>
+</div>
+</section>
+<style>
+.brands{background:var(--cream);padding:clamp(80px,10vw,130px) 0;overflow:hidden}
+.brands h2{font-size:clamp(36px,5.4vw,80px);text-align:center;padding:0 16px}
+.brands .sub{text-align:center;font-size:clamp(17px,1.5vw,22px);font-weight:500;color:#4a5655;margin:22px auto 60px;max-width:560px;padding:0 16px;text-wrap:balance}
+.mq{display:flex;gap:56px;width:max-content;animation:mq 40s linear infinite;white-space:nowrap;align-items:center}
+.mq svg{color:var(--mint);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq span{flex:none}
+.lgs{display:flex;width:max-content;align-items:center;animation:mq 80s linear infinite}
+.lgs+.lgs{animation-direction:reverse;margin-top:44px}
+.lgs img{flex:none;width:150px;height:84px;object-fit:contain;margin:0 42px;opacity:.86;transition:opacity .3s}
+.lgs img:hover{opacity:1}
+.brands:hover .lgs{animation-play-state:paused}
+@media(max-width:700px){.lgs img{width:112px;height:64px;margin:0 24px}}
+@media(prefers-reduced-motion:reduce){.lw{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 0;max-width:1440px;margin:0 auto}.lgs{display:contents}.lgs img[aria-hidden]{display:none}}
+</style>
+<section class="brands">
+<h2 class="big rv">Ellos ya confiaron</h2>
+<p class="sub rv">Algunas de las más de 80 marcas que me han puesto a trabajar.</p>
+<div class="lw"><div class="lgs" id="lg1"></div><div class="lgs" id="lg2"></div></div>
+</section>
+<style>
+.about{background:#070c0b;color:var(--cream);padding:clamp(90px,12vw,170px) 0;position:relative;overflow:hidden}
+.about::before{content:"";position:absolute;right:-20%;top:-10%;width:min(1000px,120vw);aspect-ratio:1;background:radial-gradient(closest-side,rgba(22,76,74,.9),transparent)}
+.about .wrap{position:relative}
+.about h2{margin:0;font-size:clamp(40px,8.6vw,150px);font-weight:800;letter-spacing:-.035em;line-height:.98;text-transform:uppercase}
+.about h2 span{display:block}
+.about h2 .a{color:var(--mint)}.about h2 .b{background:linear-gradient(90deg,#fff,#F0EDE3 40%,#94C4B4);-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:.08em}.about h2 .c{-webkit-text-stroke:1.5px rgba(240,237,227,.75);color:transparent}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,6vw,100px);margin-top:clamp(40px,6vw,90px)}
+.ag p{margin:0;font-size:clamp(19px,1.7vw,27px);line-height:1.45;color:#d9e3df}
+.tl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.16);font-size:16px;color:#cfdcd8}
+.tl b{display:block;font-size:19px;color:#fff}
+.tl span{font-weight:600;color:var(--mint)}
+@media(max-width:820px){.about h2{font-size:12.4vw}.ag{grid-template-columns:1fr}.tl div{grid-template-columns:104px minmax(0,1fr)}}
+.faq{background:var(--cream);padding:clamp(80px,10vw,130px) 0}
+.faq h2{font-size:clamp(36px,5.4vw,80px);margin-bottom:30px}
+details{border-bottom:1px solid rgba(15,23,22,.2);padding:8px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-size:clamp(19px,1.8vw,27px);font-weight:700;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:30px;line-height:1;color:var(--teal);transition:transform .4s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:#3d4948;font-size:17px;max-width:760px}
+</style>
+<section class="about" id="sobre"><div class="wrap">
+<h2><span class="a">Pienso como estratega</span><span class="b">Actúo como creativo</span><span class="c">Produzco como equipo</span></h2>
+<div class="ag"><p>Soy Emmanuel Moreno. Empecé del lado de las ventas y por eso leo una campaña de atrás para adelante: primero el cierre, luego el anuncio. Dirijo la estrategia, escribo el guion, vuelo el dron y reviso el reporte contigo.</p>
+<div class="tl"><div><span>2025 a hoy</span><p style="font-size:16px"><b>Marketing Brand Manager</b>King Tomato Marketing</p></div><div><span>2022 a 2025</span><p style="font-size:16px"><b>Coordinador de Marketing</b>Agencia As Diseño</p></div><div><span>2019 a 2024</span><p style="font-size:16px"><b>Analista de Relaciones Públicas</b>Gobierno del Estado de Sinaloa</p></div></div></div>
+</div></section>
+<section class="faq"><div class="wrap"><h2 class="big">Antes de escribirme</h2><div id="faq"></div></div></section>
+<style>
+.end{background:var(--dark);color:#fff;padding:clamp(90px,12vw,160px) 0 40px;overflow:hidden}
+.end .big{font-size:clamp(42px,8.6vw,146px);color:var(--cream)}
+.end .big span{color:var(--mint)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:50px 0 90px;align-items:center}
+.mint{background:var(--mint);color:var(--dark)}
+.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}
+.ghost:hover{border-color:var(--mint);color:var(--mint)}
+#mail{font-size:15px;color:#9fb0ac;margin-left:8px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:#8fa09c}
+@media(max-width:820px){.cta .btn{width:100%;justify-content:center}#mail{margin:4px 0 0}}
+</style>
+<footer class="end" id="contacto">
+<div class="wrap">
+<div class="lbl rv" style="color:#8fa09c"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z"/></svg>Hablemos</div>
+<h2 class="big rv" style="margin-top:24px">Ya tienes atención.<br><span>Hagamos que venda.</span></h2>
+<div class="cta rv">
+<button class="btn mint" id="copy">Copiar mi correo</button>
+<a class="btn ghost" href="mailto:soyemma.mx@gmail.com">Escríbeme</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/emmanuelmorenomx">LinkedIn</a>
+<a class="btn ghost" href="https://instagram.com/emmanuelmoreno.mx">Instagram</a>
+<span id="mail">soyemma.mx@gmail.com</span>
+</div>
+<div class="foot"><span>© 2026 Emmanuel Moreno · Guadalajara, México</span><a href="https://kingtomato.com.mx">Parte de King Tomato Marketing</a></div>
+</div>
+</footer>
+
+
+
+<script>
+{
+const S=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z"/></svg>`;
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=matchMedia('(max-width:820px)').matches;
+const logos=[['madeira','Madeira Residencial'],['chevron','Chevron'],['yeucate','Yéucate'],['bebetos','Bebetos'],['nogal','Nogal'],['tecnika','Tecnika'],['lagunillas','Haciendas Lagunillas'],['iconika','Iconica Park Residences'],['perisur','Perisur'],['maja','Maja'],['carena','Carena'],['redco','RedCo'],['pvd','PVD'],['hermann-hesse','Instituto Hermann Hesse'],['almarena','Almarena'],['relant','Relant'],['3r','3R Soluciones Inmobiliarias'],
+['casa-barrica','Casa Barrica'],['carmel','Carmel Residencial'],['ecoclimas','Ecoclimas'],['boskania','Boskania'],['citicinemas','Citicinemas'],['meconsa','Meconsa'],['arboleda','Arboleda'],['ranman','Ranman'],['punta-diamante','Punta Diamante'],['impulsa','Impulsa'],['carlos-camacho','Carlos Camacho'],['sonterra','Sonterra II'],['castanos','Castaños'],['housesin','Housesin'],['promocasa','PromoCasa'],['villanova','Vilanova'],['montanesa','Montanesa']];
+const lrow=a=>[0,1].map(d=>a.map(([f,n])=>`<img loading="lazy" width="150" height="84" src="assets/emmanuel/logos/${f}.png" ${d?'alt="" aria-hidden="true"':`alt="${n}"`}>`).join('')).join('');
+const row=a=>{const h=a.map(b=>`<span>${b}</span>${S}`).join('');return h+h};
+$('#lg1').innerHTML=lrow(logos.slice(0,17));$('#lg2').innerHTML=lrow(logos.slice(17));
+const faq=[['¿Qué tipo de proyecto o puesto buscas?','Social Media & Content Lead, Marketing Manager o Paid Social, donde el marketing se mida en ventas. También trabajo por proyecto.'],['¿Desde dónde trabajas?','Vivo en Guadalajara. Trabajo remoto, híbrido o presencial, con disponibilidad para reubicarme y viajar. Tengo visa vigente para Estados Unidos.'],['¿Con qué herramientas?','Meta, Google y TikTok Ads, HubSpot, Zapier, n8n, Sprout Social, Agorapulse, Buffer, Canva, CapCut, Adobe, ElevenLabs, Higgsfield y Claude.'],['¿Has dirigido equipos?','Sí. Coordiné diseño gráfico y video en Agencia As Diseño, con varias cuentas al mismo tiempo.']];
+$('#faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+$('#nm').innerHTML=[...'Emmanuel'].map((c,i)=>`<span style="animation-delay:${.15+i*.06}s">${c}</span>`).join('');
+const pre=$('#pre'),pct=$('#pct');
+if(red||phone)pre.remove();else{let c=0;const t=setInterval(()=>{c=Math.min(100,c+7);pct.textContent=c;if(c>=100){clearInterval(t);pre.classList.add('done');setTimeout(()=>pre.remove(),1100)}},28)}
+/* lead: words light up with the scroll */
+const lead=$('#lead');lead.innerHTML=lead.textContent.split(' ').map(w=>`<span class="w${w[0]==='*'?' k':''}">${w.replace('*','')}</span>`).join(' ');
+const words=$$('#lead .w'),nav=$('#nav'),pns=$$('.pn'),me=$('#me'),nm=$('#nm');
+let tick=0;const frame=()=>{tick=0;const y=scrollY,H=innerHeight;nav.classList.toggle('solid',y>8);
+ const r=lead.getBoundingClientRect(),k=Math.round(Math.min(1,Math.max(0,(H*.88-r.top)/(r.height+H*.3)))*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<k));
+ pns.forEach((p,i)=>{const n=pns[i+1];if(!n)return;const q=Math.min(1,Math.max(0,1-n.getBoundingClientRect().top/H));p.style.setProperty('--d',q*.75);if(!red)p.firstElementChild.style.transform=q?`scale(${1-q*.07})`:''});
+ if(!red&&y<H){nm.style.transform=`translateY(${y*.3}px)`}};
+const ask=()=>{if(!tick)tick=requestAnimationFrame(frame)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);frame();
+/* videos: download only when near, play only when seen, lighter files on phones */
+const src=v=>v.dataset.v?`assets/emmanuel/${v.dataset.v}${phone?'m':''}.mp4`:v.dataset.s?`assets/emmanuel/${v.dataset.s}.mp4`:`assets/emmanuel/${phone?'reel-m':'reel-loop'}.mp4`;
+const pic=v=>v.dataset.v?`assets/emmanuel/${v.dataset.v}${phone?'m':''}.jpg`:v.dataset.s?`assets/emmanuel/${v.dataset.s}.jpg`:'assets/emmanuel/showreel.jpg';
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.poster=pic(e.target);near.unobserve(e.target)}}),{rootMargin:'140% 60%'});
+const vio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){if(!v.src)v.src=src(v);v.play().catch(()=>{})}else if(v.src)v.pause()}),{threshold:.15});
+$$('video[data-v],video[data-s],video[data-reel]').forEach(v=>{near.observe(v);vio.observe(v)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
+if(matchMedia('(hover:hover)').matches){const hero=$('#top'),sp=$('#spot');hero.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth,y=e.clientY/innerHeight;sp.style.setProperty('--x',x*100+'%');sp.style.setProperty('--y',y*100+'%');nm.style.translate=`${(x-.5)*-24}px ${(y-.5)*-12}px`})}
+const modal=$('#modal'),mv=$('#mv');for(const q of ['#reelbtn','#stage'])$(q).addEventListener('click',()=>{modal.classList.add('open');mv.play().catch(()=>{})});
+const shut=()=>{modal.classList.remove('open');mv.pause()};$('#close').addEventListener('click',shut);modal.addEventListener('click',e=>{if(e.target===modal)shut()});addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+const cp=$('#copy');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('soyemma.mx@gmail.com');cp.textContent='¡Copiado!'}catch(e){cp.textContent='soyemma.mx@gmail.com'}setTimeout(()=>cp.textContent='Copiar mi correo',2200)});
+}
+</script>
+</body>
+</html>

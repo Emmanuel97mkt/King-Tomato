@@ -5,6 +5,8 @@ const DOMINIO = process.env.DOMINIO || "kingtomato.com.mx";
 const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".mp4": "video/mp4", ".webm": "video/webm", ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".pdf": "application/pdf" };
 // Solo se publica lo que el sitio usa; el resto del repositorio queda privado
 const PUBLICO = /^\/(?:[a-z0-9-]+\.html|favicon\.ico|robots\.txt|sitemap\.xml|(?:assets|Recursos|Referencias)\/.+)$/i;
+// Páginas que solo se abren con la liga: sin menú ni buscadores
+const OCULTAS = /^(?:emmanuel-moreno|paneldegestion)\.html$/;
 const SEG = {
   "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
   "X-Content-Type-Options": "nosniff",
@@ -25,6 +27,7 @@ http.createServer((req, res) => {
     const tipo = TIPOS[path.extname(f).toLowerCase()] || "application/octet-stream";
     const st = fs.statSync(f);
     const cab = Object.assign({ "Content-Type": tipo, "Content-Length": st.size, "Accept-Ranges": "bytes", "Cache-Control": tipo.startsWith("text/html") ? "public, max-age=0, must-revalidate" : "public, max-age=604800" }, SEG);
+    if (OCULTAS.test(path.relative(ROOT, f))) cab["X-Robots-Tag"] = "noindex, nofollow";
     // Safari (iPhone) solo reproduce video si el servidor entrega el archivo por partes
     const r = code === 200 && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
     if (r && (r[1] || r[2])) {
