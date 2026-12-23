@@ -7,7 +7,7 @@ const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=
 // Solo se publica lo que el sitio usa; el resto del repositorio queda privado
 const PUBLICO = /^\/(?:[a-z0-9-]+\.html|favicon\.ico|robots\.txt|sitemap\.xml|(?:assets|Recursos|Referencias)\/.+)$/i;
 // Páginas que solo se abren con la liga: sin menú ni buscadores
-const OCULTAS = /^(?:emmanuel-moreno|paneldegestion|academia)\.html$/;
+const OCULTAS = /^(?:emmanuel-moreno|paneldegestion)\.html$/;
 const SEG = {
   "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
   "X-Content-Type-Options": "nosniff",

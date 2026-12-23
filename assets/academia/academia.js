@@ -9,7 +9,7 @@ const R = {
 };
 const DOM = window.DEMO ? "https://kingtomato.com.mx" : "";
 const nuevo = { ruta: "empleado", meta: 0, minutos: 20, nombre: "", correo: "", whatsapp: "", instagram: "", codigo: "" };
-let inv = null;
+let inv = null, cerrada = false; // cerrada: falta conectar la base de datos en el servidor
 // Precio de lista en pesos. El cupón personal lo cubre completo.
 const PRECIO = 999, PROMO = "Cupón de fin de año", mxn = n => "$" + n.toFixed(2);
 let yo = null, paso = 0, cara = null, vistas = new Set(), correoPend = "", espera = false, tab = "empleado";
@@ -51,13 +51,13 @@ function hoja(i) {
   <div class="rp2"><span class="b">Lo que te contesta</span><h3>${h.r}</h3><div class="hb">${h.b.map((b, n) => `<div class="${n === h.on ? "on" : ""}"><span>${b[0]}</span><i class="${b[1] < 0 ? "ng" : ""}" style="--w:${(Math.abs(b[1]) / mx).toFixed(3)}"></i><b>${b[2]}</b></div>`).join("")}</div><p><b>Qué sigue:</b> ${h.s}</p></div></div>`;
 }
 function inicio() {
-  const cta = yo ? ["#camino", "Seguir mi curso"] : ["#registro", inv ? "Activar mi cupón" : "Registrarme"];
+  const cta = cerrada ? ["#pronto", "Abre muy pronto"] : yo ? ["#camino", "Seguir mi curso"] : ["#registro", inv ? "Activar mi cupón" : "Registrarme"];
   const lista = () => NIV.map((nv, v) => `<li class="nv"><h3>${nv}</h3><ol>${N.slice(v * 4, v * 4 + 4).map((l, k) => `<li style="--n:${v * 4 + k}"><span class="b">${num(v * 4 + k + 1)}</span>${l.g[tab]}</li>`).join("")}</ol></li>`).join("");
   const CV = [["original", "Original", "Así salió de la cámara, con la luz de frente y los edificios oscuros."], ["color", "Color", "“Aclara las sombras, da vida a los verdes y conserva el cielo natural.”"], ["subtitulos", "Subtítulos", "“Pon subtítulos amarillos con contorno negro, máximo dos palabras a la vez.”"], ["vertical", "Vertical", "“Dame la versión 9:16 para historias, con los subtítulos en zona segura.”"]];
   const mx = n => "$" + Math.round(n).toLocaleString("es-MX");
   const V = [["Ene", 48200], ["Feb", 51900], ["Mar", 47300], ["Abr", 58600], ["May", 63100], ["Jun", 71400]], tot = V.reduce((a, v) => a + v[1], 0), cre = Math.round((V[5][1] / V[0][1] - 1) * 100);
   const Q = [["Menú de 3 tiempos", 60, 280], ["Meseros", 3, 850], ["Mobiliario", 1, 4500]], sub = Q.reduce((a, x) => a + x[1] * x[2], 0);
-  pinta(`<header class="he">${nav(yo ? `<a href="#camino">Mi curso</a>` : `<a href="#entrar">Entrar</a>`)}
+  pinta(`<header class="he">${nav(`<a href="https://kingtomato.com.mx/">King Tomato</a>${yo ? `<a href="#camino">Mi curso</a>` : cerrada ? "" : `<a href="#entrar">Entrar</a>`}`)}
   <div class="cu w"><h1><span>thinKING</span>${capsula(nuevo.minutos)}<span class="n2">con <span style="color:var(--teal)">IA</span></span></h1></div>
   <div class="w"><div class="ab"><p>12 proyectos reales de tu trabajo con Emmanuel Moreno: Excel, reportes, ventas, propuestas, foto y video. ${inv ? `<b>Tu cupón cubre los $${PRECIO}.</b>` : `<b>$${PRECIO} MXN.</b>`}</p><div class="fe" aria-live="polite"><span class="b">Tú eliges: <span id="mi"></span></span><b id="fe"></b></div><a class="bt" href="${cta[0]}">${cta[1]}</a></div></div></header>
   <section class="k1"><div class="fz" id="fz">${["original", "quitar", "agregar", "vertical"].map((k, n) => `<img src="${B}sala-${k}.webp" data-k="${k}" class="${n ? "" : "on"}" alt="${["Sala original", "La misma sala, sin cuadros ni objetos", "La misma sala al atardecer, con un perro y un olivo", "La misma sala en formato vertical"][n]}">`).join("")}</div>
@@ -223,11 +223,12 @@ let ult = null;
 async function ruta() {
   const h = location.hash.slice(1), m = /^leccion-(\d+)$/.exec(h), w = /^video-(\d)$/.exec(h), iv = /^cupon=(\w+)$/.exec(h), e = /^entrar=(.+)$/.exec(h);
   if (h !== ult) { paso = 0; cara = null; vistas = new Set(); } ult = h;
+  if (cerrada && h && h !== "inicio") return una(`<h1>La Academia abre muy pronto</h1><p class="sb">Mientras, puedes ver los 12 proyectos que vas a hacer.</p><div class="ac"><a class="bt" href="#inicio">Ver el curso</a></div>`);
   if (e) return puerta(e[1]); if (iv) return conCupon(iv[1]);
   if (["camino", "panel", "plan", "resultado", "empieza"].includes(h) || m || w) { try { if (!yo) yo = await api("yo"); } catch (x) { return entrar(x.code === 401 ? "" : x.message); } }
   if (m) leccion(+m[1]); else if (w) video(+w[1]); else if (h === "camino") camino(); else if (h === "panel") panel(); else if (h === "resultado") resultado(); else if (h === "empieza") empieza(); else if (h === "plan") { Object.assign(nuevo, { ruta: yo.ruta, meta: yo.meta, minutos: yo.minutos }); registro(1, true); }
   else if (h === "registro") registro(); else if (h === "entrar") entrar(); else if (h === "correo") correo(); else inicio();
 }
 addEventListener("hashchange", ruta);
-(async () => { if (!window.DEMO) try { yo = await api("yo"); } catch (e) {} ruta(); })();
+(async () => { if (!window.DEMO) try { yo = await api("yo"); } catch (e) { cerrada = e.code === 503; } ruta(); })();
 }
