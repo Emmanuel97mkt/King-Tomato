@@ -50,3 +50,5 @@ http.createServer((req, res) => {
   }
   enviar(archivo, 200);
 }).listen(PORT, () => console.log("King Tomato en el puerto " + PORT));
+// Al actualizar, Railway apaga la versión anterior: se cierra en orden para que no lo reporte como falla
+for (const s of ["SIGTERM", "SIGINT"]) process.on(s, () => process.exit(0));
