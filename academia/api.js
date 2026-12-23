@@ -6,7 +6,7 @@ const EN_RAILWAY = !!ENV.RAILWAY_ENVIRONMENT, CARPETA = ENV.RAILWAY_VOLUME_MOUNT
 const URL_SITIO = ENV.URL_SITIO || "https://kingtomato.com.mx";
 const REMITE = ENV.ACADEMIA_REMITE || "Academia King Tomato <academia@kingtomato.com.mx>";
 const ADMINS = String(ENV.ACADEMIA_ADMINS || "").toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
-const RUTAS = ["raices", "impulso", "chispa"], MINUTOS = [5, 10, 20, 40], LECCIONES = 11;
+const RUTAS = ["raices", "impulso", "chispa"], MINUTOS = [10, 20, 40, 60], LECCIONES = 12;
 const plan = b => RUTAS.includes(b.ruta) && MINUTOS.includes(b.minutos) && [0, 1, 2].includes(b.meta);
 const MIN = 60e3, DIA = 864e5;
 
