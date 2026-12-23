@@ -173,7 +173,8 @@ nav .now.go{margin:0;font-weight:600;font-size:15px;color:var(--mint)}
 .cond .bx b{font:500 calc(var(--fs)*1.1)/1.02 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:-.02em}
 .sans .bx b{font:700 var(--fs)/.92 'Plus Jakarta Sans',sans-serif;letter-spacing:-.055em}
 .bx span{display:block;margin-top:16px;font-size:clamp(18px,1.7vw,26px)}
-.ctl{position:absolute;inset:auto 0 0;padding:20px clamp(16px,4vw,48px) 26px;display:grid;grid-template-columns:minmax(0,1.1fr) auto;gap:16px clamp(24px,6vw,90px);align-items:end;margin:0;border-top:1px solid rgba(255,255,255,.22)}
+.ctl .btn{justify-content:center;white-space:nowrap;min-height:54px}
+.ctl{position:absolute;inset:auto 0 0;padding:20px clamp(16px,4vw,48px) 26px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px clamp(24px,6vw,90px);align-items:end;margin:0;border-top:1px solid rgba(255,255,255,.22)}
 .ctl label.l{font-size:15px;font-weight:600;color:var(--mint)}
 #n{display:block;width:100%;border:0;background:none;color:#fff;font:700 clamp(26px,3vw,44px)/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;padding:4px 0;border-radius:0}
 #n:focus{outline:0;box-shadow:0 2px 0 var(--mint)}#n::placeholder{color:rgba(255,255,255,.62)}
@@ -208,7 +209,7 @@ fieldset input:focus-visible+label{outline:3px solid var(--mint);outline-offset:
 .hero .fade{height:66%;background:linear-gradient(0deg,#070c0b 40%,rgba(7,12,11,.6) 66%,transparent)}
 .strip{grid-template-columns:repeat(3,auto)}
 .scr{border-radius:26px 26px 0 0}.scr.serif .im{width:100%;-webkit-mask:none;mask:none}
-.ctl{grid-template-columns:1fr;padding-bottom:22px}.scr .bx{bottom:200px}
+.ctl{grid-template-columns:1fr;padding-bottom:22px}.scr .bx{bottom:262px}
 fieldset{justify-content:space-between;gap:12px}fieldset label{font-size:17px}
 .pg{grid-template-columns:1fr}.pg .btn{width:100%}
 }
@@ -237,7 +238,7 @@ fieldset{justify-content:space-between;gap:12px}fieldset label{font-size:17px}
 <section class="mine" id="tuya"><div class="scr" id="sc"><div class="im" id="im"></div><div class="dk"></div>
 <div class="bx"><b id="s2"></b><span id="s3"></span></div>
 <form class="ctl" id="f"><div><label class="l" for="n">Escribe el nombre de tu negocio</label><input type="text" id="n" maxlength="24" placeholder="Dulce Abril" autocomplete="organization"></div>
-<fieldset id="g"><legend>Qué vendes</legend></fieldset></form></div></section>
+<fieldset id="g"><legend>Qué vendes</legend></fieldset><a class="btn mint go" href="https://wa.me/523313851040">Quiero la mía</a></form></div></section>
 
 <section class="pns">
 <article class="pn"><div class="pi"><video data-v="p1" muted loop playsinline preload="none"></video><div class="sh"></div><div class="gx"></div>
