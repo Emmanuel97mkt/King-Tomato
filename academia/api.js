@@ -64,7 +64,7 @@ async function mandarEnlace(a) {
     : correo(a.correo, "Tu entrada a la Academia", plantilla(`Hola, ${n}`, "Toca el botón para entrar a tu curso. Funciona una vez y dura 30 minutos.", "Entrar a mi curso", liga), `Hola, ${a.nombre}. Entra a tu curso aquí: ${liga} (funciona una vez y dura 30 minutos)`);
 }
 const PORTAL = URL_SITIO + "/academia#camino";
-const bienvenida = a => correo(a.correo, "Ya estás dentro de thinKING con IA", plantilla("Te doy la bienvenida", `Hola, ${esc(a.nombre.split(" ")[0])}. Tienes 12 proyectos para hacer mejor tu trabajo, a tu ritmo y sin fecha límite.<br><br>El primero toma 12 minutos y te deja la semana ordenada. Ten a la mano tu lista de pendientes.<br><br>Al terminar el primer nivel, cuéntame qué cambió en tu trabajo. Lo leo yo.`, "Ir a mi curso", PORTAL), `Hola, ${a.nombre}. Ya estás dentro. Tu primer proyecto toma 12 minutos: ${PORTAL}`);
+const bienvenida = a => correo(a.correo, "Ya estás dentro de thinKING con IA", plantilla("Te doy la bienvenida", `Hola, ${esc(a.nombre.split(" ")[0])}. Tienes 12 proyectos para hacer mejor tu trabajo, a tu ritmo y sin fecha límite.<br><br>El primero toma 12 minutos y te deja la semana ordenada. Ten a la mano tu lista de pendientes.<br><br>Al terminar el primer nivel, comparte tus resultados. Los leo yo.`, "Ir a mi curso", PORTAL), `Hola, ${a.nombre}. Ya estás dentro. Tu primer proyecto toma 12 minutos: ${PORTAL}`);
 const recibido = a => correo(a.correo, "Recibí tu registro", plantilla(`Gracias, ${esc(a.nombre.split(" ")[0])}`, "Tu registro a thinKING con IA está listo. El curso cuesta $999 MXN, precio final. Te escribo por WhatsApp para completar tu pago y activar tu acceso.<br><br>Si tienes un cupón, regístrate de nuevo con este mismo correo y escríbelo en el último paso."), `Gracias, ${a.nombre}. Tu registro está listo. Te escribo por WhatsApp para completar tu pago.`);
 // El día que cada quien eligió para empezar, un correo por la mañana
 async function avisaInicio(ahora = Date.now()) {
@@ -138,7 +138,7 @@ module.exports = async function academia(req, res, ruta, SEG) {
       if (!/^[^\s@"<>]+@[^\s@"<>]+\.[a-z]{2,}$/.test(mail)) return di(400, { error: "Revisa tu correo, parece que le falta algo." });
       if (wa.length < 10) return di(400, { error: "Tu WhatsApp lleva 10 números." });
       if (!plan(b)) return di(400, { error: "Elige tu camino, tu meta y tus minutos." });
-      if (b.codigo && b.compromiso !== true) return di(400, { error: "Falta tu compromiso para usar el cupón." });
+      if (b.codigo && b.compromiso !== true) return di(400, { error: "Marca tu compromiso para activar tu descuento." });
       if (b.acepta !== true) return di(400, { error: "Acepta el aviso de privacidad para continuar." });
       const inv = b.codigo ? cupon(b.codigo) : undefined, entra = ADMINS.includes(mail) || !!inv;
       if (b.codigo && !entra) return di(410, { error: "Este cupón ya se agotó o venció. Escríbeme por Instagram y lo vemos." });
