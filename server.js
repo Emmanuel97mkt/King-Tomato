@@ -5,7 +5,7 @@ const ROOT = __dirname, PORT = process.env.PORT || 3000;
 const DOMINIO = process.env.DOMINIO || "kingtomato.com.mx";
 const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".mp4": "video/mp4", ".webm": "video/webm", ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".pdf": "application/pdf" };
 // Solo se publica lo que el sitio usa; el resto del repositorio queda privado
-const PUBLICO = /^\/(?:[a-z0-9-]+\.html|favicon\.ico|robots\.txt|sitemap\.xml|(?:assets|Recursos|Referencias)\/.+)$/i;
+const PUBLICO = /^\/(?:[a-z0-9-]+\.html|favicon\.ico|robots\.txt|sitemap\.xml|(?:assets|muestras|Recursos|Referencias)\/.+)$/i;
 // Páginas que solo se abren con la liga: sin menú ni buscadores
 const OCULTAS = /^(?:emmanuel-moreno|paneldegestion|curso)\.html$/;
 const SEG = {

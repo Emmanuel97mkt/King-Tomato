@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbería Mercurio</title><meta name="description" content="Barbería en Guadalajara. Elige servicio y hora, y llega directo a tu silla.">
+<link rel="stylesheet" href="f/fonts.css"><style>
+:root{color-scheme:light;--az:#1238d6;--ro:#e8301c;--bl:#fff;--ne:#101010}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bl);color:var(--ne);font:17px/1.5 Hanken,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anybody,Impact,sans-serif;font-stretch:135%;font-weight:850;line-height:.88;margin:0;letter-spacing:-.02em}
+.w{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,44px)}img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:3px solid var(--ro);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--az);color:#fff;position:relative;overflow:hidden}nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;font-weight:700}
+.top h1{font-size:clamp(46px,13.2vw,196px);padding:22px 0 0;margin-bottom:-.16em;position:relative;z-index:1;font-stretch:112%}
+.pic{position:relative;height:min(56vh,560px)}.pic img{width:100%;height:100%;object-fit:cover}
+.palo{position:absolute;right:clamp(16px,6vw,90px);top:-60px;bottom:40px;width:clamp(40px,6vw,74px);border-radius:99px;background:repeating-linear-gradient(-45deg,#fff 0 22px,var(--ro) 22px 44px,#fff 44px 66px,var(--az) 66px 88px);background-size:100% 124.45px;animation:g 3s linear infinite;border:6px solid #fff}
+@media(max-width:700px){.palo{top:24px;bottom:auto;height:190px;width:38px;right:16px}}
+@keyframes g{to{background-position:0 -124.45px}}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:var(--ro);color:#fff;border:0;font:750 18px Hanken;text-decoration:none;cursor:pointer}
+.sub{display:flex;flex-wrap:wrap;gap:18px 50px;justify-content:space-between;align-items:center;padding-block:34px}.sub p{font-size:clamp(20px,2.4vw,28px);line-height:1.25;margin:0;max-width:32ch;font-weight:600}
+</style></head><body data-demo="Barbería Mercurio">
+<header class="top"><div class="w"><nav><span>Barbería en Santa Tere</span><a href="#cita">Aparta tu hora</a></nav><h1>Mercurio</h1></div><div class="pic"><img src="img/d-barberia.webp" alt="Interior de la barbería"><div class="palo" aria-hidden="true"></div></div></header>
+<div class="w sub"><p>Llegas a tu hora y te sientas. Sin fila y sin esperar en la banqueta.</p><a class="b" href="#cita">Apartar mi hora</a></div>
+<style>
+.cita{background:var(--ne);color:#fff;padding:clamp(48px,7vw,90px) 0}.cita h2{font-size:clamp(34px,6vw,84px);margin-bottom:34px}
+.g{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(26px,5vw,70px)}.sv{display:grid;gap:0}
+.sv label{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:18px 16px;border-top:1px solid #555;cursor:pointer}.sv input,.hr input,.di input{position:absolute;opacity:0}
+.sv b{font-size:21px}.sv i{font-style:normal;color:#c9c9c9;grid-column:1}.sv em{font-style:normal;font-weight:800;font-size:21px;grid-row:1;grid-column:2}
+.sv label:has(:checked){background:#fff;color:var(--ne)}.sv label:has(:checked) i{color:#444}label:has(:focus-visible){outline:3px solid var(--ro);outline-offset:2px}
+h3{font-size:18px;margin:0 0 12px}.di,.hr{display:grid;gap:8px;margin-bottom:26px}.di{grid-template-columns:repeat(5,1fr)}.hr{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+.di label,.hr label{display:grid;place-items:center;min-height:50px;border:1px solid #777;font-weight:700;cursor:pointer;text-align:center;line-height:1.15;font-size:16px}.di label{min-height:66px}
+.di label:has(:checked),.hr label:has(:checked){background:var(--az);border-color:var(--az)}.hr label:has(:disabled){opacity:.35;text-decoration:line-through;cursor:default}
+.cita .b{width:100%}#res{margin:0 0 14px;font-size:19px;font-weight:600}
+@media(max-width:800px){.g{grid-template-columns:1fr}}
+</style>
+<section class="cita" id="cita"><div class="w"><h2>Aparta tu hora</h2><form class="g" id="fo"><div class="sv" id="sv"></div><div><h3>Día</h3><div class="di" id="di"></div><h3>Hora</h3><div class="hr" id="hr"></div><p id="res" aria-live="polite"></p><button class="b">Confirmar por WhatsApp</button></div></form></div></section>
+<style>
+.dat{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ro);color:#fff}.dat div{padding:clamp(28px,4vw,56px) clamp(16px,3.4vw,44px)}.dat div:nth-child(2){background:var(--az)}.dat div:nth-child(3){background:#fff;color:var(--ne)}
+.dat h2{font-size:clamp(26px,3vw,44px);font-stretch:110%;margin-bottom:14px;line-height:1}.dat p{margin:0;font-size:19px}footer{padding:26px 0 110px;font-size:14px}
+@media(max-width:800px){.dat{grid-template-columns:1fr}}
+</style>
+<section class="dat"><div><h2>Dónde</h2><p>Manuel Acuña 1120, Santa Tere, Guadalajara. Hay lugar para bici adentro.</p></div><div><h2>Cuándo</h2><p>Lunes a viernes de 11:00 a 20:00. Sábado de 10:00 a 18:00.</p></div><div><h2>Pago</h2><p>Efectivo, tarjeta o transferencia. La propina va directa a tu barbero.</p></div></section>
+<footer class="w">Negocio, precios, horarios y dirección de muestra.</footer>
+<script src="f/demo.js"></script><script>{
+const q=i=>document.getElementById(i),S=[['Corte','45 min, con lavado',220],['Corte y barba','70 min, toalla caliente',340],['Barba','30 min, a navaja',160],['Corte de niño','35 min, hasta 10 años',180],['Tinte de canas','40 min, tono natural',290]],
+H=['11:00','12:00','13:00','14:00','16:00','17:00','18:00','19:00'],D=[];for(let i=1;D.length<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()&&!['25/11','1/0'].includes(d.getDate()+'/'+d.getMonth()))D.push(d)}
+const f=(d,o)=>new Intl.DateTimeFormat('es-MX',o).format(d);
+q('sv').innerHTML=S.map((s,i)=>`<label><input type="radio" name="s" value="${i}" ${i==1?'checked':''}><b>${s[0]}</b><i>${s[1]}</i><em>$${s[2]}</em></label>`).join('');
+q('di').innerHTML=D.map((d,i)=>`<label><input type="radio" name="d" value="${i}" ${i?'':'checked'}>${f(d,{weekday:'short'})}<br>${d.getDate()}</label>`).join('');
+const v=n=>+document.querySelector(`[name=${n}]:checked`)?.value,horas=()=>{const d=v('d');q('hr').innerHTML=H.map((h,i)=>{const o=(i*7+d*3+1)%4===0||(D[d].getDay()===6&&i>5);return`<label><input type="radio" name="h" value="${i}" ${o?'disabled':''}>${h}</label>`}).join('');q('hr').querySelector('input:enabled').checked=true};
+const cu=()=>`${f(D[v('d')],{weekday:'long',day:'numeric',month:'long'})}, ${H[v('h')]}`,r=()=>q('res').textContent=`${S[v('s')][0]}, ${cu()}. $${S[v('s')][2]}`;
+q('fo').addEventListener('change',e=>{if(e.target.name==='d')horas();r()});q('fo').onsubmit=e=>{e.preventDefault();whats('Barbería Mercurio',`Hola, quiero apartar:\n\n${S[v('s')][0]}\n${cu()}\n$${S[v('s')][2]}\n\n¿Me confirman?`)};horas();r()}</script></body></html>

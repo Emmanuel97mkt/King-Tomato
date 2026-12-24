@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migaja, pasteles por encargo</title><meta name="description" content="Pasteles y postres por encargo en Guadalajara. Arma tu pastel y pídelo por WhatsApp.">
+<link rel="stylesheet" href="f/fonts.css"><style>
+:root{color-scheme:light;--rosa:#ffb3c4;--rojo:#b5122b;--mant:#ffe9a8;--choco:#3a1512}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--rosa);color:var(--choco);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:.98;margin:0;text-wrap:balance}
+.w{max-width:1180px;margin:auto;padding:0 clamp(18px,4vw,44px)}img{display:block;max-width:100%}
+a{color:inherit}.b{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--rojo);color:#fff;font:600 17px Figtree;text-decoration:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--choco);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px}nav b{font:400 30px Caprasimo;color:var(--rojo)}nav a{font-weight:600;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:center;padding-block:20px 70px}
+.hero h1{font-size:clamp(52px,8.4vw,116px);color:var(--rojo)}.hero p{font-size:19px;max-width:34ch;margin:22px 0 28px}
+.foto{border-radius:50% 50% 32px 32px;overflow:hidden;aspect-ratio:.9;background:var(--mant)}.foto img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-bottom:48px}.foto{aspect-ratio:1}}
+</style></head><body data-demo="Migaja">
+<div class="w"><nav><b>Migaja</b><a href="#arma">Arma tu pastel</a></nav>
+<section class="hero"><div><h1>Pastel de verdad, del que dejan migajas</h1><p>Horneado el mismo día que lo recoges. Tú escoges sabor, tamaño y lo que dice encima.</p><a class="b" href="#arma">Armar mi pastel</a></div><div class="foto"><img src="img/d-postres.webp" alt="Postres recién hechos" width="600" height="640"></div></section></div>
+<style>
+.arma{background:var(--mant);padding:clamp(50px,8vw,100px) 0}.arma .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.arma h2{font-size:clamp(38px,5.4vw,68px);color:var(--rojo);margin-bottom:26px}
+fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:700;padding:0;margin-bottom:10px}.op{display:flex;flex-wrap:wrap;gap:8px}
+.op label{cursor:pointer}.op input{position:absolute;opacity:0}.op span{display:flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;border:2px solid var(--choco);font-weight:600}
+.op input:checked+span{background:var(--choco);color:#fff}.op input:focus-visible+span{outline:3px solid var(--rojo);outline-offset:2px}
+.txt{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--choco);background:#fff;padding:0 16px;font:17px Figtree;color:inherit}
+#dib{width:100%;height:auto;max-height:520px}.tot{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}.tot strong{font:400 44px Caprasimo;color:var(--rojo)}
+#dib *{transition:fill .35s}
+@media(max-width:760px){.arma .w{grid-template-columns:1fr}.arma .dd{order:-1;position:sticky;top:0;z-index:2;background:var(--mant);padding-block:8px;text-align:center}#dib{max-height:230px}}
+</style>
+<section class="arma" id="arma"><div class="w"><form id="fo"><h2>Arma el tuyo</h2>
+<fieldset><legend>Sabor</legend><div class="op" id="sab"></div></fieldset><fieldset><legend>Tamaño</legend><div class="op" id="tam"></div></fieldset>
+<fieldset><legend><label for="men">Qué dice encima</label></legend><input class="txt" id="men" maxlength="20" value="Felices 30" autocomplete="off"></fieldset>
+<fieldset><legend><label for="fec">Para cuándo</label></legend><input class="txt" id="fec" type="date"></fieldset>
+<div class="tot"><strong id="pre">$620</strong><button class="b">Pedirlo por WhatsApp</button></div></form>
+<div class="dd"><svg id="dib" viewBox="0 0 480 440" role="img" aria-label="Dibujo de tu pastel"></svg></div></div></section>
+<style>
+.car{padding:clamp(54px,8vw,100px) 0}.car h2{font-size:clamp(36px,5vw,62px);color:var(--rojo);margin-bottom:28px}
+.car li{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 0;border-top:2px solid var(--rojo)}.car ul{list-style:none;margin:0;padding:0;columns:2;column-gap:60px}.car li{break-inside:avoid}
+.car h3{font-size:25px}.car li p{margin:0;grid-column:1/-1;max-width:44ch}.car b{font-size:20px}
+.pie{background:var(--rojo);color:#fff;padding:60px 0 120px}.pie .w{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}.pie h2{font-size:clamp(34px,4.6vw,58px)}.pie h3{font:700 17px Figtree;margin-bottom:6px}.pie p{margin:0}
+@media(max-width:760px){.car ul{columns:1}.pie .w{grid-template-columns:1fr}}
+</style>
+<section class="car"><div class="w"><h2>También por pieza</h2><ul id="car"></ul></div></section>
+<footer class="pie"><div class="w"><h2>Pídelo con 48 horas y llega fresco</h2><div><h3>Recoge en</h3><p>Col. Americana, Guadalajara</p></div><div><h3>Horario</h3><p>Martes a sábado, 10:00 a 19:00</p><p style="margin-top:18px;opacity:.85;font-size:14px">Negocio, precios y dirección de muestra.</p></div></div></footer>
+<script src="f/demo.js"></script><script>{
+const S=[['Fresa con crema','#ffd9df','#fff6ec','#d6213f',0],['Chocolate','#4a221a','#7a4030','#ffe9a8',30],['Zanahoria','#d98a3d','#fff6ec','#e8712a',20],['Limón','#fff0a0','#fffdf0','#7fae3c',0]],
+T=[['8 personas',620,130],['15 personas',890,165],['25 personas',1350,200]],q=i=>document.getElementById(i),$=n=>'$'+n.toLocaleString('es-MX');
+const ra=(id,a)=>q(id).innerHTML=a.map((x,i)=>`<label><input type="radio" name="${id}" value="${i}" ${i?'':'checked'}><span>${x[0]}</span></label>`).join('');ra('sab',S);ra('tam',T);
+const v=n=>+document.querySelector(`[name=${n}]:checked`).value,d=new Date(Date.now()+3*864e5),z=n=>String(n).padStart(2,'0');q('fec').value=q('fec').min=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
+const pr=()=>T[v('tam')][1]+S[v('sab')][4];
+const pinta=()=>{const s=S[v('sab')],r=T[v('tam')][2],c=240,h=150,y=170,e=r*.33,b=y+h;let g='';
+for(let i=0;i<10;i++){const a=(i<6?205+i*26:45+(i-6)*30)*Math.PI/180;g+=`<circle cx="${c+Math.cos(a)*r*.8}" cy="${y+Math.sin(a)*e*.76}" r="${r/10.5}" fill="${s[3]}"/>`}
+let on='';for(let i=0;i<=10;i++){const x=c-r+i*r/5,dy=Math.sqrt(Math.max(0,1-((x-c)/r)**2))*e;on+=`<circle cx="${x}" cy="${y+dy+6+(i%2?16:4)}" r="${r/8.5}" fill="${s[2]}"/>`}
+q('dib').innerHTML=`<ellipse cx="${c}" cy="${b+14}" rx="${r+44}" ry="${e+14}" fill="#fff"/><path d="M${c-46} ${b+30}L${c-70} 425H${c+70}L${c+46} ${b+30}" fill="#fff"/><path d="M${c-r} ${y}V${b}A${r} ${e} 0 0 0 ${c+r} ${b}V${y}" fill="${s[1]}"/><path d="M${c-r} ${y+82}A${r} ${e} 0 0 0 ${c+r} ${y+82}v14A${r} ${e} 0 0 1 ${c-r} ${y+96}" fill="${s[2]}"/>${on}<ellipse cx="${c}" cy="${y}" rx="${r}" ry="${e}" fill="${s[2]}"/>${g}<text x="${c}" y="${y+r/24}" text-anchor="middle" font-family="Caprasimo" font-size="${Math.min(r/5.4,r*2.05/Math.max(6,q('men').value.length))}" fill="#b5122b"></text>`;
+q('dib').querySelector('text').textContent=q('men').value;q('pre').textContent=$(pr())};
+q('fo').addEventListener('input',pinta);q('fo').onsubmit=e=>{e.preventDefault();whats('Migaja',`Hola, quiero un pastel:\n\nSabor: ${S[v('sab')][0]}\nTamaño: ${T[v('tam')][0]}\nTexto: ${q('men').value||'sin texto'}\nPara el: ${q('fec').value.split('-').reverse().join('/')}\nTotal: ${$(pr())}`)};
+q('car').innerHTML=[['Rol de canela','Glaseado de queso crema, sale caliente a las 10.',48],['Galleta con chispas','Orilla crujiente y centro suave.',35],['Tartaleta de fruta','Crema pastelera y fruta del día.',62],['Flan de cajeta','Individual, con nuez.',55],['Pay de limón','Rebanada con merengue tostado.',68],['Brownie','Chocolate amargo y sal de mar.',45]].map(x=>`<li><h3>${x[0]}</h3><b>$${x[2]}</b><p>${x[1]}</p></li>`).join('');pinta();document.fonts?.ready.then(pinta)}</script></body></html>
