@@ -955,7 +955,8 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* none y no 0.01ms: con duración mínima GSAP guardaba opacidad 0 y el contenido quedaba invisible */
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 
