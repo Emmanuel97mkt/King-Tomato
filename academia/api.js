@@ -24,6 +24,7 @@ try {
       CREATE TABLE IF NOT EXISTS cupones(codigo TEXT PRIMARY KEY, lugares INTEGER NOT NULL, creada INTEGER NOT NULL, vence INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS opiniones(alumno INTEGER PRIMARY KEY REFERENCES alumnos(id) ON DELETE CASCADE, texto TEXT NOT NULL, publicar INTEGER NOT NULL, sigue TEXT NOT NULL, fecha INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS pagos(id INTEGER PRIMARY KEY, alumno INTEGER REFERENCES alumnos(id) ON DELETE SET NULL, monto INTEGER NOT NULL, metodo TEXT NOT NULL, fecha TEXT NOT NULL, nota TEXT NOT NULL, creado INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS progreso(alumno INTEGER PRIMARY KEY REFERENCES alumnos(id) ON DELETE CASCADE, datos TEXT NOT NULL, fecha INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS gestion(hash TEXT PRIMARY KEY, tipo TEXT NOT NULL, correo TEXT NOT NULL, expira INTEGER NOT NULL);`);
   }
 } catch (e) { console.error("Academia sin base de datos:", e.message); db = null; }
@@ -98,6 +99,22 @@ function ficha(a) {
   return { nombre: a.nombre, ruta: a.ruta, minutos: a.minutos, meta: a.meta, hechas: av.map(x => x.leccion), racha: racha(av.map(x => x.dia)), hoy: av.filter(x => x.dia === hoy()).map(x => x.leccion), admin: esAdmin(a), inicio: a.inicio || "", opinion: !!uno("SELECT 1 x FROM opiniones WHERE alumno=?", a.id) };
 }
 
+// Avance de la ruta nueva. Se limpia campo por campo y se une con lo guardado, así dos dispositivos no se pisan
+const ent = (v, max) => Math.min(max, Math.max(0, Math.round(Number(v)) || 0)), esDia = d => typeof d === "string" && /^\d{4}-\d\d-\d\d$/.test(d);
+function limpia(b) {
+  const o = v => v && typeof v === "object" && !Array.isArray(v) ? v : {}, h = {}, vi = {};
+  for (const [k, v] of Object.entries(o(b.hechas)).slice(0, 60)) if (/^[ap]\d{1,2}$/.test(k) && ent(v, 3)) h[k] = ent(v, 3);
+  for (const k of Object.keys(o(b.vistos)).slice(0, 30)) if (/^[a-z]{2,14}$/.test(k)) vi[k] = 1;
+  const l = (v, f, n) => Array.isArray(v) ? [...new Set(v.filter(f))].slice(-n) : [];
+  return { nivel: [0, 1, 2].includes(b.nivel) ? b.nivel : null, ia: ["chatgpt", "gemini", "claude"].includes(b.ia) ? b.ia : "", pts: ent(b.pts, 1e6), hechas: h, vistos: vi, fallos: l(b.fallos, x => typeof x === "string" && /^q\d{1,3}$/.test(x), 120), dias: l(b.dias, esDia, 120), sonido: b.sonido !== false, meta: [50, 100, 150].includes(b.meta) ? b.meta : 50, hoy: ent(b.hoy, 1e5), dia: esDia(b.dia) ? b.dia : "" };
+}
+const progreso = id => { const x = uno("SELECT datos FROM progreso WHERE alumno=?", id); try { return x ? limpia(JSON.parse(x.datos)) : null; } catch (e) { return null; } };
+function guardaProgreso(id, b) {
+  const n = limpia(b), v = b.reinicia === true ? null : progreso(id);
+  if (v) { for (const k in v.hechas) n.hechas[k] = Math.max(n.hechas[k] || 0, v.hechas[k]); Object.assign(n.vistos, v.vistos); n.pts = Math.max(n.pts, v.pts); n.dias = [...new Set([...v.dias, ...n.dias])].sort().slice(-120); if (n.nivel === null) n.nivel = v.nivel; if (v.dia === n.dia) n.hoy = Math.max(n.hoy, v.hoy); }
+  run("INSERT INTO progreso VALUES(?,?,?) ON CONFLICT(alumno) DO UPDATE SET datos=excluded.datos, fecha=excluded.fecha", id, JSON.stringify(n), Date.now()); return n;
+}
+
 const sitio = require("./sitio")({ db, q, uno, run, tope, hoy, correo, plantilla, esc, MIN, DIA, CARPETA, ADMINS });
 
 module.exports = async function academia(req, res, ruta, SEG) {
@@ -107,6 +124,7 @@ module.exports = async function academia(req, res, ruta, SEG) {
     const que = ruta.replace("/api/academia/", ""), ip = String(req.headers["x-real-ip"] || req.socket.remoteAddress || "");
     if (req.method === "GET") {
       const a = quien(req);
+      if (que === "progreso") return a ? di(200, { nombre: a.nombre, ruta: a.ruta, admin: esAdmin(a), proyectos: q("SELECT leccion FROM avance WHERE alumno=? ORDER BY leccion", a.id).map(x => x.leccion), datos: progreso(a.id) }) : di(401, { error: "Entra con tu correo." });
       if (que === "yo") return a ? di(200, ficha(a)) : di(401, { error: "Entra con tu correo." });
       if (que === "panel" && (gestor(req) || esAdmin(a))) {
         const av = q("SELECT alumno, leccion, dia, cara FROM avance");
@@ -205,6 +223,7 @@ module.exports = async function academia(req, res, ruta, SEG) {
       run("UPDATE alumnos SET estado='activo' WHERE id=?", x.id); return di(200, { ok: true, correo: await mandarEnlace(x) });
     }
     if (!a && !(jefe && ["crear-cupon", "activar"].includes(que))) return di(401, { error: "Entra con tu correo." });
+    if (que === "progreso") return di(200, { datos: guardaProgreso(a.id, b) });
     if (que === "hecho") {
       const n = Number(b.leccion), cara = [1, 2, 3].includes(b.cara) ? b.cara : null, max = (uno("SELECT MAX(leccion) m FROM avance WHERE alumno=?", a.id).m || 0) + 1;
       if (!Number.isInteger(n) || n < 1 || n > LECCIONES || n > max) return di(400, { error: "Termina primero la lección anterior." });
