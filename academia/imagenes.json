@@ -1,0 +1,506 @@
+[
+ {
+  "k": "marca",
+  "t": "Logos y equipo",
+  "g": [
+   {
+    "t": "Logos de Marca",
+    "i": [
+     [
+      "Logo Verde (Principal)",
+      "Recursos/Logo Verde.png",
+      "img"
+     ],
+     [
+      "Logo Blanco",
+      "Recursos/Logo Blanco.png",
+      "img"
+     ],
+     [
+      "Logo Verde Info (Splash)",
+      "Recursos/Logo Verde Info.png",
+      "img"
+     ]
+    ]
+   },
+   {
+    "t": "Logos de Clientes / Partners",
+    "i": [
+     [
+      "Impulsa",
+      "assets/media/logos/impulsa.webp",
+      "img"
+     ],
+     [
+      "Perisur",
+      "assets/media/logos/perisur.webp",
+      "img"
+     ],
+     [
+      "Nogal",
+      "assets/media/logos/nogal.webp",
+      "img"
+     ],
+     [
+      "Housesin",
+      "assets/media/logos/housesin.webp",
+      "img"
+     ],
+     [
+      "Ecoclimas",
+      "assets/media/logos/ecoclimas.webp",
+      "img"
+     ],
+     [
+      "Citicinemas",
+      "assets/media/logos/citicinemas.webp",
+      "img"
+     ],
+     [
+      "Chevron",
+      "assets/media/logos/chevron.webp",
+      "img"
+     ],
+     [
+      "Maja",
+      "assets/media/logos/maja.webp",
+      "img"
+     ],
+     [
+      "Punta Diamante",
+      "assets/media/logos/punta-diamante.webp",
+      "img"
+     ],
+     [
+      "Iconika",
+      "assets/media/logos/iconika.webp",
+      "img"
+     ],
+     [
+      "Almarena",
+      "assets/media/logos/almarena.webp",
+      "img"
+     ],
+     [
+      "Sonterra",
+      "assets/media/logos/sonterra.webp",
+      "img"
+     ],
+     [
+      "Villanova",
+      "assets/media/logos/villanova.webp",
+      "img"
+     ],
+     [
+      "Montañesa",
+      "assets/media/logos/montanesa.webp",
+      "img"
+     ],
+     [
+      "Carena",
+      "assets/media/logos/carena.webp",
+      "img"
+     ],
+     [
+      "Madeira Residencial (Portafolio card 1)",
+      "assets/media/v2/logos/madeira-white.png",
+      "img"
+     ],
+     [
+      "Brincobebetos (Portafolio card 2)",
+      "assets/media/v2/logos/bebetos-white.png",
+      "img"
+     ],
+     [
+      "Carmel Residencial (Portafolio card 3)",
+      "assets/media/v2/logos/carmel-white.png",
+      "img"
+     ],
+     [
+      "Casa Barrica (Portafolio card 4)",
+      "assets/media/logo-casa-barrica.png",
+      "img"
+     ],
+     [
+      "Haciendas Lagunillas (Portafolio card 2)",
+      "assets/media/logo-haciendas-lagunillas.png",
+      "img"
+     ],
+     [
+      "Arboleda",
+      "assets/media/logos/arboleda.webp",
+      "img"
+     ]
+    ]
+   },
+   {
+    "t": "Fotos del Equipo",
+    "i": [
+     [
+      "Emmanuel Moreno",
+      "assets/media/equipo/emmanuel-moreno.webp",
+      "img"
+     ],
+     [
+      "Xalli Moreno",
+      "assets/media/equipo/xalli-moreno.webp",
+      "img"
+     ],
+     [
+      "Ricardo Rodriguez",
+      "assets/media/equipo/ricardo-rodriguez.webp",
+      "img"
+     ]
+    ]
+   },
+   {
+    "t": "Texturas y Fondos",
+    "i": [
+     [
+      "Fondo Madera (Contacto)",
+      "assets/media/textura-madera.webp",
+      "img"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "k": "inicio",
+  "t": "Inicio",
+  "g": [
+   {
+    "t": "Misión: Collage de Fondo",
+    "i": [
+     [
+      "Misión 1 (Madeira)",
+      "assets/media/v2/mision-madeira-talento.webp",
+      "img"
+     ],
+     [
+      "Misión 2 (Mike's Barber)",
+      "assets/media/v2/mision-mikes-barber.webp",
+      "img"
+     ],
+     [
+      "Misión 3 (Jorge)",
+      "assets/media/v2/mision-jorge-brincobebetos.webp",
+      "img"
+     ],
+     [
+      "Misión 4 (Carmel)",
+      "assets/media/v2/mision-carmel-torre.webp",
+      "img"
+     ],
+     [
+      "Misión 5 (Casa Barrica)",
+      "assets/media/v2/mision-casa-barrica.webp",
+      "img"
+     ],
+     [
+      "Misión 6 (KOVA)",
+      "assets/media/v2/mision-kova-alberca.webp",
+      "img"
+     ]
+    ]
+   },
+   {
+    "t": "Servicios: Cards",
+    "i": [
+     [
+      "Servicio 001 Marketing (Carmel)",
+      "assets/media/v2/servicio-marketing-carmel.webp",
+      "img"
+     ],
+     [
+      "Servicio 002 Redes (Jorge, Brincobebetos)",
+      "assets/media/v2/servicio-redes-jorge-brincobebetos.webp",
+      "img"
+     ],
+     [
+      "Servicio 003 Branding (identidades)",
+      "assets/media/v2/servicio-branding-identidades.webp",
+      "img"
+     ],
+     [
+      "Servicio 004 Diseño web (EM Homes, Otro Plan)",
+      "assets/media/v2/servicio-web-portal-em-homes-otro-plan.webp",
+      "img"
+     ],
+     [
+      "Servicio 005 IA (asistente EM Homes)",
+      "assets/media/v2/servicio-ia-asistente-em-homes.webp",
+      "img"
+     ],
+     [
+      "Cortina de servicios (Carmel)",
+      "assets/media/v2/servicios-cortina-carmel.webp",
+      "img"
+     ]
+    ]
+   },
+   {
+    "t": "Portafolio: Previews",
+    "i": [
+     [
+      "Proyecto 01 Fondo (Madeira)",
+      "assets/media/v2/proyecto-madeira.webp",
+      "img"
+     ],
+     [
+      "Proyecto 02 Fondo (Brincobebetos)",
+      "assets/media/v2/proyecto-brincobebetos.webp",
+      "img"
+     ],
+     [
+      "Proyecto 03 Fondo (Carmel)",
+      "assets/media/v2/proyecto-carmel.webp",
+      "img"
+     ],
+     [
+      "Proyecto 04 Fondo (Mike's Barber)",
+      "assets/media/v2/proyecto-mikes-barber.webp",
+      "img"
+     ]
+    ]
+   },
+   {
+    "t": "Showreel: Videos",
+    "i": [
+     [
+      "Showreel principal",
+      "assets/media/v2/showreel-king-tomato-2026.mp4",
+      "video"
+     ],
+     [
+      "Grid 1 (Madeira amenidades)",
+      "assets/media/v2/reel-grid-madeira-alberca.mp4",
+      "video"
+     ],
+     [
+      "Grid 2 (Mike's Barber)",
+      "assets/media/v2/reel-grid-mikes-barber.mp4",
+      "video"
+     ],
+     [
+      "Grid 3 (Brincobebetos)",
+      "assets/media/v2/reel-grid-brincobebetos.mp4",
+      "video"
+     ],
+     [
+      "Grid 4 (Carmel amenidades)",
+      "assets/media/v2/reel-grid-carmel-amenidades.mp4",
+      "video"
+     ],
+     [
+      "Grid 5 (KOVA)",
+      "assets/media/v2/reel-grid-kova.mp4",
+      "video"
+     ],
+     [
+      "Grid 6 (Carmel cinematográfico)",
+      "assets/media/v2/reel-grid-carmel.mp4",
+      "video"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "k": "nosotros",
+  "t": "Nosotros",
+  "g": [
+   {
+    "t": "Hero: Reels de Fondo",
+    "i": [
+     [
+      "Reel 1 (Madeira)",
+      "assets/media/v2/reel-madeira-escalera.webp",
+      "img"
+     ],
+     [
+      "Reel 2 (Mike's Barber)",
+      "assets/media/v2/reel-mikes-barber.webp",
+      "img"
+     ],
+     [
+      "Reel 3 (Brincobebetos)",
+      "assets/media/v2/reel-bebetos-donxu.webp",
+      "img"
+     ],
+     [
+      "Reel 4 (Carmel)",
+      "assets/media/v2/reel-carmel-torre.webp",
+      "img"
+     ],
+     [
+      "Reel 5 (Babam)",
+      "assets/media/v2/reel-babam.webp",
+      "img"
+     ],
+     [
+      "Reel 6 (Jorge)",
+      "assets/media/v2/reel-jorge.webp",
+      "img"
+     ]
+    ]
+   },
+   {
+    "t": "Video del Proceso",
+    "i": [
+     [
+      "Video proceso (Carmel)",
+      "assets/media/v2/video-proceso-carmel.mp4",
+      "video"
+     ]
+    ]
+   },
+   {
+    "t": "Proceso: Fotos de Pasos",
+    "i": [
+     [
+      "Proceso 01 Descubrir",
+      "assets/media/v2/proceso-01-descubrir.webp",
+      "img"
+     ],
+     [
+      "Proceso 02 Planificar",
+      "assets/media/v2/proceso-02-planificar.webp",
+      "img"
+     ],
+     [
+      "Proceso 03 Ejecutar",
+      "assets/media/v2/proceso-03-ejecutar.webp",
+      "img"
+     ],
+     [
+      "Proceso 04 Colaborar",
+      "assets/media/v2/proceso-04-colaborar.webp",
+      "img"
+     ],
+     [
+      "Proceso 05 Refinar",
+      "assets/media/v2/proceso-05-refinar.webp",
+      "img"
+     ]
+    ]
+   },
+   {
+    "t": "CTA: Carrusel en Arco",
+    "i": [
+     [
+      "Arco 1",
+      "assets/media/v2/arco-01.webp",
+      "img"
+     ],
+     [
+      "Arco 2",
+      "assets/media/v2/arco-02.webp",
+      "img"
+     ],
+     [
+      "Arco 3",
+      "assets/media/v2/arco-03.webp",
+      "img"
+     ],
+     [
+      "Arco 4",
+      "assets/media/v2/arco-04.webp",
+      "img"
+     ],
+     [
+      "Arco 5",
+      "assets/media/v2/arco-05.webp",
+      "img"
+     ],
+     [
+      "Arco 6",
+      "assets/media/v2/arco-06.webp",
+      "img"
+     ],
+     [
+      "Arco 7",
+      "assets/media/v2/arco-07.webp",
+      "img"
+     ],
+     [
+      "Arco 8",
+      "assets/media/v2/arco-08.webp",
+      "img"
+     ],
+     [
+      "Arco 9",
+      "assets/media/v2/arco-09.webp",
+      "img"
+     ],
+     [
+      "Arco 10",
+      "assets/media/v2/arco-10.webp",
+      "img"
+     ],
+     [
+      "Arco 11",
+      "assets/media/v2/arco-11.webp",
+      "img"
+     ],
+     [
+      "Arco 12",
+      "assets/media/v2/arco-12.webp",
+      "img"
+     ],
+     [
+      "Arco 13",
+      "assets/media/v2/arco-13.webp",
+      "img"
+     ],
+     [
+      "Arco 14",
+      "assets/media/v2/arco-14.webp",
+      "img"
+     ],
+     [
+      "Arco 15",
+      "assets/media/v2/arco-15.webp",
+      "img"
+     ],
+     [
+      "Arco 16",
+      "assets/media/v2/arco-16.webp",
+      "img"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "k": "portafolio",
+  "t": "Portafolio",
+  "g": [
+   {
+    "t": "Proyectos: Cards",
+    "i": [
+     [
+      "Card 1 Madeira, Fondo",
+      "assets/media/v2/portafolio-madeira.webp",
+      "img"
+     ],
+     [
+      "Card 2 Brincobebetos, Fondo",
+      "assets/media/v2/portafolio-brincobebetos.webp",
+      "img"
+     ],
+     [
+      "Card 3 Carmel, Fondo",
+      "assets/media/v2/portafolio-carmel.webp",
+      "img"
+     ],
+     [
+      "Card 4 Casa Barrica, Fondo",
+      "assets/media/v2/portafolio-casa-barrica.webp",
+      "img"
+     ]
+    ]
+   }
+  ]
+ }
+]

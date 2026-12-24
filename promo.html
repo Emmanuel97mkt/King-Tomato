@@ -300,4 +300,5 @@ $$('video[data-v]').forEach(v=>{near.observe(v);vio.observe(v)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
 if(!red&&matchMedia('(hover:hover)').matches)$('#top').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('#spot').style.setProperty('--x',(x+.5)*100+'%');$('#spot').style.setProperty('--y',(y+.5)*100+'%');nm.style.translate=`${x*-24}px ${y*-12}px`;$('#site').style.translate=`${x*22}px ${y*12}px`});
 </script>
+<script src="/assets/js/medir.js?v=1" defer></script>
 </body></html>

@@ -1,17 +1,15 @@
 /* ============================================================
    KING TOMATO — form-handler.js
-   Envío real de los formularios de contacto (Inicio y Contacto).
-   Usa FormSubmit (https://formsubmit.co), sin servidor propio.
-   El primer envío manda un correo de activación a CONTACT_EMAIL:
-   hay que abrirlo y confirmar una sola vez.
-   Si el servicio falla, abre el correo del visitante con el mensaje
-   ya escrito, para que ningún contacto se pierda.
+   Formularios de Inicio y Contacto. El mensaje se guarda en el
+   Panel de Gestión y llega por correo a hola@kingtomato.com.mx.
+   Si algo falla, abre el correo del visitante con el mensaje ya
+   escrito, para que ningún contacto se pierda.
    ============================================================ */
 (function () {
   'use strict';
 
   var CONTACT_EMAIL = 'hola@kingtomato.com.mx';
-  var ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
+  var ENDPOINT = '/api/academia/contacto';
 
   function val(form, selectors) {
     for (var i = 0; i < selectors.length; i++) {
@@ -72,19 +70,15 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          Nombre: data.nombre,
-          Correo: data.correo,
-          Mensaje: data.mensaje,
-          Pagina: window.location.pathname,
-          _replyto: data.correo,
-          _subject: 'Nuevo proyecto desde kingtomato.com.mx: ' + data.nombre,
-          _template: 'table',
-          _captcha: 'false'
+          nombre: data.nombre,
+          correo: data.correo,
+          mensaje: data.mensaje,
+          pagina: window.location.pathname
         })
       })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
-          if (!res.ok || String(res.j.success) === 'false') throw new Error(res.j.message || 'error');
+          if (!res.ok) throw new Error(res.j.error || 'error');
           if (btn) setLabel(btn, '¡MENSAJE ENVIADO!');
           form.reset();
           if (window.gtag) window.gtag('event', 'generate_lead', { form: window.location.pathname });

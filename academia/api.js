@@ -47,10 +47,10 @@ const cuentas = new Map();
 function tope(k, max, ms) { const t = Date.now(), v = (cuentas.get(k) || []).filter(x => t - x < ms); if (v.length >= max) { cuentas.set(k, v); return true; } v.push(t); cuentas.set(k, v); return false; }
 setInterval(() => { const t = Date.now(); for (const [k, v] of cuentas) if (!v.length || t - v[v.length - 1] > DIA) cuentas.delete(k); if (db) { run("DELETE FROM enlaces WHERE expira<?", t); run("DELETE FROM sesiones WHERE expira<?", t); run("DELETE FROM gestion WHERE expira<?", t); } }, 60 * MIN).unref();
 
-async function correo(para, asunto, html, texto) {
+async function correo(para, asunto, html, texto, op = {}) {
   if (!ENV.RESEND_API_KEY) { if (!EN_RAILWAY) console.log("[correo de prueba]", para, texto); return !EN_RAILWAY; }
   try {
-    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + ENV.RESEND_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ from: REMITE, reply_to: "hola@kingtomato.com.mx", to: [para], subject: asunto, html, text: texto }), signal: AbortSignal.timeout(12000) });
+    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + ENV.RESEND_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ from: op.de || REMITE, reply_to: op.responder || "hola@kingtomato.com.mx", to: [para], subject: asunto, html, text: texto }), signal: AbortSignal.timeout(12000) });
     if (!r.ok) console.error("Resend respondió", r.status); return r.ok;
   } catch (e) { console.error("Correo:", e.message); return false; }
 }
@@ -98,6 +98,8 @@ function ficha(a) {
   return { nombre: a.nombre, ruta: a.ruta, minutos: a.minutos, meta: a.meta, hechas: av.map(x => x.leccion), racha: racha(av.map(x => x.dia)), hoy: av.filter(x => x.dia === hoy()).map(x => x.leccion), admin: esAdmin(a), inicio: a.inicio || "", opinion: !!uno("SELECT 1 x FROM opiniones WHERE alumno=?", a.id) };
 }
 
+const sitio = require("./sitio")({ db, q, uno, run, tope, hoy, correo, plantilla, esc, MIN, DIA, CARPETA, ADMINS });
+
 module.exports = async function academia(req, res, ruta, SEG) {
   const di = (code, obj, extra) => { res.writeHead(code, Object.assign({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }, SEG, extra)); res.end(JSON.stringify(obj)); };
   try {
@@ -108,16 +110,23 @@ module.exports = async function academia(req, res, ruta, SEG) {
       if (que === "yo") return a ? di(200, ficha(a)) : di(401, { error: "Entra con tu correo." });
       if (que === "panel" && (gestor(req) || esAdmin(a))) {
         const av = q("SELECT alumno, leccion, dia, cara FROM avance");
-        return di(200, { alumnos: q("SELECT id,nombre,correo,whatsapp,instagram,ruta,minutos,meta,estado,avisos,alta,cupon,confirmado,inicio FROM alumnos ORDER BY alta DESC").filter(x => !ADMINS.includes(x.correo)).map(x => { const m = av.filter(v => v.alumno === x.id); return Object.assign({}, x, { hechas: m.length, racha: racha(m.map(v => v.dia)), ultima: m.map(v => v.dia).sort().pop() || "" }); }), caras: av.map(v => [v.leccion, v.cara]), cupones: q("SELECT codigo,lugares,vence FROM cupones ORDER BY creada DESC").map(c => Object.assign({}, c, { usados: usados(c.codigo) })), opiniones: q("SELECT a.nombre, o.texto, o.publicar, o.sigue FROM opiniones o JOIN alumnos a ON a.id=o.alumno ORDER BY o.fecha DESC"), pagos: q("SELECT p.id, p.alumno, a.nombre, p.monto, p.metodo, p.fecha, p.nota FROM pagos p LEFT JOIN alumnos a ON a.id=p.alumno ORDER BY p.fecha DESC, p.id DESC"), hoy: hoy() });
+        return di(200, { alumnos: q("SELECT id,nombre,correo,whatsapp,instagram,ruta,minutos,meta,estado,avisos,alta,cupon,confirmado,inicio FROM alumnos ORDER BY alta DESC").filter(x => !ADMINS.includes(x.correo)).map(x => { const m = av.filter(v => v.alumno === x.id); return Object.assign({}, x, { hechas: m.length, racha: racha(m.map(v => v.dia)), ultima: m.map(v => v.dia).sort().pop() || "" }); }), caras: av.map(v => [v.leccion, v.cara]), cupones: q("SELECT codigo,lugares,vence FROM cupones ORDER BY creada DESC").map(c => Object.assign({}, c, { usados: usados(c.codigo) })), opiniones: q("SELECT a.nombre, o.texto, o.publicar, o.sigue FROM opiniones o JOIN alumnos a ON a.id=o.alumno ORDER BY o.fecha DESC"), pagos: q("SELECT p.id, p.alumno, p.contacto, COALESCE(a.nombre, c.nombre) nombre, p.concepto, p.monto, p.metodo, p.fecha, p.nota FROM pagos p LEFT JOIN alumnos a ON a.id=p.alumno LEFT JOIN contactos c ON c.id=p.contacto ORDER BY p.fecha DESC, p.id DESC"), contactos: sitio.contactos(), meta: +(sitio.ajuste("meta") || 0), hoy: hoy() });
       }
-      return di(que === "panel" ? 403 : 404, { error: "Sin acceso." });
+      if (["metricas", "imagenes"].includes(que) && (gestor(req) || esAdmin(a))) return di(200, que === "imagenes" ? sitio.galeria() : sitio.metricas(+new URL(req.url, "http://x").searchParams.get("dias")));
+      return di(["panel", "metricas", "imagenes"].includes(que) ? 403 : 404, { error: "Sin acceso." });
     }
     if (req.method !== "POST") return di(405, { error: "Método no permitido." });
     // Solo se aceptan envíos hechos desde la propia página
     let origen = ""; try { origen = new URL(req.headers.origin || "").host; } catch (e) {}
+    if (que === "imagen" && origen === req.headers.host) {
+      if (!gestor(req) && !esAdmin(quien(req))) return di(401, { error: "Entra de nuevo al panel." });
+      const e = await sitio.subir(req, new URL(req.url, "http://x").searchParams.get("ruta")); return e ? di(400, { error: e }) : di(200, { ok: true });
+    }
     if (origen !== req.headers.host || !/^application\/json/.test(req.headers["content-type"] || "")) return di(403, { error: "Envío no permitido." });
     let b; try { b = await leer(req); } catch (e) { return di(400, { error: "Revisa los datos e intenta de nuevo." }); }
 
+    if (que === "visita") { if (!gestor(req)) sitio.visita(req, b, ip); return di(200, {}); }
+    if (que === "contacto") { const [c, e] = sitio.nuevoContacto(b, ip); return di(c, e ? { error: e } : { ok: true }); }
     if (que === "cupon") {
       if (tope("i" + ip, 30, 60 * MIN)) return di(429, { error: "Espera unos minutos e intenta de nuevo." });
       const i = cupon(b.codigo); return i ? di(200, { codigo: i.codigo, vence: i.vence, quedan: i.quedan }) : di(410, { error: "Este cupón ya se agotó o venció." });
@@ -175,17 +184,23 @@ module.exports = async function academia(req, res, ruta, SEG) {
     }
     if (que === "gestion-salir") { run("DELETE FROM gestion WHERE hash=?", huella(llave(req) || "")); return di(200, { ok: true }, { "Set-Cookie": "gestion=; Path=/api/academia; HttpOnly; SameSite=Strict; Max-Age=0" }); }
     const a = quien(req), jefe = gestor(req) || esAdmin(a);
-    if (jefe && ["pago", "quitar-pago", "acceso", "reenviar", "cerrar-cupon"].includes(que)) {
+    if (jefe && ["pago", "quitar-pago", "acceso", "reenviar", "cerrar-cupon", "contacto-guardar", "contacto-borrar", "meta", "imagen-original"].includes(que)) {
       if (que === "quitar-pago") return di(200, { ok: !!run("DELETE FROM pagos WHERE id=?", Number(b.id) || 0).changes });
       if (que === "cerrar-cupon") return di(200, { ok: !!run("UPDATE cupones SET vence=? WHERE codigo=? AND vence>?", Date.now(), String(b.codigo || ""), Date.now()).changes });
-      const x = uno("SELECT * FROM alumnos WHERE id=?", Number(b.id) || 0); if (!x) return di(404, { error: "No está ese alumno." });
+      if (que === "contacto-guardar") { const e = sitio.guardaContacto(b); return e ? di(400, { error: e }) : di(200, { ok: true }); }
+      if (que === "contacto-borrar") return di(200, { ok: !!run("DELETE FROM contactos WHERE id=?", Number(b.id) || 0).changes });
+      if (que === "meta") { const m = Math.round(Number(b.monto) * 100); if (!(m >= 0 && m <= 1e9)) return di(400, { error: "Escribe tu meta en pesos." }); sitio.ajuste("meta", m); return di(200, { ok: true }); }
+      if (que === "imagen-original") { sitio.original(String(b.ruta || "")); return di(200, { ok: true }); }
+      const deContacto = que === "pago" && b.contacto === true;
+      const x = uno(`SELECT * FROM ${deContacto ? "contactos" : "alumnos"} WHERE id=?`, Number(b.id) || 0); if (!x) return di(404, { error: "No está en tu lista." });
       if (que === "acceso") { run("UPDATE alumnos SET estado=? WHERE id=?", b.activo === true ? "activo" : "pausa", x.id); return di(200, { ok: true }); }
       if (que === "reenviar") return x.estado === "activo" ? di(200, { ok: await mandarEnlace(x) }) : di(400, { error: "Primero dale acceso." });
       const m = Math.round(Number(b.monto) * 100), f = String(b.fecha || "");
       if (!(m > 0 && m <= 10000000)) return di(400, { error: "Escribe el monto que recibiste." });
       if (!METODOS.includes(b.metodo)) return di(400, { error: "Elige cómo te pagó." });
       if (!/^\d{4}-\d\d-\d\d$/.test(f) || isNaN(Date.parse(f)) || f > hoy()) return di(400, { error: "Revisa la fecha del pago." });
-      run("INSERT INTO pagos(alumno,monto,metodo,fecha,nota,creado) VALUES(?,?,?,?,?,?)", x.id, m, b.metodo, f, String(b.nota || "").replace(/[<>]/g, "").trim().slice(0, 160), Date.now());
+      run("INSERT INTO pagos(alumno,contacto,concepto,monto,metodo,fecha,nota,creado) VALUES(?,?,?,?,?,?,?,?)", deContacto ? null : x.id, deContacto ? x.id : null, nom(b.concepto) || (deContacto ? "Servicio" : "Curso thinKING con IA"), m, b.metodo, f, String(b.nota || "").replace(/[<>]/g, "").trim().slice(0, 160), Date.now());
+      if (deContacto) { run("UPDATE contactos SET estado='ganado', seguimiento='' WHERE id=?", x.id); return di(200, { ok: true, correo: true }); }
       if (b.acceso !== true || x.estado === "activo") return di(200, { ok: true, correo: true });
       run("UPDATE alumnos SET estado='activo' WHERE id=?", x.id); return di(200, { ok: true, correo: await mandarEnlace(x) });
     }
@@ -218,4 +233,4 @@ module.exports = async function academia(req, res, ruta, SEG) {
     return di(404, { error: "Sin acceso." });
   } catch (e) { console.error("Academia:", e); if (!res.headersSent) di(500, { error: "Algo falló de nuestro lado. Intenta de nuevo." }); }
 };
-module.exports.racha = racha; module.exports.avisaInicio = avisaInicio;
+module.exports.archivo = sitio.archivo; module.exports.editable = sitio.editable; module.exports.racha = racha; module.exports.avisaInicio = avisaInicio;

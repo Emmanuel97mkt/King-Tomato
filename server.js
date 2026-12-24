@@ -7,7 +7,7 @@ const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=
 // Solo se publica lo que el sitio usa; el resto del repositorio queda privado
 const PUBLICO = /^\/(?:[a-z0-9-]+\.html|favicon\.ico|robots\.txt|sitemap\.xml|(?:assets|Recursos|Referencias)\/.+)$/i;
 // Páginas que solo se abren con la liga: sin menú ni buscadores
-const OCULTAS = /^(?:emmanuel-moreno|paneldegestion|panel-imagenes)\.html$/;
+const OCULTAS = /^(?:emmanuel-moreno|paneldegestion)\.html$/;
 const SEG = {
   "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
   "X-Content-Type-Options": "nosniff",
@@ -25,10 +25,11 @@ http.createServer((req, res) => {
   if (ruta === "/" ) ruta = "/index.html";
   else if (!path.extname(ruta) && fs.existsSync(path.join(ROOT, ruta + ".html"))) ruta += ".html";
   const archivo = path.join(ROOT, path.normalize(ruta));
-  const enviar = (f, code) => {
-    const tipo = TIPOS[path.extname(f).toLowerCase()] || "application/octet-stream";
+  const pieza = ruta.slice(1), cambiada = academia.archivo(pieza);
+  const enviar = (f, code, mime) => {
+    const tipo = mime || TIPOS[path.extname(f).toLowerCase()] || "application/octet-stream";
     const st = fs.statSync(f);
-    const cab = Object.assign({ "Content-Type": tipo, "Content-Length": st.size, "Accept-Ranges": "bytes", "Cache-Control": tipo.startsWith("text/html") ? "public, max-age=0, must-revalidate" : "public, max-age=604800" }, SEG);
+    const cab = Object.assign({ "Content-Type": tipo, "Content-Length": st.size, "Accept-Ranges": "bytes", "Cache-Control": tipo.startsWith("text/html") ? "public, max-age=0, must-revalidate" : academia.editable(pieza) ? "public, max-age=3600" : "public, max-age=604800" }, SEG);
     if (OCULTAS.test(path.relative(ROOT, f))) cab["X-Robots-Tag"] = "noindex, nofollow";
     // Safari (iPhone) solo reproduce video si el servidor entrega el archivo por partes
     const r = code === 200 && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
@@ -45,6 +46,7 @@ http.createServer((req, res) => {
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(f).pipe(res);
   };
+  if (cambiada) return enviar(cambiada.f, 200, cambiada.tipo);
   if (!archivo.startsWith(ROOT) || !PUBLICO.test(ruta) || !fs.existsSync(archivo) || !fs.statSync(archivo).isFile()) {
     res.writeHead(302, Object.assign({ Location: "/" }, SEG)); return res.end();
   }
