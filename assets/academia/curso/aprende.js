@@ -3,7 +3,7 @@
 const app = document.getElementById("app"), $ = s => app.querySelector(s), $$ = s => [...app.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const quieto = () => matchMedia("(prefers-reduced-motion:reduce)").matches, espera = ms => new Promise(r => setTimeout(r, ms));
-const LLAVE = "kt-academia-2", base = { nivel: null, ia: "", pts: 0, hechas: {}, vistos: {}, fallos: [], dias: [], sonido: true, meta: 50, hoy: 0, dia: "" };
+const LLAVE = "kt-academia-2", base = { nivel: null, ia: "", pts: 0, hechas: {}, vistos: {}, fallos: [], dias: [], sonido: true, meta: 50, hoy: 0, dia: "", rep: {}, ruta: "" };
 let E = { ...base }; if (!window.KT) try { E = { ...base, ...JSON.parse(localStorage.getItem(LLAVE) || "{}") }; } catch (e) {}
 // En el portal, el avance vive en la cuenta. En la vista previa, solo en el navegador
 const KT = window.KT, RAIZ = KT ? KT.raiz : ""; let cuenta = null, espG = 0, pend = false, reinicia = false;
@@ -13,23 +13,29 @@ async function api(que, datos, sigueVivo) {
 }
 async function manda(v) {
   if (!cuenta || !pend) return; pend = false; const b = { ...E, reinicia }; reinicia = false;
-  try { await api("progreso", b, v); if (E.hechas.p1 && !cuenta.proyectos.includes(1)) { await api("hecho", { leccion: 1, cara: 2 }, v); cuenta.proyectos.push(1); } }
+  try { await api("progreso", b, v); for (let n = Math.max(0, ...cuenta.proyectos) + 1; E.hechas["p" + n]; n++) { await api("hecho", { leccion: n, cara: 2 }, v); cuenta.proyectos.push(n); } }
   catch (e) { pend = true; if (b.reinicia) reinicia = true; if (e.code === 401) return salgo(); clearTimeout(espG); espG = setTimeout(manda, 15000); }
 }
 const salgo = () => location.replace(KT.viejo + "#entrar");
 const guarda = () => { try { localStorage.setItem(KT ? LLAVE + "-c" : LLAVE, JSON.stringify(KT ? { de: cuenta?.nombre, E } : E)); } catch (e) {} if (cuenta) { pend = true; clearTimeout(espG); espG = setTimeout(manda, 700); } };
 if (KT) { addEventListener("pagehide", () => manda(true)); document.addEventListener("visibilitychange", () => { if (document.hidden) manda(true); }); addEventListener("online", () => manda()); }
 const HOY = () => new Date().toLocaleDateString("en-CA"); if (E.dia !== HOY()) { E.dia = HOY(); E.hoy = 0; }
+// Repaso espaciado: cada acierto aleja la pregunta y cada tropiezo la trae de vuelta. rep guarda [caja, próximo día]
+const DIAS = [0, 1, 3, 7, 16, 35], en = n => new Date(Date.now() + n * 864e5).toLocaleDateString("en-CA");
+const anota = (id, ok, ya) => { if (!id) return; if (ok && E.rep[id]?.[1] > HOY()) return; const c = E.rep[id]?.[0] || 0, n = ok ? Math.min(5, c ? c + 1 : 2) : 1; E.rep[id] = [n, ya ? HOY() : en(DIAS[n])]; };
+const tocan = () => Object.keys(E.rep).filter(id => E.rep[id][1] <= HOY() && POR[id]);
+const migra = () => { E.rep ||= {}; E.fallos.forEach(id => { E.rep[id] ||= [1, HOY()]; }); E.fallos = []; };
+const ru = () => E.ruta || cuenta?.ruta || "empleado", RUTAS = { empleado: "Empleado", negocio: "Negocio propio", independiente: "Independiente" };
 const racha = () => { let n = 0; for (let i = E.dias.includes(HOY()) ? 0 : 1; ; i++) { if (E.dias.includes(new Date(Date.now() - i * 864e5).toLocaleDateString("en-CA"))) n++; else return n; } };
-const LEC = UNIDADES.flatMap(u => u.l), NIV = ["Explorador", "Practicante", "Pro"], lista = () => LEC.filter(l => !l.pronto);
+const LEC = UNIDADES.flatMap(u => u.l), NIV = ["Explorador", "Practicante", "Pro"], lista = () => LEC;
 const toca = p => !p.n || (p.n === "x" ? E.nivel === 2 : p.n === "b" ? !E.nivel : E.nivel < 2);
 const revuelve = a => { a = a.map((x, i) => [x, i]); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const equipo = () => { const u = navigator.userAgent; return /iPhone|iPad|iPod/.test(u) || (/Mac/.test(u) && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(u) ? "android" : "pc"; };
 
 // Emmanuel, el guía. xl usa medio cuerpo; los demás tamaños, solo la cara
 // Cada momento usa un video. veces: cuántas veces se reproduce al aparecer (0 = sin parar). pausa: descanso entre repeticiones
-const FILM = { hola: { veces: 2, pausa: 900 }, habla: { veces: 1 }, piensa: { veces: 0, pausa: 2600 }, celebra: { veces: 0, pausa: 500 }, anima: { veces: 2, pausa: 700 }, corona: { veces: 0, pausa: 900 } };
-const MOMENTO = { feliz: "habla", consejo: "habla", celular: "habla", guino: "hola", trabaja: "hola", sorpresa: "piensa" };
+const FILM = { hola: { veces: 2, pausa: 900 }, habla: { veces: 1 }, piensa: { veces: 0, pausa: 2600 }, celebra: { veces: 0, pausa: 500 }, anima: { veces: 2, pausa: 700 }, pulgar: { veces: 0, pausa: 900 }, invita: { veces: 0, pausa: 1800 }, senala: { veces: 0, pausa: 2200 }, empuja: { veces: 0, desde: 1.75 }, corona: { veces: 0, pausa: 900 } };
+const MOMENTO = { feliz: "habla", consejo: "habla", celular: "senala", guino: "invita", trabaja: "anima", sorpresa: "piensa" };
 const rey = (cara = "hola", cl = "") => { if (cl === "mini") return `<span class="rey mini" aria-hidden="true"><img src="${RAIZ}emma/hola-c.webp" alt=""></span>`; const k = MOMENTO[cara] || cara; return `<span class="rey film ${cl}" data-film="${k}" aria-hidden="true"><img src="${RAIZ}emma/${k}.webp" alt=""></span>`; };
 let hablando = false;
 // El video trae el color arriba y la silueta abajo; aquí se unen para que salga sin fondo
@@ -46,14 +52,15 @@ const filma = () => document.querySelectorAll(".film:not([data-ok])").forEach(el
   v.muted = v.defaultMuted = v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.preload = "auto"; v.src = `${RAIZ}emma/${k}.mp4`; el.append(v, c);
   const pinta1 = () => { try { if (PINCEL(v, x)) el.classList.add("vivo"); } catch (e) { el.classList.remove("vivo"); vivo = false; } };
   const cuadro = () => { if (!vivo || !el.isConnected) return; pinta1(); v.requestVideoFrameCallback ? v.requestVideoFrameCallback(cuadro) : requestAnimationFrame(cuadro); };
-  const va = () => { if (el.isConnected) v.play().catch(() => {}); };
+  const va = () => { if (el.isConnected && F.desde && !n) v.currentTime = F.desde; if (el.isConnected) v.play().catch(() => {}); };
   v.addEventListener("playing", () => { if (!vivo) { vivo = true; cuadro(); } }); v.addEventListener("pause", () => { vivo = false; });
   v.addEventListener("ended", () => { vivo = false; n++; if (k === "habla" && hablando) va(); else if (!F.veces || n < F.veces) setTimeout(va, F.pausa || 0); });
   el.addEventListener("click", va); va();
 });
 new MutationObserver(filma).observe(document.body, { childList: true, subtree: true });
 const voces = si => { hablando = si; if (si) document.querySelectorAll('.film[data-film="habla"] video').forEach(v => v.play().catch(() => {})); };
-addEventListener("load", () => Object.keys(FILM).forEach(k => { new Image().src = `${RAIZ}emma/${k}.webp`; if (!quieto()) fetch(`${RAIZ}emma/${k}.mp4`).then(r => r.blob()).catch(() => {}); }));
+const trae = (...k) => { if (!quieto() && PINCEL) k.forEach(x => { if (!trae[x]) { trae[x] = 1; fetch(`${RAIZ}emma/${x}.mp4`).then(r => r.blob()).catch(() => { trae[x] = 0; }); } }); };
+addEventListener("load", () => { Object.keys(FILM).forEach(k => { new Image().src = `${RAIZ}emma/${k}.webp`; }); trae("empuja", "habla", "pulgar"); });
 const ICO = { cerebro: "M4 7h10M4 12h16M4 17h7", tres: "M6 8a3 3 0 1 0 .01 0M18 8a3 3 0 1 0 .01 0M12 15a3 3 0 1 0 .01 0", celular: "M8 3h8a1.5 1.5 0 0 1 1.500 1.500v15a1.500 1.500 0 0 1-1.500 1.500H8a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 8 3ZM11 18h2", chispa: "M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3", escudo: "M12 3l7 3v6c0 5-3 7.500-7 9-4-1.500-7-4-7-9V6l7-3ZM9 12l2 2 4-4", corona: "M4 18h16M4 15 3 7l5 4 4-6 4 6 5-4-1 8H4Z", calendario: "M4 6h16v14H4ZM4 10h16M8 3v4M16 3v4", hoja: "M6 3h8l4 4v14H6ZM9 12h6M9 16h6", voz: "M12 4a2.500 2.500 0 0 1 2.500 2.500v5a2.500 2.500 0 0 1-5 0v-5A2.500 2.500 0 0 1 12 4ZM6 11a6 6 0 0 0 12 0M12 17v4", lupa: "M11 5a6 6 0 1 0 .01 0M15.500 15.500 20 20", tabla: "M4 5h16v14H4ZM4 10h16M4 14.500h16M10 5v14", barras: "M5 20v-7M12 20V5M19 20v-10", pantalla: "M3 5h18v11H3ZM9 20h6M12 16v4", foto: "M4 7h4l2-3h4l2 3h4v12H4ZM12 10a3 3 0 1 0 .01 0", ruta: "M6 20c0-5 12-4 12-9S6 8 6 4M6 4h.01M18 11h.01M6 20h.01", repaso: "M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5", libro: "M4 5c3-1.500 6-1 8 1 2-2 5-2.500 8-1v14c-3-1.500-6-1-8 1-2-2-5-2.500-8-1ZM12 6v14", yo: "M12 4a4 4 0 1 0 .01 0M5 20c1-4 4-6 7-6s6 2 7 6", ok: "M5 13l4 4L19 7", son: "M4 10v4h4l5 4V6L8 10ZM17 9a4 4 0 0 1 0 6", mudo: "M4 10v4h4l5 4V6L8 10ZM17 10l4 4M21 10l-4 4" };
 const ic = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
 
@@ -65,10 +72,14 @@ const ir = h => { if (location.hash === "#" + h) ruta(); else location.hash = h;
 const lee = t => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t), v = speechSynthesis.getVoices(); u.lang = "es-MX"; u.rate = .95; u.voice = v.find(x => /es[-_]MX/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)) || null; u.onstart = () => voces(true); u.onend = u.onerror = () => voces(false); speechSynthesis.speak(u); } catch (e) {} };
 const voz = "speechSynthesis" in window;
 const pinta = h => { voces(false); try { speechSynthesis.cancel(); } catch (e) {} app.innerHTML = h; scrollTo(0, 0); };
-const pie = v => `<nav class="tb" aria-label="Secciones">${[["ruta", "Ruta"], ["repaso", "Repaso"], ["libro", "Biblioteca"], ["yo", "Tú"]].map(([k, t]) => `<a href="#${k}"${k === v ? ' aria-current="page"' : ""}>${ic(k)}<span>${t}</span>${k === "repaso" && E.fallos.length ? `<i>${E.fallos.length}</i>` : ""}</a>`).join("")}</nav>`;
+const pie = v => `<nav class="tb" aria-label="Secciones">${[["ruta", "Ruta"], ["repaso", "Repaso"], ["libro", "Biblioteca"], ["yo", "Tú"]].map(([k, t]) => `<a href="#${k}"${k === v ? ' aria-current="page"' : ""}>${ic(k)}<span>${t}</span>${k === "repaso" && tocan().length ? `<i>${tocan().length}</i>` : ""}</a>`).join("")}</nav>`;
 const cap = p => `<span class="cp" style="--p:${p}" role="img" aria-label="Avance ${Math.round(p * 100)} por ciento"><i></i>${rey("hola", "mini")}</span>`;
-const abierta = l => { const L = lista(), i = L.indexOf(l); return i >= 0 && (l.reto || i === 0 || !!E.hechas[l.k] || !!E.hechas[L[i - 1].k] || (E.nivel === 2 && L.slice(0, i).length < 6)); };
+const abierta = l => { const L = lista(), i = L.indexOf(l); if (i < 0) return false; if (E.hechas[l.k] || i === 0) return true; if (l.reto) return l.k === "a6" || UNI(l).l.every(x => x === l || E.hechas[x.k]); return E.nivel === 2 || !!E.hechas[L[i - 1].k] || (!!L[i - 1].reto && L[i - 1].k !== "a6" && !!E.hechas[L[i - 2].k]); };
+const UNI = l => UNIDADES.find(u => u.l.includes(l));
 const actual = () => lista().find(l => !E.hechas[l.k]);
+
+// Todo lo que se puede repasar, por clave: preguntas de las lecciones y preguntas para recordar sin pistas
+const POR = {}; LEC.forEach(l => { (l.p || []).forEach(p => { if (p.id) POR[p.id] = { ...p, de: l.k }; }); (l.r || []).forEach(([t, e], i) => { const id = "r" + l.k + "ab"[i]; POR[id] = { y: "recuerda", id, t, e, de: l.k }; }); }); migra();
 
 /* ---------- Diagnóstico ---------- */
 function diagnostico() {
@@ -89,12 +100,11 @@ function diagnostico() {
 /* ---------- Ruta ---------- */
 function mapa() {
   const act = actual(), rt = racha(), pct = Math.min(1, E.hoy / E.meta), hechas = Object.keys(E.hechas).length; let n = 0;
-  const saluda = !hechas ? "Aquí empieza tu ruta" : !act ? KT ? "Sigue con tus proyectos" : "Completaste lo que está abierto" : E.hoy >= E.meta ? "Meta de hoy cumplida" : rt > 1 ? `Llevas ${rt} días seguidos` : "Seguimos donde te quedaste";
+  const saluda = !hechas ? "Aquí empieza tu ruta" : !act ? "Completaste todo el curso" : E.hoy >= E.meta ? "Meta de hoy cumplida" : rt > 1 ? `Llevas ${rt} días seguidos` : "Seguimos donde te quedaste";
   pinta(`<div class="mp"><header class="es"><a href="#yo" class="nv">${NIV[E.nivel]}</a><div><span title="Días seguidos"><b>${rt}</b> ${rt === 1 ? "día" : "días"}</span><span title="Puntos"><b>${E.pts}</b> pts</span></div></header>
   <section class="hy"><div><h1>${saluda}</h1><p>${E.hoy >= E.meta ? `${E.hoy} puntos hoy, tu meta era ${E.meta}` : `${E.hoy} de ${E.meta} puntos hoy`}</p></div>${cap(pct)}</section>
-  <div class="cam">${UNIDADES.map((u, ui) => { const tot = u.l.filter(l => !l.pronto), ya = tot.filter(l => E.hechas[l.k]).length; return `<section class="un u${ui}"><div class="ub"><div><span class="b">Nivel ${ui + 1}</span><h2>${u.t}</h2><p>${u.s}</p></div>${tot.length || KT ? `<span class="b">${u.l.filter(l => E.hechas[l.k] || (KT && l.k[0] === "p" && cuenta.proyectos.includes(+l.k.slice(1)))).length} de ${u.l.length}</span>` : ""}</div><ol>${u.l.map(l => { const x = Math.round(Math.sin(n++ * 1.05) * 76), ant = KT && l.pronto && +l.k.slice(1), antOk = ant && cuenta.proyectos.includes(ant), antAb = ant && (antOk || cuenta.proyectos.includes(ant - 1)), ok = E.hechas[l.k] || antOk, ab = !l.pronto && abierta(l), ya = l === act || (!act && antAb && !antOk); return `<li style="--x:${x}px" class="${x > 0 ? "iz " : ""}${ok ? "ok" : ab || antAb ? "ab" : "no"}${ya ? " ya" : ""}${l.reto ? " re" : ""}"><button ${antAb ? `data-ant="${ant}"` : ab ? `data-l="${l.k}"` : `data-no="${l.pronto && !KT ? "Esta lección se abre pronto" : "Termina la anterior para abrirla"}"`} aria-label="${l.t}${ok ? ", hecha" : ab || antAb ? "" : ", cerrada"}">${ic(ok && !l.reto ? "ok" : l.i)}</button><span>${l.t}</span>${ya ? `<em>${rey("hola", "gu")}<b>${hechas ? "Sigue aquí" : "Empieza aquí"}</b></em>` : ""}</li>`; }).join("")}</ol></section>`; }).join("")}</div></div>${pie("ruta")}<div class="ho" hidden></div>`);
-  $$("[data-l]").forEach(b => b.addEventListener("click", () => { S.toc(); const l = LEC.find(x => x.k === b.dataset.l), h = $(".ho"); h.hidden = false; h.innerHTML = `<div class="hf"></div><div class="hc" role="dialog" aria-modal="true" aria-label="${l.t}"><h2>${l.t}</h2><p>${l.reto ? "6 preguntas de todo el nivel. Con 5 correctas te llevas la corona." : `${l.m} minutos, ${l.p.filter(toca).length + 1} pasos cortos`}${E.hechas[l.k] ? ". Ya la completaste, puedes repetirla." : ""}</p><a class="bt m" href="#l-${l.k}">${E.hechas[l.k] ? "Repetir" : "Empezar"}</a>${!l.reto && !E.hechas[l.k] && l.k[0] === "a" ? `<a class="lk" href="#l-a6">Esto ya lo sé, quiero el reto</a>` : ""}</div>`; $(".hf").addEventListener("click", () => { h.hidden = true; b.focus(); }); $(".hc a").focus({ preventScroll: true }); }));
-  $$("[data-ant]").forEach(b => b.addEventListener("click", async () => { S.toc(); await manda(); location.href = KT.viejo + "#leccion-" + b.dataset.ant; }));
+  ${tocan().length >= 3 ? `<a class="rt" href="#repaso">${ic("repaso")}<span><b>Tu repaso de hoy</b>${tocan().length} preguntas, ${Math.max(1, Math.round(Math.min(10, tocan().length) / 3))} min</span></a>` : ""}<div class="cam">${UNIDADES.map((u, ui) => { return `<section class="un u${ui}"><div class="ub"><div><span class="b">Nivel ${ui + 1}</span><h2>${u.t}</h2><p>${u.s}</p></div><span class="b">${u.l.filter(l => E.hechas[l.k]).length} de ${u.l.length}</span></div><ol>${u.l.map(l => { const x = Math.round(Math.sin(n++ * 1.05) * 76), ok = E.hechas[l.k], ab = abierta(l), ya = l === act; return `<li style="--x:${x}px" class="${x > 0 ? "iz " : ""}${ok ? "ok" : ab ? "ab" : "no"}${ya ? " ya" : ""}${l.reto ? " re" : ""}"><button ${ab ? `data-l="${l.k}"` : `data-no="${l.reto ? "Termina las lecciones de este nivel para abrirla" : "Termina la anterior para abrirla"}"`} aria-label="${l.t}${ok ? ", hecha" : ab ? "" : ", cerrada"}">${ic(ok && !l.reto ? "ok" : l.i)}</button><span>${l.t}</span>${ya ? `<em>${rey("senala", "gu")}<b>${hechas ? "Sigue aquí" : "Empieza aquí"}</b></em>` : ""}</li>`; }).join("")}</ol></section>`; }).join("")}</div></div>${pie("ruta")}<div class="ho" hidden></div>`);
+  $$("[data-l]").forEach(b => b.addEventListener("click", () => { S.toc(); const l = LEC.find(x => x.k === b.dataset.l), h = $(".ho"); h.hidden = false; h.innerHTML = `<div class="hf"></div><div class="hc" role="dialog" aria-modal="true" aria-label="${l.t}"><h2>${l.t}</h2><p>${l.reto ? "6 preguntas de todo el nivel, revueltas. Con 5 correctas te llevas la corona." : `${l.m} minutos, ${l.p.filter(toca).length + 1} pasos cortos`}${E.hechas[l.k] ? ". Ya la completaste, puedes repetirla." : ""}</p><a class="bt m" href="#l-${l.k}">${E.hechas[l.k] ? "Repetir" : "Empezar"}</a>${!l.reto && !E.hechas[l.k] && l.k[0] === "a" ? `<a class="lk" href="#l-a6">Esto ya lo sé, quiero el reto</a>` : ""}</div>`; $(".hf").addEventListener("click", () => { h.hidden = true; b.focus(); }); $(".hc a").focus({ preventScroll: true }); }));
   $$("[data-no]").forEach(b => b.addEventListener("click", () => aviso(b.dataset.no)));
   const y = $("li.ya"); if (y && hechas) y.scrollIntoView({ block: "center" });
 }
@@ -102,13 +112,33 @@ const aviso = t => { document.querySelector(".av")?.remove(); const a = document
 
 /* ---------- Lección ---------- */
 let Z = null; // sesión en curso
-const PREG = () => LEC.flatMap(l => (l.p || []).map(p => ({ ...p, de: l.k }))).filter(p => p.id && ["elige", "caza", "desliza", "pares", "tienda", "arma"].includes(p.y));
-function abre(k) {
-  const l = LEC.find(x => x.k === k); if (!l || l.pronto || !abierta(l)) return ir("ruta");
-  const ps = l.reto ? revuelve(PREG().filter(p => p.de[0] === "a" && ["elige", "caza", "pares", "arma"].includes(p.y) && (p.n !== "x" || E.nivel === 2))).slice(0, 6).map(x => x[0]) : [...l.p.filter(toca), { y: "resumen" }];
-  Z = { l, ps: [...ps], tot: ps.length, i: 0, bien: 0, prim: 0, preg: 0, pts: 0, repite: new Set(), ini: Date.now() }; paso();
+const PREG = () => Object.values(POR).filter(p => p.y !== "recuerda" && (p.n !== "x" || E.nivel === 2));
+// Al ir a otra app, el celular puede recargar la página. El punto exacto de la lección se guarda aquí
+const SES = LLAVE + "-s", idp = p => p.y === "resumen" ? "fin" : Z.l.p.includes(p) ? Z.l.p.indexOf(p) : p.id;
+const recuerdaZ = x => { if (!Z || Z.rep || Z.l.reto) return; Z.x = x; try { localStorage.setItem(SES, JSON.stringify({ k: Z.l.k, de: cuenta?.nombre || "", t: Date.now(), ps: Z.ps.map(idp), re: [...Z.repite].map(idp), i: Z.i, prim: Z.prim, preg: Z.preg, pts: Z.pts, x })); } catch (e) {} };
+const olvidaZ = () => { try { localStorage.removeItem(SES); } catch (e) {} };
+function retoma(l) {
+  try { const g = JSON.parse(localStorage.getItem(SES) || "null"); if (!g || g.k !== l.k || g.de !== (cuenta?.nombre || "") || !g.i || Date.now() - g.t > 2 * 864e5) return false;
+    const de = x => x === "fin" ? { y: "resumen" } : typeof x === "number" ? l.p[x] : POR[x], ps = g.ps.map(de); if (ps.some(p => !p) || g.i >= ps.length) return false;
+    Z = { l, ps, tot: ps.length, i: g.i, bien: 0, prim: g.prim, preg: g.preg, pts: g.pts, repite: new Set(g.re.map(de)), ini: Date.now() }; const p = ps[g.i]; if (g.x && p.y === "practica") TIPO.practica(p, g.x.d, g.x.e); else if (g.x && p.y === "escribe") TIPO.escribe(p, g.x.tx); else paso(); aviso("Seguimos donde te quedaste"); return true;
+  } catch (e) { return false; }
 }
-function repasa() { const f = PREG().filter(p => E.fallos.includes(p.id)); if (!f.length) return ir("repaso"); Z = { l: { k: "", t: "Repaso" }, rep: 1, ps: f.slice(0, 8), tot: Math.min(8, f.length), i: 0, bien: 0, prim: 0, preg: 0, pts: 0, repite: new Set(), ini: Date.now() }; paso(); }
+function abre(k) {
+  const l = LEC.find(x => x.k === k); if (!l || !abierta(l)) return ir("ruta"); if (!l.reto && retoma(l)) return;
+  let ps; if (l.reto) { const de = UNI(l).l.map(x => x.k); ps = revuelve(PREG().filter(p => de.includes(p.de) && ["elige", "caza", "pares", "arma", "tabla", "barras", "secuencia"].includes(p.y))).slice(0, 6).map(x => x[0]); }
+  else {
+    // Antes de lo nuevo, una o dos preguntas de lo que ya viste. Primero las que tocan hoy
+    const an = LEC.slice(0, LEC.indexOf(l)).filter(x => E.hechas[x.k] && x.r), cand = an.flatMap(x => x.r.map((_, i) => POR["r" + x.k + "ab"[i]])).sort((a, b) => ((E.rep[a.id]?.[1] || "9") < (E.rep[b.id]?.[1] || "9") ? -1 : 1));
+    const ult = an.at(-1), pr = cand.find(p => tocan().includes(p.id)) || (ult && POR["r" + ult.k + "ab"[Math.random() * 2 | 0]]), ot = cand.find(p => p !== pr && tocan().includes(p.id)); ps = [pr, ot, ...l.p.filter(toca), { y: "resumen" }].filter(Boolean);
+  }
+  Z = { l, ps: [...ps], tot: ps.length, i: 0, bien: 0, prim: 0, preg: 0, pts: 0, repite: new Set(), ini: Date.now() }; paso(); telon(l.t);
+}
+// Mezcla temas a propósito: cambiar de uno a otro ayuda a distinguir cuándo usar cada cosa
+function repasa(todo) { const f = todo ? Object.keys(E.rep).filter(id => POR[id]) : tocan(); if (!f.length) return ir("repaso"); const o = f.sort((a, b) => E.rep[a][1] < E.rep[b][1] ? -1 : 1).slice(0, 10), ps = revuelve(o).map(([id]) => POR[id]); Z = { l: { k: "", t: "Repaso" }, rep: 1, ps, tot: ps.length, i: 0, bien: 0, prim: 0, preg: 0, pts: 0, repite: new Set(), ini: Date.now() }; paso(); }
+// Emmanuel empuja la pared y aparece la lección
+function telon(t) {
+  if (quieto()) return; document.querySelector(".te")?.remove(); const d = document.createElement("div"); d.className = "te"; d.setAttribute("aria-hidden", "true"); d.innerHTML = `<div class="tp"><b>${t}</b>${rey("empuja")}</div>`; document.body.append(d); const q = () => d.remove(); d.addEventListener("click", q); d.addEventListener("animationend", e => { if (e.target === d.firstChild) q(); }); setTimeout(q, 3600);
+}
 // Marco común de cada pantalla
 function marco(c, medio, boton, activo = true) {
   pinta(`<div class="le ${c}"><div class="to"><button class="x" aria-label="Salir de la lección">✕</button>${cap(Z.i / Z.ps.length)}<button class="ay">Ayuda</button></div><div class="ma">${medio}</div><div class="pi" aria-live="polite">${boton === null ? "" : `<button class="bt${["teal", "negro"].includes(c) ? " m" : ""}"${activo ? "" : " disabled"}>${boton || "Seguir"}</button>`}</div></div>`);
@@ -135,10 +165,10 @@ const sigue = () => { Z.i++; Z.i < Z.ps.length ? paso() : fin(); };
 const alSeguir = f => $(".pi .bt")?.addEventListener("click", () => { S.toc(); (f || sigue)(); });
 const BIEN = ["Exacto", "Eso es", "Muy bien", "Así se hace"], MAL = ["Casi", "Por poco", "Buena intención"];
 function juzga(p, ok) {
-  const re = Z.repite.has(p); if (!re) { Z.preg++; if (ok) Z.prim++; }
-  if (ok) { Z.pts += re ? 5 : 10; E.fallos = E.fallos.filter(x => x !== p.id); S.ok(); } else { S.mal(); if (!E.fallos.includes(p.id)) E.fallos.push(p.id); if (!re && !Z.l.reto) { Z.repite.add(p); Z.ps.at(-1).y === "resumen" ? Z.ps.splice(-1, 0, p) : Z.ps.push(p); } }
+  const re = Z.repite.has(p); if (!re) { Z.preg++; if (ok) Z.prim++; anota(p.id, ok, !ok && Z.l.reto); }
+  if (ok) { Z.pts += re ? 5 : 10; S.ok(); } else { S.mal(); if (!re && !Z.l.reto) { Z.repite.add(p); Z.ps.at(-1).y === "resumen" ? Z.ps.splice(-1, 0, p) : Z.ps.push(p); } }
   guarda(); const b = $(".pi"), m = ok ? BIEN : MAL; b.className = "pi " + (ok ? "si" : "ca");
-  b.innerHTML = `<div class="fb">${rey(ok ? "celebra" : "anima", "sm")}<div><b>${m[Math.random() * m.length | 0]}${ok ? ` <span>+${re ? 5 : 10}</span>` : ""}</b><p>${p.e || ""}${ok || re || Z.l.reto ? "" : " Te la vuelvo a preguntar al final."}</p></div></div><button class="bt">Seguir</button>`; alSeguir(); $(".pi .bt").focus({ preventScroll: true }); if (innerHeight < 760) b.scrollIntoView({ block: "end", behavior: quieto() ? "auto" : "smooth" });
+  b.innerHTML = `<div class="fb">${rey(ok ? Z.prim % 3 === 0 ? "celebra" : "pulgar" : "anima", "sm")}<div><b>${m[Math.random() * m.length | 0]}${ok ? ` <span>+${re ? 5 : 10}</span>` : ""}</b><p>${p.e || ""}${ok || re || Z.l.reto ? "" : " Te la vuelvo a preguntar al final."}</p></div></div><button class="bt">Seguir</button>`; alSeguir(); $(".pi .bt").focus({ preventScroll: true }); const H = document.documentElement; if (H.scrollHeight > innerHeight + 8) scrollTo({ top: H.scrollHeight, behavior: quieto() ? "auto" : "smooth" });
 }
 const escribe = async (el, t, v = 13) => { if (quieto()) return void (el.textContent = t); for (let i = 1; i <= t.length && el.isConnected; i += 2) { el.textContent = t.slice(0, i); await espera(v); } el.textContent = t; };
 const copia = async (t, b, el) => { try { await navigator.clipboard.writeText(t); b.textContent = "Copiada"; } catch (e) { getSelection().selectAllChildren(el); b.textContent = "Seleccionada, cópiala"; } S.toc(); };
@@ -147,11 +177,12 @@ const EJ = {
   chat: a => `<div class="ch">${a.map(([q, t]) => `<p class="${q}"><small>${q === "yo" ? "Tú" : "La IA"}</small>${t}</p>`).join("")}</div>`,
   antes: (a, t) => `<div class="an"><div><b>${t[0]}</b><p>${a[0]}</p></div><div class="bu2"><b>${t[1]}</b><p>${a[1]}</p></div></div>`,
   pasos: a => `<ol class="ps">${a.map((t, i) => `<li><b>${i + 1}</b><span>${t}</span></li>`).join("")}</ol>`,
+  hoja: a => `<div class="tw"><table class="hj"><thead><tr><th></th>${a[0].map((_, i) => `<th>${"ABCDEF"[i]}</th>`).join("")}</tr></thead><tbody>${a.map((f, i) => `<tr><th>${i + 1}</th>${f.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`,
   partes: a => `<ol class="pt4">${a.map(([k, t]) => `<li><b>${k}</b><p>${t}</p></li>`).join("")}</ol>`
 };
 const oir = () => voz ? `<button class="oi">${ic("son")}Escuchar</button>` : "";
 const TIPO = {
-  clase(p) { marco("", `<div class="ha${p.t.length > 42 ? " lg" : ""}">${rey("consejo")}<h1>${p.t}</h1></div><div class="lee">${p.x.map(t => `<p>${t}</p>`).join("")}</div>${EJ[p.ej[0]](p.ej[1], p.ej[2])}${oir()}`); $(".oi")?.addEventListener("click", () => lee([p.t, ...p.x, ...p.ej[1].map(x => Array.isArray(x) ? x.join(". ") : x)].join(". "))); alSeguir(); },
+  clase(p) { marco("", `<div class="ha${p.t.length > 42 ? " lg" : ""}">${rey("consejo")}<h1>${p.t}</h1></div>${oir()}<div class="lee">${p.x.map(t => `<p>${t}</p>`).join("")}</div>${EJ[p.ej[0]](p.ej[1], p.ej[2])}`); $(".oi")?.addEventListener("click", () => lee([p.t, ...p.x, ...p.ej[1].map(x => Array.isArray(x) ? x.join(". ") : x)].join(". "))); alSeguir(); },
   resumen() { const l = Z.l; marco("crema2", `<h1>Lo que te llevas</h1><ul class="tl">${l.tl.map(t => `<li>${ic("ok")}<span>${t}</span></li>`).join("")}</ul><div class="hoy"><b>Úsalo hoy</b><p>${l.hoy}</p></div>`, "Terminar lección"); alSeguir(); },
   historia(p) { marco(p.c, `<div class="hi">${rey(p.r, "xl")}<h1>${p.t}</h1><p>${p.s}</p></div>`); alSeguir(); },
   predice(p) {
@@ -159,7 +190,7 @@ const TIPO = {
     $$("[data-i]").forEach(b => b.addEventListener("click", () => { if ($(".pr.ya")) return; S.toc(); $(".pr").classList.add("ya"); b.classList.add("mi"); $("u").textContent = p.o[b.dataset.i][0]; $("u").classList.add("ll"); $(".pi").innerHTML = `<div class="fb">${rey("feliz", "sm")}<div><p>${p.e}</p><small>Porcentajes de ejemplo</small></div></div><button class="bt">Seguir</button>`; $(".pi").classList.add("si"); alSeguir(); }));
   },
   elige(p) {
-    const o = revuelve(p.o); marco("crema2", `<div class="ha${p.t.length > 62 ? " lg" : ""}">${rey("piensa")}<h1>${p.t}</h1></div><div class="op">${o.map(([t, i]) => `<button data-i="${i}">${t}</button>`).join("")}</div>`, null);
+    const o = revuelve(p.o); marco("crema2", `<div class="ha${p.t.length > 62 ? " lg" : ""}">${rey("piensa")}<h1>${p.t}</h1></div>${p.ej ? EJ[p.ej[0]](p.ej[1], p.ej[2]) : ""}<div class="op">${o.map(([t, i]) => `<button data-i="${i}">${t}</button>`).join("")}</div>`, null);
     $$("[data-i]").forEach(b => b.addEventListener("click", () => { if ($(".op.ya")) return; $(".op").classList.add("ya"); const ok = +b.dataset.i === p.ok; b.classList.add(ok ? "si" : "no"); $(`[data-i="${p.ok}"]`).classList.add("si"); juzga(p, ok); }));
   },
   tienda(p) {
@@ -172,10 +203,34 @@ const TIPO = {
   },
   pares(p) {
     const iz = revuelve(p.o.map(x => x[0])), de = revuelve(p.o.map(x => x[1])); let s = null, van = 0, mal = 0;
-    marco("crema2", `<h1>${p.t}</h1><p class="su cm">Paso 1. Toca una tarea de la izquierda.</p><div class="pz"><div>${iz.map(([t, i]) => `<button data-a="${i}">${t}</button>`).join("")}</div><div>${de.map(([t, i]) => `<button data-b="${i}">${t}</button>`).join("")}</div></div>`, null);
-    const di = () => { $(".cm").textContent = !s ? (van ? "Muy bien. Toca otra tarea de la izquierda." : "Paso 1. Toca una tarea de la izquierda.") : s.dataset.a !== undefined ? "Paso 2. Ahora toca la IA que mejor lo hace." : "Ahora toca la tarea que le queda, a la izquierda."; };
+    marco("crema2", `<h1>${p.t}</h1><p class="su cm">Paso 1. Toca una tarjeta de la izquierda.</p><div class="pz"><div>${iz.map(([t, i]) => `<button data-a="${i}">${t}</button>`).join("")}</div><div>${de.map(([t, i]) => `<button data-b="${i}">${t}</button>`).join("")}</div></div>`, null);
+    const di = () => { $(".cm").textContent = !s ? (van ? "Muy bien. Toca otra tarjeta de la izquierda." : "Paso 1. Toca una tarjeta de la izquierda.") : s.dataset.a !== undefined ? "Paso 2. Ahora toca su pareja, a la derecha." : "Ahora toca su pareja, a la izquierda."; };
     const cl = b => { tap(b); if ($(".cm")) di(); }, tap = b => { if (b.disabled) return; if (!s || (s.dataset.a !== undefined) === (b.dataset.a !== undefined)) { s?.classList.remove("se"); s = b; b.classList.add("se"); return S.toc(); } const x = s; s = null; x.classList.remove("se"); if ((x.dataset.a ?? x.dataset.b) === (b.dataset.a ?? b.dataset.b)) { [x, b].forEach(q => { q.classList.add("si"); q.disabled = true; }); if (++van === p.o.length) setTimeout(() => juzga(p, !mal), 250); else S.toc(); } else { mal++; S.mal(); [x, b].forEach(q => { q.classList.add("no"); setTimeout(() => q.classList.remove("no"), 500); }); } };
     $$(".pz button").forEach(b => b.addEventListener("click", () => cl(b)));
+  },
+  tabla(p) {
+    const v = new Set(), n = p.ok.length, k = p.c.length;
+    marco("crema2", `<h1>${p.t}</h1><div class="ta" style="--k:${k}"><div class="tc">${p.c.map(x => `<b>${x}</b>`).join("")}</div>${p.f.map((f, i) => `<button data-i="${i}" aria-pressed="false" aria-label="${esc(f.map((x, z) => p.c[z] + ": " + (x || "vacío")).join(", "))}">${f.map(x => `<span${x ? "" : ' class="va"'}>${x || "vacío"}</span>`).join("")}</button>`).join("")}</div>`, n > 1 ? `Elige ${n}` : null, false);
+    const listo = () => { $(".ta").classList.add("ya"); $$(".ta [data-i]").forEach(b => { const i = +b.dataset.i; b.classList.add(p.ok.includes(i) ? "si" : v.has(i) ? "no" : "x"); }); juzga(p, [...v].every(i => p.ok.includes(i))); };
+    $$(".ta [data-i]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.i; if ($(".ta.ya")) return; S.toc(); if (n === 1) { v.add(i); return listo(); } if (v.has(i)) v.delete(i); else if (v.size < n) v.add(i); b.setAttribute("aria-pressed", v.has(i)); const s = $(".pi .bt"), f = n - v.size; s.disabled = f > 0; s.textContent = f ? `Te ${f === 1 ? "falta 1" : "faltan " + f}` : "Revisar"; }));
+    if (n > 1) $(".pi .bt").addEventListener("click", listo);
+  },
+  barras(p) {
+    const mx = Math.max(...p.f.map(x => x[1])); marco("", `<h1>${p.t}</h1><div class="gb" role="group" aria-label="${p.u}">${p.f.map(([t, n], i) => `<button data-i="${i}" style="--h:${n / mx * 100}%" aria-label="${t}, ${n}"><span>${n}</span><i></i><b>${t}</b></button>`).join("")}</div><p class="un2">${p.u}, eje desde cero</p>`, null);
+    $$(".gb [data-i]").forEach(b => b.addEventListener("click", () => { if ($(".gb.ya")) return; $(".gb").classList.add("ya"); const ok = +b.dataset.i === p.ok; if (!ok) b.classList.add("no"); $(`.gb [data-i="${p.ok}"]`).classList.add("si"); juzga(p, ok); }));
+  },
+  recuerda(p) {
+    marco("teal", `<div class="hi">${rey("piensa")}</div><span class="b">${Z.rep ? "Repaso" : "Antes de empezar, ¿te acuerdas?"}</span><h1>${p.t}</h1><p class="su cm">${COMO.recuerda}</p>`, "Ver la respuesta"); alSeguir(() => {
+      $(".cm").remove(); $("h1").insertAdjacentHTML("afterend", `<div class="ct2" role="status"><p>${p.e}</p></div>`); S.ok();
+      $(".pi").innerHTML = `<p class="cal">¿Cómo te fue?</p><div class="tres">${[["Todavía no", 0], ["Casi", 1], ["La supe", 2]].map(([t, n]) => `<button class="bt${n === 2 ? " m" : " o"}" data-v="${n}">${t}</button>`).join("")}</div>`;
+      $$("[data-v]").forEach(b => b.addEventListener("click", () => { const n = +b.dataset.v, re = Z.repite.has(p); if (!re) anota(p.id, n === 2); Z.pts += re ? 5 : n * 5; if (!n && !re) { Z.repite.add(p); Z.ps.at(-1).y === "resumen" ? Z.ps.splice(-1, 0, p) : Z.ps.push(p); } S.toc(); guarda(); sigue(); }));
+    });
+  },
+  escribe(p, tx = "") {
+    marco("", `<h1>${p.t}</h1><p class="su">${p.s}</p><textarea class="li" rows="6" aria-label="${p.t}" placeholder="Empieza aquí">${esc(tx)}</textarea><p class="su qf"></p>`, "Comparar con un ejemplo", tx.length >= 25);
+    const a = $(".li"), m = () => { tx = a.value.trim().slice(0, 1500); recuerdaZ({ tx }); $(".pi .bt").disabled = tx.length < 25; $(".qf").textContent = tx.length < 25 ? "Escribe al menos una frase completa." : "Muy bien. Agrega lo que quieras o compárala."; }; a.addEventListener("input", m); m();
+    alSeguir(() => { marco("crema2", `<div class="ha">${rey("invita")}<h1>¿Qué le agregarías?</h1></div><div class="an"><div class="bl"><b>La tuya</b><p>${esc(tx)}</p></div><div class="bu2"><b>Un ejemplo</b><p>${p.mo}</p></div></div><p class="su">Marca lo que la tuya sí tiene.</p><div class="ck">${p.ck.map(t => `<label><input type="checkbox"><span>${t}</span></label>`).join("")}</div><div class="dos"><button class="bt o" data-x="ed">Mejorar la mía</button><button class="bt o" data-x="co">Copiar la mía</button></div>`, "Listo, seguir");
+      $("[data-x=ed]").addEventListener("click", () => TIPO.escribe(p, tx)); $("[data-x=co]").addEventListener("click", e => copia(tx, e.target, $(".an p"))); alSeguir(() => { Z.pts += 10 + $$("input:checked").length * 5; sigue(); }); });
   },
   arma(p) {
     const o = revuelve(p.o); let i = 0, mal = 0;
@@ -223,33 +278,45 @@ const TIPO = {
     const o = revuelve(p.o); let i = 0, mal = 0; marco("crema2", `<div class="ha">${rey("piensa")}<h1>${p.t}</h1></div><div class="op sq">${o.map(([t, k]) => `<button data-i="${k}"><b></b>${t}</button>`).join("")}</div>`, null);
     $$("[data-i]").forEach(b => b.addEventListener("click", () => { if (+b.dataset.i === i) { b.classList.add("si"); b.disabled = true; b.firstChild.textContent = ++i; S.toc(); if (i === p.o.length) juzga(p, mal < 2); } else { mal++; S.mal(); b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 450); } }));
   },
-  practica(p, d = {}) {
-    const k = E.ia || "chatgpt", tx = () => esc(p.f(d)).replace(/\[[^\]]+\]/g, "<mark>$&</mark>");
+  practica(q, d = {}, et = -1) {
+    const p = q.v ? { ...q, ...q.v[ru()] } : q, cor = t => "[" + t.replace(/[¿?]/g, "").replace(/^./, x => x.toLowerCase()) + "]", con = { d: false };
+    const ins = () => (typeof p.f === "function" ? p.f(d) : p.f.replace(/\{(\w+)\}/g, (_, z) => (d[z] || "").replace(/[.\s]+$/, "") || cor(p.c.find(x => x[0] === z)[1]))) + (con.d ? "\n\nEstos son los datos:\n" + p.d : "");
+    const k = p.ia === "foto" && E.ia === "claude" ? "gemini" : E.ia || "chatgpt", tx = () => esc(ins()).replace(/\[[^\]]+\]/g, "<mark>$&</mark>");
     marco("", `<h1>${p.t}</h1><p class="su">${p.s}</p><div class="px">${p.c.map(([c, t, e, g]) => `<label>${t}${g ? `<textarea data-c="${c}" rows="3" placeholder="Ej. ${e}">${esc(d[c])}</textarea>` : `<input data-c="${c}" placeholder="Ej. ${e}" autocomplete="off" value="${esc(d[c])}">`}</label>`).join("")}</div>${E.nivel < 2 ? `<button class="lk" data-ej>Llenar con un ejemplo</button>` : ""}`, "Armar mi instrucción");
     $("[data-ej]")?.addEventListener("click", () => p.c.forEach(([c, , e]) => { const i = $(`[data-c="${c}"]`); i.value = d[c] = e; }));
-    $$("[data-c]").forEach(i => i.addEventListener("input", () => { d[i.dataset.c] = i.value.trim().slice(0, 600); }));
-    const rub = () => { marco("", `<div class="ha">${rey("anima")}<h1>¿Cómo te quedó?</h1></div><p class="su">Marca lo que sí cumple. Tú eres quien la califica.</p><div class="ck">${p.r.map(t => `<label><input type="checkbox"><span>${t}</span></label>`).join("")}</div><div class="tip" hidden>Pídele el cambio exacto en el mismo chat. Por ejemplo: “más corto”, “sin el saludo” o “que suene a mí, así escribo: [pega un mensaje tuyo]”.</div>`, "Terminé"); alSeguir(() => { const n = $$("input:checked").length; if (n < p.r.length && $(".tip").hidden) { $(".tip").hidden = false; $(".pi .bt").textContent = n ? "Listo, seguir" : "Lo ajusto después"; return; } Z.pts += 10 + n * 5; sigue(); }); };
-    alSeguir(() => { S.ok(); const pc = equipo() === "pc", a = IAS[k];
-      marco("", `<div class="ha">${rey("celular")}<h1>Llévala a ${a.t}</h1></div><ol class="gu2"><li><b>1</b><div><h2>Copia tu instrucción</h2><div class="tx">${tx()}</div><div class="dos"><button class="bt m" data-x="co">Copiar</button><button class="lk" data-x="ed">Cambiar algo</button></div></div></li><li><b>2</b><div><h2>Abre ${a.t}</h2><a class="bt o" href="${a.web}" target="_blank" rel="noopener">Abrir ${a.t}</a></div></li><li><b>3</b><div><h2>Pégala y envía</h2><p>${pc ? "Haz clic en el cuadro para escribir y presiona Ctrl + V, o Cmd + V en Mac. Luego presiona Enter." : "Deja el dedo un segundo sobre el cuadro para escribir, toca “Pegar” y después la flecha de enviar."}</p>${/\[/.test(p.f(d)) ? `<p>Cambia por tus datos lo que está entre corchetes.</p>` : ""}</div></li><li><b>4</b><div><h2>Regresa aquí</h2><p>Lee lo que te contestó y vuelve a esta pantalla.</p></div></li></ol>${p.m ? `<details class="mu"><summary>Ver una respuesta de ejemplo</summary><p>${p.m}</p></details>` : ""}`, "Ya me contestó");
-      $("[data-x=co]").addEventListener("click", e => copia(p.f(d), e.target, $(".tx"))); $("[data-x=ed]").addEventListener("click", () => TIPO.practica(p, d)); alSeguir(rub); });
+    $$("[data-c]").forEach(i => i.addEventListener("input", () => { d[i.dataset.c] = i.value.trim().slice(0, 600); recuerdaZ({ d, e: -1 }); }));
+    const rub = () => { marco("", `<div class="ha">${rey("invita")}<h1>¿Cómo te quedó?</h1></div><p class="su">Marca lo que sí cumple. Tú eres quien la califica.</p><div class="ck">${p.r.map(t => `<label><input type="checkbox"><span>${t}</span></label>`).join("")}</div><div class="tip" hidden>Pídele el cambio exacto en el mismo chat. Por ejemplo: “más corto”, “sin el saludo” o “que suene a mí, así escribo: [pega un mensaje tuyo]”.</div>`, "Terminé"); alSeguir(() => { const n = $$("input:checked").length; if (n < p.r.length && $(".tip").hidden) { $(".tip").hidden = false; $(".pi .bt").textContent = n ? "Listo, seguir" : "Lo ajusto después"; return; } Z.pts += 10 + n * 5; sigue(); }); };
+    const lleva = e0 => { const pc = equipo() === "pc", a = IAS[k]; let e = e0;
+      marco("", `<div class="ha">${rey("celular")}<h1>Llévala a ${a.t}</h1></div>${p.d ? `<label class="da"><input type="checkbox" data-da><span>Usar datos de ejemplo, no tengo los míos a la mano</span></label>` : ""}<ol class="gu2"><li><b>1</b><div><h2>Copia tu instrucción</h2><div class="tx">${tx()}</div><button class="lk" data-x="ed">Cambiar algo</button></div></li><li><b>2</b><div><h2>Abre ${a.t} y pégala</h2><p>${pc ? "Haz clic en el cuadro para escribir y presiona Ctrl + V, o Cmd + V en Mac. Luego presiona Enter." : "Deja el dedo un segundo sobre el cuadro para escribir, toca “Pegar” y después la flecha de enviar."}</p>${p.adj ? `<p><b>${p.adj}</b></p>` : ""}${/\[/.test(ins()) ? `<p>Cambia por tus datos lo que está entre corchetes.</p>` : ""}</div></li><li><b>3</b><div><h2>Regresa aquí</h2><p>Lee lo que te contestó y vuelve a esta página. Te espero en este mismo punto.</p></div></li></ol>${p.m ? `<details class="mu"><summary>Ver una respuesta de ejemplo</summary><p>${p.m}</p></details>` : ""}`, "Copiar mi instrucción");
+      const pie3 = () => { recuerdaZ({ d, e }); $$(".gu2 li").forEach((x, i) => { x.classList.toggle("ac", i === e); x.classList.toggle("ok", i < e); }); const b = $(".pi");
+        b.innerHTML = e === 0 ? `<button class="bt">Copiar mi instrucción</button><button class="lk" data-x="de">Hacerlo después</button>` : e === 1 ? `<a class="bt m" href="${a.web}" target="_blank" rel="noopener">Abrir ${a.t}</a><button class="lk" data-x="cp">Copiar otra vez</button>` : `<button class="bt">Ya me contestó</button><a class="lk" href="${a.web}" target="_blank" rel="noopener">Volver a abrir ${a.t}</a>`;
+        const m = b.querySelector(".bt"); m.addEventListener("click", async () => { if (e === 0) { const li = document.createElement("i"); await copia(ins(), li, $(".tx")); if (/Selec/.test(li.textContent)) aviso("Mantén presionado el texto y toca Copiar"); else aviso("Instrucción copiada"); e = 1; pie3(); $(".pi .bt").focus({ preventScroll: true }); } else if (e === 1) { e = 2; recuerdaZ({ d, e }); setTimeout(pie3, 400); } else rub(); });
+        b.querySelector("[data-x=cp]")?.addEventListener("click", async () => { const li = document.createElement("i"); await copia(ins(), li, $(".tx")); aviso("Instrucción copiada"); }); b.querySelector("[data-x=de]")?.addEventListener("click", () => { S.toc(); sigue(); });
+      }; pie3();
+      $("[data-da]")?.addEventListener("change", v => { con.d = v.target.checked; $(".tx").innerHTML = tx(); e = 0; pie3(); }); $("[data-x=ed]").addEventListener("click", () => TIPO.practica(q, d)); };
+    alSeguir(() => { S.ok(); lleva(0); }); if (et >= 0) lleva(et);
   }
 };
 function paso() {
-  const p = Z.ps[Z.i], y = p.y;
-  if (DEMO[y] && !E.vistos[y] && E.nivel < 2) { E.vistos[y] = 1; guarda(); marco("", `<h1>Primero, un ejemplo</h1><p class="su">${COMO[y]}</p><div class="dm"></div>`, "Ya entendí, me toca"); demo($(".dm"), DEMO[y]); return alSeguir(paso); }
+  const p = Z.ps[Z.i], y = p.y; recuerdaZ();
+  if (DEMO[y] && !E.vistos[y] && E.nivel < 2) { E.vistos[y] = 1; guarda(); marco("", `<div class="ha">${rey("senala")}<h1>Primero, un ejemplo</h1></div><p class="su">${COMO[y]}</p><div class="dm"></div>`, "Ya entendí, me toca"); demo($(".dm"), DEMO[y]); return alSeguir(paso); }
   TIPO[y](p); const h = $("h1"); if (COMO[y] && y !== "practica" && h && !$(".cm")) (h.closest(".ha") || h).insertAdjacentHTML("afterend", `<p class="su cm">${COMO[y]}</p>`);
   const ha = $(".ma > .ha"), fi = ha?.querySelector(".film"), op = $(".ma > .op, .ma > .cz"), cm = $(".ma > .cm, .ma > .su"); if (fi && op && cm) { const d = document.createElement("div"); d.className = "aso"; op.before(d); d.append(cm, fi); fi.classList.remove("me"); $(".ma").classList.add("con"); }
 }
 function fin() {
+  olvidaZ();
   const l = Z.l, pc = Z.preg ? Z.prim / Z.preg : 1, reto = l.reto, paso5 = !reto || Z.prim >= 5, antes = E.pts;
-  if (paso5) { if (l.k) E.hechas[l.k] = Math.max(E.hechas[l.k] || 0, pc === 1 ? 3 : pc >= .7 ? 2 : 1); if (reto) UNIDADES[0].l.forEach(x => { E.hechas[x.k] ||= 1; }); Z.pts += reto ? 40 : 0; }
+  if (paso5) { (l.r || []).forEach((_, i) => { E.rep["r" + l.k + "ab"[i]] ||= [1, en(1)]; }); if (l.k) E.hechas[l.k] = Math.max(E.hechas[l.k] || 0, pc === 1 ? 3 : pc >= .7 ? 2 : 1); if (reto) if (l.k === "a6") UNIDADES[0].l.forEach(x => { E.hechas[x.k] ||= 1; }); Z.pts += reto ? 40 : 0; }
   E.pts += Z.pts; E.hoy += Z.pts; if (!E.dias.includes(HOY())) E.dias.push(HOY()); guarda(); S.fin(); const min = Math.max(1, Math.round((Date.now() - Z.ini) / 6e4)), sg = actual();
-  pinta(`<div class="le ${paso5 ? "teal" : "crema2"}">${paso5 ? `<div class="cf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="--x:${i * 29 % 100}%;--t:${(i * 17 % 20) / 10}s;--c:${["#94C4B4", "#F0EDE3", "#fff"][i % 3]};--r:${i * 47 % 360}deg"></i>`).join("")}</div>` : ""}<div class="ma hi">${rey(paso5 ? reto ? "corona" : "celebra" : "anima", "xl")}<h1>${Z.rep ? "Repaso hecho" : reto ? paso5 ? "Esta corona es tuya" : `${Z.prim} de 6. Ya casi` : pc === 1 ? "Perfecta" : "Lección completa"}</h1><p>${reto && !paso5 ? "Las que fallaste te esperan en Repaso. Practícalas y vuelve por tu corona." : reto ? "Dominas el nivel Arranca." : Z.rep ? "Lo que se repasa, se queda." : `Terminaste “${l.t}”.`}</p><div class="nu"><div><b data-n="${Z.pts}">0</b><span>puntos</span></div><div><b data-n="${Math.round(pc * 100)}">0</b><span>% a la primera</span></div><div><b data-n="${racha()}">0</b><span>${racha() === 1 ? "día seguido" : "días seguidos"}</span></div></div></div><div class="pi">${paso5 && sg && !Z.rep ? `<a class="bt m" href="#l-${sg.k}">Sigue: ${sg.t}</a><a class="lk" href="#ruta">Ver mi ruta</a>` : `<a class="bt${paso5 ? " m" : ""}" href="#${reto && !paso5 ? "repaso" : "ruta"}">${reto && !paso5 ? "Repasar" : "Ver mi ruta"}</a>`}</div></div>`);
+  pinta(`<div class="le ${paso5 ? "teal" : "crema2"}">${paso5 ? `<div class="cf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="--x:${i * 29 % 100}%;--t:${(i * 17 % 20) / 10}s;--c:${["#94C4B4", "#F0EDE3", "#fff"][i % 3]};--r:${i * 47 % 360}deg"></i>`).join("")}</div>` : ""}<div class="ma hi">${rey(paso5 ? reto ? "corona" : "celebra" : "anima", "xl")}<h1>${Z.rep ? "Repaso hecho" : reto ? paso5 ? "Esta corona es tuya" : `${Z.prim} de 6. Ya casi` : pc === 1 ? "Perfecta" : "Lección completa"}</h1><p>${reto && !paso5 ? "Las que fallaste te esperan en Repaso. Practícalas y vuelve por tu corona." : reto ? `Dominas el nivel ${UNI(l).t}.` : Z.rep ? "Cada acierto aleja la pregunta. Las que cuestan regresan antes." : `Terminaste “${l.t}”.`}</p><div class="nu"><div><b data-n="${Z.pts}">0</b><span>puntos</span></div><div><b data-n="${Math.round(pc * 100)}">0</b><span>% a la primera</span></div><div><b data-n="${racha()}">0</b><span>${racha() === 1 ? "día seguido" : "días seguidos"}</span></div></div></div><div class="pi">${paso5 && sg && !Z.rep ? `<a class="bt m" href="#l-${sg.k}">Sigue: ${sg.t}</a><a class="lk" href="#ruta">Ver mi ruta</a>` : `<a class="bt${paso5 ? " m" : ""}" href="#${reto && !paso5 ? "repaso" : "ruta"}">${reto && !paso5 ? "Repasar" : "Ver mi ruta"}</a>`}</div></div>`);
   $$("[data-n]").forEach(async b => { const n = +b.dataset.n; if (quieto()) return void (b.textContent = n); for (let i = 1; i <= 24; i++) { b.textContent = Math.round(n * (1 - (1 - i / 24) ** 3)); await espera(28); } });
 }
 
 /* ---------- Repaso, biblioteca y perfil ---------- */
-function repaso() { const n = E.fallos.length; pinta(`<div class="pg ctr">${rey(n ? "trabaja" : "celebra", "xl")}<h1>${n ? `${n} ${n === 1 ? "pregunta" : "preguntas"} por dominar` : "Todo dominado"}</h1><p>${n ? "Son las que se te complicaron. Repasarlas otro día es lo que las deja en tu memoria." : "Cuando una pregunta se te complique, aparece aquí para que la repases."}</p><a class="bt m" href="#${n ? "r" : "ruta"}">${n ? "Repasar ahora" : "Ir a mi ruta"}</a></div>${pie("repaso")}`); }
+function repaso() {
+  const n = tocan().length, ids = Object.keys(E.rep).filter(id => POR[id]), prox = ids.map(id => E.rep[id][1]).filter(d => d > HOY()).sort()[0], fijas = ids.filter(id => E.rep[id][0] >= 4).length, dia = d => d === en(1) ? "mañana" : "el " + new Date(d + "T12:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" });
+  pinta(`<div class="pg ctr">${rey(n ? "anima" : ids.length ? "pulgar" : "invita", "xl")}<h1>${n ? `${n} ${n === 1 ? "pregunta" : "preguntas"} para hoy` : ids.length ? "Vas al día" : "Tu repaso empieza con tu primera lección"}</h1><p>${n ? "Regresan justo cuando empiezas a olvidarlas. Unos minutos hoy valen más que una hora al final." : prox ? `Tu próximo repaso es ${dia(prox)}.` : "Lo que aprendas vuelve aquí en 1, 3, 7, 16 y 35 días, hasta que se queda contigo."}</p>${ids.length ? `<p class="su">${fijas} de ${ids.length} ya están en tu memoria de largo plazo</p>` : ""}<a class="bt m" href="#${n ? "r" : "ruta"}">${n ? "Repasar ahora" : "Ir a mi ruta"}</a>${!n && ids.length ? `<a class="lk" href="#rt">Practicar de todos modos</a>` : ""}</div>${pie("repaso")}`);
+}
 let tab = "ias"; function biblio() {
   const d = equipo(); const V = { ias: () => `<div class="bi">${Object.values(IAS).map(a => `<article class="${a.col}"><span class="b">De ${a.de}</span><h2>${a.t}</h2><p class="ap">${a.ap}</p><dl><dt>Su fuerte</dt><dd>${a.fuerte}</dd><dt>Elígela si</dt><dd>${a.si}</dd><dt>Ten en cuenta</dt><dd>${a.ojo}</dd></dl><div class="dos"><a class="bt" href="${a[d]}" target="_blank" rel="noopener">${d === "pc" ? "Descargar" : "Instalar"}</a><a class="bt o" href="${a.web}" target="_blank" rel="noopener">Abrir</a></div></article>`).join("")}</div><h2 class="t2">Especialistas</h2><div class="ot">${OTRAS.map(o => `<article><h2>${o.t}</h2><small>${o.de}</small><p>${o.x}</p><a class="lk" href="${o.web}" target="_blank" rel="noopener">Abrir</a></article>`).join("")}</div><p class="su">Revisado en diciembre de 2026. Estas herramientas cambian seguido.</p>`,
     pal: () => `<input type="search" class="bu" placeholder="Buscar una palabra" aria-label="Buscar una palabra"><dl class="gl">${GLOSARIO.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join("")}</dl>`,
@@ -258,14 +325,14 @@ let tab = "ias"; function biblio() {
   $$("[data-v]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.v; biblio(); })); $$("[data-t]").forEach(b => b.addEventListener("click", () => copia(PLANTILLAS[b.dataset.t][1], b, $("#t" + b.dataset.t))));
   $(".bu")?.addEventListener("input", e => { const n = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), q = n(e.target.value); $$(".gl div").forEach(x => { x.hidden = !n(x.textContent).includes(q); }); });
 }
-function perfil() { const h = Object.keys(E.hechas).length; pinta(`<div class="pg"><div class="ha">${rey("feliz")}<h1>${NIV[E.nivel]}</h1></div><div class="nu"><div><b>${E.pts}</b><span>puntos</span></div><div><b>${racha()}</b><span>${racha() === 1 ? "día seguido" : "días seguidos"}</span></div><div><b>${h}</b><span>${h === 1 ? "lección" : "lecciones"}</span></div></div><h2 class="t2">Tu meta diaria</h2><div class="sg">${[[50, "Ligera"], [100, "Constante"], [150, "Intensa"]].map(([n, t]) => `<button data-m="${n}" aria-pressed="${n === E.meta}">${t}, ${n} pts</button>`).join("")}</div><h2 class="t2">Tu IA para los ejercicios</h2><div class="sg">${Object.keys(IAS).map(k => `<button data-k="${k}" aria-pressed="${k === E.ia}">${IAS[k].t}</button>`).join("")}</div><h2 class="t2">Tu dificultad</h2><div class="sg">${NIV.map((t, i) => `<button data-n="${i}" aria-pressed="${i === E.nivel}">${t}</button>`).join("")}</div><h2 class="t2">Sonidos</h2><div class="sg">${[[1, "Con sonido"], [0, "En silencio"]].map(([k, t]) => `<button data-s="${k}" aria-pressed="${!!k === E.sonido}">${t}</button>`).join("")}</div>${KT ? `<a class="bt o" href="${KT.viejo}#cuenta" style="margin-top:36px">Mi cuenta y mi reconocimiento</a>` : ""}<button class="lk" data-z>Empezar de cero</button></div>${pie("yo")}`);
-  const g = (s, f) => $$(s).forEach(b => b.addEventListener("click", () => { f(b.dataset); guarda(); S.toc(); perfil(); })); g("[data-m]", d => { E.meta = +d.m; }); g("[data-k]", d => { E.ia = d.k; }); g("[data-s]", d => { E.sonido = d.s === "1"; }); g("[data-n]", d => { E.nivel = +d.n; });
-  $("[data-z]").addEventListener("click", e => { if (!e.target.dataset.ya) { e.target.dataset.ya = 1; e.target.textContent = "Toca otra vez para confirmar"; return; } E = { ...base, hechas: {}, vistos: {}, fallos: [], dias: [], dia: HOY() }; reinicia = true; guarda(); ir("inicio"); }); }
-function ruta() { const h = location.hash.slice(1); if (E.nivel === null) return diagnostico(); if (h.startsWith("l-")) return abre(h.slice(2)); ({ r: repasa, repaso, libro: biblio, yo: perfil }[h] || mapa)(); }
+function perfil() { const h = Object.keys(E.hechas).length; pinta(`<div class="pg"><div class="ha">${rey("feliz")}<h1>${NIV[E.nivel]}</h1></div><div class="nu"><div><b>${E.pts}</b><span>puntos</span></div><div><b>${racha()}</b><span>${racha() === 1 ? "día seguido" : "días seguidos"}</span></div><div><b>${h}</b><span>${h === 1 ? "lección" : "lecciones"}</span></div></div><h2 class="t2">Tu meta diaria</h2><div class="sg">${[[50, "Ligera"], [100, "Constante"], [150, "Intensa"]].map(([n, t]) => `<button data-m="${n}" aria-pressed="${n === E.meta}">${t}, ${n} pts</button>`).join("")}</div><h2 class="t2">Tu trabajo</h2><div class="sg">${Object.entries(RUTAS).map(([k, t]) => `<button data-u="${k}" aria-pressed="${k === ru()}">${t}</button>`).join("")}</div><h2 class="t2">Tu IA para los ejercicios</h2><div class="sg">${Object.keys(IAS).map(k => `<button data-k="${k}" aria-pressed="${k === E.ia}">${IAS[k].t}</button>`).join("")}</div><h2 class="t2">Tu dificultad</h2><div class="sg">${NIV.map((t, i) => `<button data-n="${i}" aria-pressed="${i === E.nivel}">${t}</button>`).join("")}</div><h2 class="t2">Sonidos</h2><div class="sg">${[[1, "Con sonido"], [0, "En silencio"]].map(([k, t]) => `<button data-s="${k}" aria-pressed="${!!k === E.sonido}">${t}</button>`).join("")}</div>${KT ? `<a class="bt o" href="${KT.viejo}#cuenta" style="margin-top:36px">Mi cuenta y mi reconocimiento</a>` : ""}<h2 class="t2">Cómo aprendes aquí</h2><dl class="mt">${[["Lo haces tú", "Cada lección termina en un trabajo real, hecho en tu IA."], ["Recuerdas sin pistas", "Intentar acordarte fija más que volver a leer."], ["Regresa a tiempo", "Tus preguntas vuelven en 1, 3, 7, 16 y 35 días."], ["Cada vez con menos ayuda", "Empiezas con ejemplos resueltos y terminas escribiendo tus propias instrucciones."]].map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join("")}</dl><button class="lk" data-z>Empezar de cero</button></div>${pie("yo")}`);
+  const g = (s, f) => $$(s).forEach(b => b.addEventListener("click", () => { f(b.dataset); guarda(); S.toc(); perfil(); })); g("[data-m]", d => { E.meta = +d.m; }); g("[data-k]", d => { E.ia = d.k; }); g("[data-u]", d => { E.ruta = d.u; }); g("[data-s]", d => { E.sonido = d.s === "1"; }); g("[data-n]", d => { E.nivel = +d.n; });
+  $("[data-z]").addEventListener("click", e => { if (!e.target.dataset.ya) { e.target.dataset.ya = 1; e.target.textContent = "Toca otra vez para confirmar"; return; } E = { ...base, hechas: {}, vistos: {}, fallos: [], dias: [], rep: {}, dia: HOY() }; reinicia = true; guarda(); ir("inicio"); }); }
+function ruta() { const h = location.hash.slice(1); if (E.nivel === null) return diagnostico(); if (h.startsWith("l-")) return abre(h.slice(2)); ({ r: () => repasa(), rt: () => repasa(1), repaso, libro: biblio, yo: perfil }[h] || mapa)(); }
 addEventListener("hashchange", () => { if (!KT || cuenta) ruta(); });
 async function entra() {
-  try { const c = await api("progreso"); if (c.datos) E = { ...base, ...c.datos }; c.proyectos.includes(1) && (E.hechas.p1 ||= 1); if (E.dia !== HOY()) { E.dia = HOY(); E.hoy = 0; } cuenta = c;
-    try { const l = JSON.parse(localStorage.getItem(LLAVE + "-c") || "null"); if (l && l.de === c.nombre && l.E.pts > E.pts) { E = { ...base, ...l.E }; guarda(); } } catch (e) {} ruta(); }
+  try { const c = await api("progreso"); if (c.datos) E = { ...base, ...c.datos }; migra(); c.proyectos.forEach(n => { E.hechas["p" + n] ||= 1; }); if (E.dia !== HOY()) { E.dia = HOY(); E.hoy = 0; } cuenta = c;
+    try { const l = JSON.parse(localStorage.getItem(LLAVE + "-c") || "null"); if (l && l.de === c.nombre && l.E.pts > E.pts) { E = { ...base, ...l.E }; migra(); guarda(); } } catch (e) {} ruta(); }
   catch (e) { if (e.code === 401) return salgo(); pinta(`<div class="pg ctr"><h1>Vamos de nuevo</h1><p>${esc(e.message || "Revisa tu conexión.")}</p><button class="bt m">Intentar otra vez</button></div>`); $(".bt").addEventListener("click", entra); }
 }
 KT ? entra() : ruta();
