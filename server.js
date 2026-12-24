@@ -24,6 +24,7 @@ http.createServer((req, res) => {
   let ruta; try { ruta = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch (e) { res.writeHead(400); return res.end(); }
   if (ruta === "/" ) ruta = "/index.html";
   else if (!path.extname(ruta) && fs.existsSync(path.join(ROOT, ruta + ".html"))) ruta += ".html";
+  ruta = path.posix.normalize(ruta); // evita salir de las carpetas públicas con ../
   const archivo = path.join(ROOT, path.normalize(ruta));
   const pieza = ruta.slice(1), cambiada = academia.archivo(pieza);
   const enviar = (f, code, mime) => {
