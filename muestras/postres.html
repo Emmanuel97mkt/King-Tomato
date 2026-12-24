@@ -1,58 +1,77 @@
 <!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Migaja, pasteles por encargo</title><meta name="description" content="Pasteles y postres por encargo en Guadalajara. Arma tu pastel y pídelo por WhatsApp.">
-<link rel="stylesheet" href="f/fonts.css"><style>
-:root{color-scheme:light;--rosa:#ffb3c4;--rojo:#b5122b;--mant:#ffe9a8;--choco:#3a1512}
+<title>Migaja, pasteles por encargo</title><meta name="description" content="Pasteles y postres por encargo en Guadalajara. Arma tu pastel, mira cuánto cuesta y pídelo por WhatsApp.">
+<link rel="preload" as="image" href="img/postres-portada.webp"><link rel="stylesheet" href="f/fonts.css"><style>
+:root{color-scheme:light;--rosa:#ecc8d1;--rojo:#a80f2a;--papel:#fff8f5;--choco:#33110f}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:var(--rosa);color:var(--choco);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:.98;margin:0;text-wrap:balance}
-.w{max-width:1180px;margin:auto;padding:0 clamp(18px,4vw,44px)}img{display:block;max-width:100%}
-a{color:inherit}.b{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--rojo);color:#fff;font:600 17px Figtree;text-decoration:none;border:0;cursor:pointer}
+body{margin:0;background:var(--papel);color:var(--choco);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1;margin:0;text-wrap:balance;letter-spacing:-.01em}p{margin:0}
+.w{max-width:1320px;margin:auto;padding-inline:clamp(20px,4.4vw,64px)}img{display:block;max-width:100%;height:auto}a{color:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:99px;background:var(--rojo);color:#fff;font:600 17px Figtree;text-decoration:none;border:0;cursor:pointer;transition:background .2s}.b:hover{background:var(--choco)}
 :focus-visible{outline:3px solid var(--choco);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px}nav b{font:400 30px Caprasimo;color:var(--rojo)}nav a{font-weight:600;text-underline-offset:5px}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:center;padding-block:20px 70px}
-.hero h1{font-size:clamp(52px,8.4vw,116px);color:var(--rojo)}.hero p{font-size:19px;max-width:34ch;margin:22px 0 28px}
-.foto{border-radius:50% 50% 32px 32px;overflow:hidden;aspect-ratio:.9;background:var(--mant)}.foto img{width:100%;height:100%;object-fit:cover}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-bottom:48px}.foto{aspect-ratio:1}}
+
+.h{position:relative;background:var(--rosa);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);min-height:min(100svh,900px)}
+.h .t{display:flex;flex-direction:column;padding:24px 0 72px clamp(20px,4.4vw,64px);position:relative;z-index:1}
+nav{display:flex;align-items:center;gap:34px;padding-right:36px}nav b{font:400 32px Caprasimo;color:var(--rojo);margin-right:auto}nav a{font-weight:600;min-height:48px;display:inline-flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.h h1{font-size:clamp(50px,7.7vw,122px);line-height:.92;color:var(--rojo);margin:auto -9vw 0 0;padding-top:40px;text-wrap:initial}
+.h .t>p{font-size:20px;max-width:34ch;margin:28px 0 30px}.h .b{align-self:flex-start}
+.h>img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;position:absolute;right:0;top:0;width:44%}
+@media(max-width:800px){.h{display:flex;flex-direction:column;min-height:0}.h .t{padding:12px 20px 0;display:contents}nav{padding:10px 20px 0;order:0}nav a:not(:last-child){display:none}.h h1{order:1;margin:0;padding:8px 20px 18px;font-size:clamp(46px,13.2vw,76px)}.h>img{order:2;position:static;width:100%;height:auto;aspect-ratio:1/.86;object-position:50% 37%}.h .t>p{order:3;margin:20px 20px 16px;font-size:18px;line-height:1.4}.h .b{order:4;margin:0 20px 44px;align-self:stretch}}
+
+.arma{padding-block:clamp(56px,8vw,120px)}.arma .g{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 clamp(28px,5.4vw,88px);grid-template-rows:auto 1fr;align-items:start}
+.arma h2{font-size:clamp(42px,5.8vw,84px);color:var(--rojo)}.arma .in{font-size:19px;margin:16px 0 34px;max-width:38ch}
+.vis{position:sticky;top:24px;grid-row:1/3;grid-column:1}.fo{position:relative;aspect-ratio:1;overflow:hidden;background:#e9e4e1}.fo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.fo img.si{opacity:1}
+.reb{position:absolute;right:-22px;bottom:-26px;width:33%;border:8px solid var(--papel);border-radius:50%}
+.nota{display:grid;gap:4px;padding:20px 30% 0 0}.nota q{quotes:none;font:400 clamp(30px,3.6vw,50px)/1.05 Caprasimo;color:var(--rojo);overflow-wrap:anywhere}
+fieldset{border:0;padding:0;margin:0 0 30px}legend{font:400 25px/1.1 Caprasimo;padding:0;margin-bottom:14px}
+input[type=radio]{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.sab{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.sab label{position:relative;font-weight:600;line-height:1.2;font-size:16px}.sab img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;margin-bottom:9px;outline:3px solid transparent;outline-offset:3px;transition:outline-color .2s}.sab span{display:block;text-align:center}
+.sab input:checked~img{outline-color:var(--rojo)}.sab input:checked~span{color:var(--rojo)}.sab input:focus-visible~img{outline-color:var(--choco)}
+.tam label{position:relative;display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:14px;min-height:60px;border-top:1px solid #33110f33}.tam label:last-child{border-bottom:1px solid #33110f33}.tam i{width:22px;height:22px;border-radius:50%;border:2px solid var(--choco)}.tam input:checked~i{border:7px solid var(--rojo)}.tam input:focus-visible~i{outline:3px solid var(--choco);outline-offset:3px}.tam b{font-weight:600}.tam small{font-size:16px;opacity:.8;margin-left:10px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}.dos label{font-weight:600;display:grid;gap:8px;align-content:start}.dos small{font-size:15px;font-weight:400}
+.txt{width:100%;min-height:56px;border-radius:0;border:0;border-bottom:2px solid var(--choco);background:#fff;padding:0 14px;font:17px Figtree;color:inherit}
+.tot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:34px}.tot strong{font:400 54px/1 Caprasimo;color:var(--rojo)}.tot .b{flex:1 1 240px}.arma .pd{font-size:16px;margin-top:16px}
+@media(max-width:800px){.arma{padding-top:46px}.arma .g{display:block}.vis{position:static;margin:0 -20px 30px}.arma .in{margin-bottom:24px}.reb{right:14px;bottom:-34px;border-width:6px}.nota{padding:18px 38% 0 20px}.fo{aspect-ratio:1/.92}.sab{gap:10px}.sab label{font-size:15px}}
+@media(max-width:480px){.dos{grid-template-columns:1fr}.tam small{display:block;margin:0;line-height:1.2}.tam label{min-height:66px}}
+
+.man{position:relative;color:#fff;background:#1d1614}.man>img{width:100%;height:min(86vh,820px);object-fit:cover;object-position:40% 40%}
+.man .c{position:absolute;right:0;bottom:0;background:var(--rojo);width:min(560px,46%);padding:clamp(30px,4vw,60px)}.man h2{font-size:clamp(36px,4.2vw,62px);margin-bottom:20px}.man p+p{margin-top:12px}
+@media(max-width:900px){.man>img{height:auto;aspect-ratio:1.1}.man .c{position:static;width:auto;padding:40px 20px 46px}}
+
+.car{padding-block:clamp(60px,8vw,120px)}.car .e{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(28px,4vw,54px)}.car h2{font-size:clamp(42px,5.8vw,84px);color:var(--rojo)}.car .e p{max-width:36ch}
+.mo{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(34px,4vw,58px) clamp(14px,2vw,30px);align-items:end}.mo figure{margin:0;grid-column:span 5}.mo .l{grid-column:span 7}.mo img{width:100%;height:clamp(260px,34vw,480px);object-fit:cover}
+.mo figcaption{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding-top:14px}.mo h3{font-size:27px}.mo b{font:400 25px/1.1 Caprasimo;color:var(--rojo)}.mo p{grid-column:1/-1}
+@media(max-width:700px){.mo figure,.mo .l{grid-column:1/-1}.mo img{height:auto;aspect-ratio:1.3}.mo figure:nth-child(even):not(.l) img,.mo figure:nth-child(3) img{aspect-ratio:1.08}}
+
+.sep{background:var(--rosa)}.sep .g{display:grid;grid-template-columns:1fr 1.05fr;align-items:stretch}.sep .g>img{width:100%;height:100%;object-fit:cover;min-height:520px}.sep .x{padding:clamp(44px,7vw,110px) clamp(20px,5vw,84px)}
+.sep h2{font-size:clamp(36px,4.6vw,66px);color:var(--rojo);margin-bottom:30px}dl{margin:0}dt{font:400 23px/1.2 Caprasimo;margin-bottom:4px}dd{margin:0 0 20px;max-width:46ch}
+@media(max-width:860px){.sep .g{grid-template-columns:1fr}.sep .g>img{min-height:0;aspect-ratio:1.35;height:auto}}
+footer{background:var(--rojo);color:#fff;padding:clamp(48px,6vw,84px) 0 130px}footer .w{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px 50px}footer h2{font-size:clamp(52px,8vw,120px)}footer p b{display:block}footer small{font-size:15px;grid-column:1/-1}
+@media(max-width:760px){footer .w{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body data-demo="Migaja">
-<div class="w"><nav><b>Migaja</b><a href="#arma">Arma tu pastel</a></nav>
-<section class="hero"><div><h1>Pastel de verdad, del que dejan migajas</h1><p>Horneado el mismo día que lo recoges. Tú escoges sabor, tamaño y lo que dice encima.</p><a class="b" href="#arma">Armar mi pastel</a></div><div class="foto"><img src="img/d-postres.webp" alt="Postres recién hechos" width="600" height="640"></div></section></div>
-<style>
-.arma{background:var(--mant);padding:clamp(50px,8vw,100px) 0}.arma .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,70px);align-items:center}
-.arma h2{font-size:clamp(38px,5.4vw,68px);color:var(--rojo);margin-bottom:26px}
-fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:700;padding:0;margin-bottom:10px}.op{display:flex;flex-wrap:wrap;gap:8px}
-.op label{cursor:pointer}.op input{position:absolute;opacity:0}.op span{display:flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;border:2px solid var(--choco);font-weight:600}
-.op input:checked+span{background:var(--choco);color:#fff}.op input:focus-visible+span{outline:3px solid var(--rojo);outline-offset:2px}
-.txt{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--choco);background:#fff;padding:0 16px;font:17px Figtree;color:inherit}
-#dib{width:100%;height:auto;max-height:520px}.tot{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}.tot strong{font:400 44px Caprasimo;color:var(--rojo)}
-#dib *{transition:fill .35s}
-@media(max-width:760px){.arma .w{grid-template-columns:1fr}.arma .dd{order:-1;position:sticky;top:0;z-index:2;background:var(--mant);padding-block:8px;text-align:center}#dib{max-height:230px}}
-</style>
-<section class="arma" id="arma"><div class="w"><form id="fo"><h2>Arma el tuyo</h2>
-<fieldset><legend>Sabor</legend><div class="op" id="sab"></div></fieldset><fieldset><legend>Tamaño</legend><div class="op" id="tam"></div></fieldset>
-<fieldset><legend><label for="men">Qué dice encima</label></legend><input class="txt" id="men" maxlength="20" value="Felices 30" autocomplete="off"></fieldset>
-<fieldset><legend><label for="fec">Para cuándo</label></legend><input class="txt" id="fec" type="date"></fieldset>
-<div class="tot"><strong id="pre">$620</strong><button class="b">Pedirlo por WhatsApp</button></div></form>
-<div class="dd"><svg id="dib" viewBox="0 0 480 440" role="img" aria-label="Dibujo de tu pastel"></svg></div></div></section>
-<style>
-.car{padding:clamp(54px,8vw,100px) 0}.car h2{font-size:clamp(36px,5vw,62px);color:var(--rojo);margin-bottom:28px}
-.car li{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 0;border-top:2px solid var(--rojo)}.car ul{list-style:none;margin:0;padding:0;columns:2;column-gap:60px}.car li{break-inside:avoid}
-.car h3{font-size:25px}.car li p{margin:0;grid-column:1/-1;max-width:44ch}.car b{font-size:20px}
-.pie{background:var(--rojo);color:#fff;padding:60px 0 120px}.pie .w{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}.pie h2{font-size:clamp(34px,4.6vw,58px)}.pie h3{font:700 17px Figtree;margin-bottom:6px}.pie p{margin:0}
-@media(max-width:760px){.car ul{columns:1}.pie .w{grid-template-columns:1fr}}
-</style>
-<section class="car"><div class="w"><h2>También por pieza</h2><ul id="car"></ul></div></section>
-<footer class="pie"><div class="w"><h2>Pídelo con 48 horas y llega fresco</h2><div><h3>Recoge en</h3><p>Col. Americana, Guadalajara</p></div><div><h3>Horario</h3><p>Martes a sábado, 10:00 a 19:00</p><p style="margin-top:18px;opacity:.85;font-size:14px">Negocio, precios y dirección de muestra.</p></div></div></footer>
+<header class="h"><div class="t"><nav><b>Migaja</b><a href="#pieza">Por pieza</a><a href="#arma">Arma tu pastel</a></nav>
+<h1>Pastel de verdad, del que deja migajas</h1><p>Horneado el mismo día que lo recoges. Tú escoges sabor, tamaño y lo que dice encima.</p><a class="b" href="#arma">Armar mi pastel</a></div>
+<img src="img/postres-portada.webp" width="1066" height="1600" fetchpriority="high" alt="Manos sosteniendo una base blanca con un pastel de betún rosa y una vela encendida"></header>
+<main><section class="arma w" id="arma"><div class="g">
+<div class="cab"><h2>Arma el tuyo</h2><p class="in">Relleno entre capa y capa. El precio incluye base, caja y una vela.</p></div><div class="vis"><div style="position:relative"><div class="fo" id="fot"></div><img class="reb" id="reb" src="img/postres-fresa-r.webp" width="500" height="500" loading="lazy" alt=""></div><div class="nota" aria-live="polite"><span id="res"></span><q id="dic"></q></div></div>
+<form id="fo">
+<fieldset><legend>Sabor</legend><div class="sab" id="sab"></div></fieldset><fieldset><legend>Tamaño</legend><div class="tam" id="tam"></div></fieldset>
+<div class="dos"><label>Qué dice encima<input class="txt" id="men" maxlength="20" value="Felices 30" autocomplete="off"><small>Hasta 20 letras, en plaquita de chocolate.</small></label><label>Para cuándo<input class="txt" id="fec" type="date" required><small>De martes a sábado, con 48 horas.</small></label></div>
+<div class="tot"><strong id="pre">$620</strong><button class="b">Pedirlo por WhatsApp</button></div><p class="pd">Apartas con la mitad y pagas el resto al recogerlo.</p></form></div></section>
+<section class="man"><img src="img/postres-manos.webp" width="1600" height="1066" loading="lazy" alt="Repostera rellenando un pastel de vainilla con duya sobre una base giratoria"><div class="c"><h2>Se arma el día que lo recoges</h2><p>El pan sale del horno temprano, se enfría y se rellena ese mismo día. Por eso pedimos 48 horas: para comprar la fruta justa y apartar tu lugar en el horno.</p><p>Mantequilla, crema de leche y chocolate de verdad.</p></div></section>
+<section class="car w" id="pieza"><div class="e"><h2>También por pieza</h2><p>En mostrador desde las 10:00, hasta que se acaben. Para más de doce piezas, avísanos un día antes.</p></div><div class="mo" id="car"></div></section>
+<section class="sep"><div class="g"><img src="img/postres-duya.webp" width="1100" height="733" loading="lazy" alt="Duya formando rosetones de crema sobre un pastel blanco"><div class="x"><h2>Para que llegue entero</h2><dl><dt>Entrega</dt><dd>Recoges en la Americana sin costo. A domicilio en Guadalajara y Zapopan, desde $90 según la zona.</dd><dt>En tu casa</dt><dd>Guárdalo en refrigeración y sácalo 30 minutos antes de partirlo. Dura tres días en su punto.</dd><dt>Cambios</dt><dd>Mueves la fecha o el texto sin costo hasta 24 horas antes.</dd><dt>Alergias</dt><dd>Usamos trigo, huevo, leche y nuez en la misma cocina. Cuéntanos al pedir.</dd></dl></div></div></section></main>
+<footer><div class="w"><h2>Migaja</h2><p><b>Recoge en</b>Col. Americana, Guadalajara</p><p><b>Horario</b>Martes a sábado, 10:00 a 19:00</p><small>Negocio, precios, fotos y dirección de muestra.</small></div></footer>
 <script src="f/demo.js"></script><script>{
-const S=[['Fresa con crema','#ffd9df','#fff6ec','#d6213f',0],['Chocolate','#4a221a','#7a4030','#ffe9a8',30],['Zanahoria','#d98a3d','#fff6ec','#e8712a',20],['Limón','#fff0a0','#fffdf0','#7fae3c',0]],
-T=[['8 personas',620,130],['15 personas',890,165],['25 personas',1350,200]],q=i=>document.getElementById(i),$=n=>'$'+n.toLocaleString('es-MX');
-const ra=(id,a)=>q(id).innerHTML=a.map((x,i)=>`<label><input type="radio" name="${id}" value="${i}" ${i?'':'checked'}><span>${x[0]}</span></label>`).join('');ra('sab',S);ra('tam',T);
-const v=n=>+document.querySelector(`[name=${n}]:checked`).value,d=new Date(Date.now()+3*864e5),z=n=>String(n).padStart(2,'0');q('fec').value=q('fec').min=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
-const pr=()=>T[v('tam')][1]+S[v('sab')][4];
-const pinta=()=>{const s=S[v('sab')],r=T[v('tam')][2],c=240,h=150,y=170,e=r*.33,b=y+h;let g='';
-for(let i=0;i<10;i++){const a=(i<6?205+i*26:45+(i-6)*30)*Math.PI/180;g+=`<circle cx="${c+Math.cos(a)*r*.8}" cy="${y+Math.sin(a)*e*.76}" r="${r/10.5}" fill="${s[3]}"/>`}
-let on='';for(let i=0;i<=10;i++){const x=c-r+i*r/5,dy=Math.sqrt(Math.max(0,1-((x-c)/r)**2))*e;on+=`<circle cx="${x}" cy="${y+dy+6+(i%2?16:4)}" r="${r/8.5}" fill="${s[2]}"/>`}
-q('dib').innerHTML=`<ellipse cx="${c}" cy="${b+14}" rx="${r+44}" ry="${e+14}" fill="#fff"/><path d="M${c-46} ${b+30}L${c-70} 425H${c+70}L${c+46} ${b+30}" fill="#fff"/><path d="M${c-r} ${y}V${b}A${r} ${e} 0 0 0 ${c+r} ${b}V${y}" fill="${s[1]}"/><path d="M${c-r} ${y+82}A${r} ${e} 0 0 0 ${c+r} ${y+82}v14A${r} ${e} 0 0 1 ${c-r} ${y+96}" fill="${s[2]}"/>${on}<ellipse cx="${c}" cy="${y}" rx="${r}" ry="${e}" fill="${s[2]}"/>${g}<text x="${c}" y="${y+r/24}" text-anchor="middle" font-family="Caprasimo" font-size="${Math.min(r/5.4,r*2.05/Math.max(6,q('men').value.length))}" fill="#b5122b"></text>`;
-q('dib').querySelector('text').textContent=q('men').value;q('pre').textContent=$(pr())};
-q('fo').addEventListener('input',pinta);q('fo').onsubmit=e=>{e.preventDefault();whats('Migaja',`Hola, quiero un pastel:\n\nSabor: ${S[v('sab')][0]}\nTamaño: ${T[v('tam')][0]}\nTexto: ${q('men').value||'sin texto'}\nPara el: ${q('fec').value.split('-').reverse().join('/')}\nTotal: ${$(pr())}`)};
-q('car').innerHTML=[['Rol de canela','Glaseado de queso crema, sale caliente a las 10.',48],['Galleta con chispas','Orilla crujiente y centro suave.',35],['Tartaleta de fruta','Crema pastelera y fruta del día.',62],['Flan de cajeta','Individual, con nuez.',55],['Pay de limón','Rebanada con merengue tostado.',68],['Brownie','Chocolate amargo y sal de mar.',45]].map(x=>`<li><h3>${x[0]}</h3><b>$${x[2]}</b><p>${x[1]}</p></li>`).join('');pinta();document.fonts?.ready.then(pinta)}</script></body></html>
+const S=[['Fresa con crema','fresa','Pan de vainilla, crema batida y fresa fresca',0,'Pastel con crema y fresas frescas'],['Chocolate','chocolate','Pan de cacao y ganache de chocolate',30,'Pastel de chocolate con ganache escurrido'],['Zanahoria','zanahoria','Con nuez picada y betún de queso crema',20,'Pastel de zanahoria cubierto de nuez'],['Red velvet','redvelvet','Betún de queso crema y frutos rojos',40,'Pastel red velvet con frutos rojos']],
+T=[['8 personas','18 cm',620],['15 personas','22 cm',890],['25 personas','28 cm',1350]],q=i=>document.getElementById(i),$=n=>'$'+n.toLocaleString('es-MX');
+q('sab').innerHTML=S.map((s,i)=>`<label><input type="radio" name="sab" value="${i}" ${i?'':'checked'}><img src="img/postres-${s[1]}-r.webp" width="500" height="500" loading="lazy" alt=""><span>${s[0]}</span></label>`).join('');
+q('tam').innerHTML=T.map((t,i)=>`<label><input type="radio" name="tam" value="${i}" ${i?'':'checked'}><i></i><span><b>${t[0]}</b><small>${t[1]} de diámetro</small></span><b data-p="${i}"></b></label>`).join('');
+q('fot').innerHTML=S.map(s=>`<img src="img/postres-${s[1]}.webp" width="1000" height="1000" loading="lazy" alt="${s[4]}">`).join('');
+const v=n=>+document.querySelector(`[name=${n}]:checked`).value,z=n=>String(n).padStart(2,'0'),f=d=>`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,ce=d=>d.getDay()<2;
+const d=new Date();d.setDate(d.getDate()+2);while(ce(d))d.setDate(d.getDate()+1);q('fec').value=q('fec').min=f(d);
+q('fec').addEventListener('change',()=>q('fec').setCustomValidity(q('fec').value&&ce(new Date(q('fec').value+'T12:00'))?'Abrimos de martes a sábado. Escoge otro día.':''));
+const pr=()=>T[v('tam')][2]+S[v('sab')][3];
+const pinta=()=>{const k=v('sab'),s=S[k];[...q('fot').children].forEach((m,i)=>{m.classList.toggle('si',i===k);m.setAttribute('aria-hidden',i!==k)});q('reb').src=`img/postres-${s[1]}-r.webp`;q('res').textContent=`${s[2]}. ${T[v('tam')][0]}.`;q('dic').textContent=q('men').value.trim();document.querySelectorAll('[data-p]').forEach(e=>e.textContent=$(T[e.dataset.p][2]+s[3]));q('pre').textContent=$(pr())};
+q('fo').addEventListener('input',pinta);q('fo').onsubmit=e=>{e.preventDefault();whats('Migaja',`Hola, quiero un pastel:\n\nSabor: ${S[v('sab')][0]}\nTamaño: ${T[v('tam')][0]} (${T[v('tam')][1]})\nTexto: ${q('men').value.trim()||'sin texto'}\nPara el: ${q('fec').value.split('-').reverse().join('/')}\nTotal: ${$(pr())}`)};
+q('car').innerHTML=[['Rol de canela','Glaseado de queso crema, sale caliente a las 10.',48,'rol',1100,733,'Roles de canela con glaseado, vistos de cerca'],['Galleta con chispas','Orilla crujiente y centro suave.',35,'galleta',900,979,'Torre de galletas con chispas de chocolate'],['Tartaleta de fruta','Crema suave y fruta del día.',62,'tartaleta',900,887,'Tartaleta con fresa, kiwi, uva y mandarina'],['Flan de la casa','Individual, bañado en caramelo.',55,'flan',1100,733,'Flan individual con caramelo en plato blanco'],['Pay de limón','Rebanada con merengue tostado.',68,'pay',1100,733,'Rebanada de pay de limón amarillo con merengue'],['Brownie','Chocolate amargo, húmedo por dentro.',45,'brownie',900,924,'Brownies de chocolate sobre papel encerado']].map((x,i)=>`<figure class="${[0,3,4].includes(i)?'l':''}"><img src="img/postres-${x[3]}.webp" width="${x[4]}" height="${x[5]}" loading="lazy" alt="${x[6]}"><figcaption><h3>${x[0]}</h3><b>$${x[2]}</b><p>${x[1]}</p></figcaption></figure>`).join('');pinta()}</script></body></html>

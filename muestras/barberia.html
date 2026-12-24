@@ -1,50 +1,84 @@
 <!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Barbería Mercurio</title><meta name="description" content="Barbería en Guadalajara. Elige servicio y hora, y llega directo a tu silla.">
-<link rel="stylesheet" href="f/fonts.css"><style>
-:root{color-scheme:light;--az:#1238d6;--ro:#e8301c;--bl:#fff;--ne:#101010}
+<title>Barbería Mercurio, Santa Tere</title><meta name="description" content="Barbería en Santa Tere, Guadalajara. Elige servicio, día y hora, y llega directo a tu silla.">
+<link rel="preload" as="image" href="img/barberia-sillon.webp"><link rel="stylesheet" href="f/fonts.css"><style>
+:root{color-scheme:light;--az:#1b45b4;--ro:#d02a20;--no:#170d08;--ma:#8a4a1f;--bl:#fff}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bl);color:var(--ne);font:17px/1.5 Hanken,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Anybody,Impact,sans-serif;font-stretch:135%;font-weight:850;line-height:.88;margin:0;letter-spacing:-.02em}
-.w{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,44px)}img{display:block;max-width:100%}a{color:inherit}
+body{margin:0;background:var(--bl);color:var(--no);font:18px/1.55 Hanken,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anybody,Impact,sans-serif;font-stretch:125%;font-weight:850;line-height:.92;margin:0;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(38px,6.2vw,88px)}h3{margin:0;font-weight:750;line-height:1.1;letter-spacing:-.01em}p{margin:0}
+.w{max-width:1320px;margin:auto;padding-inline:clamp(20px,4vw,56px)}img{display:block;max-width:100%;height:auto;background:#3a2114}a{color:inherit}
 :focus-visible{outline:3px solid var(--ro);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.top{background:var(--az);color:#fff;position:relative;overflow:hidden}nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;font-weight:700}
-.top h1{font-size:clamp(46px,13.2vw,196px);padding:22px 0 0;margin-bottom:-.16em;position:relative;z-index:1;font-stretch:112%}
-.pic{position:relative;height:min(56vh,560px)}.pic img{width:100%;height:100%;object-fit:cover}
-.palo{position:absolute;right:clamp(16px,6vw,90px);top:-60px;bottom:40px;width:clamp(40px,6vw,74px);border-radius:99px;background:repeating-linear-gradient(-45deg,#fff 0 22px,var(--ro) 22px 44px,#fff 44px 66px,var(--az) 66px 88px);background-size:100% 124.45px;animation:g 3s linear infinite;border:6px solid #fff}
-@media(max-width:700px){.palo{top:24px;bottom:auto;height:190px;width:38px;right:16px}}
-@keyframes g{to{background-position:0 -124.45px}}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:var(--ro);color:#fff;border:0;font:750 18px Hanken;text-decoration:none;cursor:pointer}
-.sub{display:flex;flex-wrap:wrap;gap:18px 50px;justify-content:space-between;align-items:center;padding-block:34px}.sub p{font-size:clamp(20px,2.4vw,28px);line-height:1.25;margin:0;max-width:32ch;font-weight:600}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:var(--ro);color:#fff;border:0;font:750 18px Hanken,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}.b:hover{background:#ad1d15}
+
+/* Portada: el sol del ventanal cruza de la foto al muro azul */
+.top{position:relative;background:var(--az);color:#fff;display:grid;grid-template-columns:1fr 46%;min-height:min(100svh,980px);overflow:hidden}
+.top>img{position:absolute;inset:0 0 0 auto;width:46%;height:100%;object-fit:cover;object-position:50% 72%}
+.top::after{content:"";position:absolute;inset:0 0 0 54%;background:linear-gradient(#170d08c9,transparent 20%,transparent 52%,#170d08d9);pointer-events:none}
+.sol{position:absolute;inset:-20% 46% -20% 0;background:repeating-linear-gradient(13deg,#ffffff24 0 11px,transparent 12px 27px);-webkit-mask:linear-gradient(103deg,transparent 34%,#000 62%,#000 78%,transparent 79%);mask:linear-gradient(103deg,transparent 34%,#000 62%,#000 90%,#0006 91%);animation:sol 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sol{to{transform:translate(-26px,16px)}}
+nav{position:relative;z-index:3;grid-column:1/-1;grid-row:1;align-self:start;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);font-weight:650}nav div{display:flex;gap:30px}nav a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}nav div a{background:var(--no);padding:0 20px}
+.ti{position:relative;z-index:2;grid-column:1/-1;grid-row:1;align-self:end;padding:0 clamp(20px,4vw,56px) 78px}
+.ti p{font-size:clamp(23px,2.3vw,32px);line-height:1.25;font-weight:600;max-width:21ch;margin-bottom:26px}
+.ti h1{font-size:clamp(64px,17.3vw,340px);font-stretch:100%;margin:clamp(24px,5vh,56px) 0 0 -.04em;line-height:.78}
+@media(max-width:800px){.top{display:block;min-height:0;padding-bottom:36px}.top>img{position:static;width:100%;height:min(70svh,600px);object-position:50% 88%}.top::after{left:0;bottom:auto;height:min(70svh,600px)}.sol{inset:calc(min(70svh,600px) - 40px) 0 0 -20%;z-index:0}
+nav{position:absolute;inset:0 0 auto;background:linear-gradient(#170d08b8,transparent);padding-bottom:40px}nav>a:not(:first-child),nav div a:first-child{display:none}
+.ti{display:flex;flex-direction:column;padding-bottom:0;margin-top:-19vw}.ti h1{order:-1;margin:0 0 calc(6vw + 27px) -.04em;font-size:17vw}.ti .b{align-self:stretch}}
+
+/* Servicios */
+.se{padding-block:clamp(72px,10vw,150px)}.se .cab{display:grid;grid-template-columns:7fr 5fr;gap:24px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,84px)}.cab p{font-size:20px;max-width:38ch}
+.mo{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(48px,6vw,88px) clamp(18px,2.4vw,36px)}
+.mo img{width:100%;object-fit:cover}.mo .t{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding-top:18px;align-items:baseline}.mo h3{font-size:clamp(25px,2.3vw,34px)}.mo .t b{font-size:clamp(25px,2.3vw,34px);font-weight:750}.mo .t p{grid-column:1/-1;max-width:46ch}.mo .t a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:var(--az);text-underline-offset:6px;text-decoration-thickness:2px;justify-self:start}
+.m1{grid-column:1/8}.m1 img{aspect-ratio:5/4;object-position:58% 50%}.m2{grid-column:8/13;margin-top:clamp(60px,12vw,190px)}.m2 img{aspect-ratio:4/5;object-position:56% 50%}
+.m3{grid-column:1/6}.m3 img{aspect-ratio:1;object-position:24% 50%}.m4{grid-column:6/13;margin-top:clamp(0px,5vw,80px)}.m4 img{aspect-ratio:3/2;object-position:60% 50%}
+.m5{grid-column:3/12;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,44px);align-items:end}.m5 img{aspect-ratio:4/3}
+@media(max-width:800px){.se .cab{grid-template-columns:1fr}.mo{display:flex;flex-direction:column;gap:46px}.mo article{margin:0}.m2{margin-left:18vw!important;margin-right:-20px!important}.m1,.m4{margin-inline:-20px!important}.m1 .t,.m4 .t{padding-inline:20px}.m2 .t{padding-right:20px}.m3{margin-right:14vw!important}.m5{display:block!important}}
+
+/* Cita */
+.cita{background:var(--az);color:#fff;display:grid;grid-template-columns:5fr 7fr}.cita>figure{margin:0;position:sticky;top:0;height:100svh;align-self:start;overflow:hidden;background:var(--no)}.cita>figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 50%;opacity:0;transition:opacity .5s}.cita>figure img.on{opacity:1}
+.cu{padding:clamp(52px,7vw,104px) clamp(20px,5vw,80px)}.cu h2{font-size:clamp(38px,5.2vw,74px);margin-bottom:36px}fieldset{border:0;margin:0 0 34px;padding:0}legend{font-weight:750;font-size:20px;padding:0;margin-bottom:12px}
+.cu input{position:absolute;opacity:0}.sv label{display:grid;grid-template-columns:1fr auto;gap:0 18px;padding:14px 16px;margin:0 -16px;border-top:1px solid #ffffff59;cursor:pointer}.sv label:last-child{border-bottom:1px solid #ffffff59}.sv b{font-size:21px;font-weight:700}.sv i{font-style:normal;grid-column:1;font-size:17px;color:#dbe4ff}.sv em{font-style:normal;font-weight:700;font-size:21px;grid-row:1;grid-column:2}
+.sv label:hover{background:#ffffff1a}.sv label:has(:checked){background:#fff;color:var(--no)}.sv label:has(:checked) i{color:#4d3c33}.cu label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.di,.hr{display:grid;gap:8px}.di{grid-template-columns:repeat(5,1fr)}.hr{grid-template-columns:repeat(4,1fr)}
+.di label,.hr label{display:grid;place-content:center;min-height:52px;border:1px solid #ffffff80;font-weight:650;cursor:pointer;text-align:center;line-height:1.15}.di label{min-height:78px;font-size:16px}.di b{font-size:25px;font-weight:750}
+.di label:has(:checked),.hr label:has(:checked){background:#fff;border-color:#fff;color:var(--no)}.hr label:has(:disabled){border-color:#ffffff38;color:#b4c4f2;text-decoration:line-through;cursor:default}
+#res{font-size:21px;font-weight:650;line-height:1.35;margin-bottom:18px}.cu .b{width:100%}.cu small{display:block;font-size:16px;margin-top:14px;color:#dbe4ff}
+@media(max-width:800px){.cita{grid-template-columns:1fr}.cita>figure{height:74vw;position:relative}}
+
+/* Local */
+.lo img{width:100%;height:min(82vh,820px);object-fit:cover;object-position:30% 60%}.in{display:grid;grid-template-columns:5fr 4fr 3fr;gap:clamp(34px,5vw,84px);padding-block:clamp(56px,7vw,104px);align-items:start}.in h2{font-size:clamp(36px,4.6vw,66px)}.in h2+p{margin-top:22px;font-size:20px;max-width:34ch}.in .b{margin-top:26px}
+.in dl{margin:0}.in dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid #b7aaa2}.in dt{font-weight:650}.in dd{margin:0;text-align:right}.in dl div:last-child{border-bottom:1px solid #b7aaa2}
+.re{background:var(--no);color:#fff;display:grid;grid-template-columns:1fr 1fr}.re>img{width:100%;height:100%;min-height:340px;object-fit:cover}.re>div{padding:clamp(48px,7vw,104px) clamp(20px,5vw,80px) clamp(100px,9vw,130px)}.re h2{font-size:clamp(34px,4.2vw,60px);margin-bottom:30px}.re ul{list-style:none;margin:0;padding:0}.re li{padding:15px 0;border-top:1px solid #ffffff40;max-width:52ch}.re footer{margin-top:34px;font-size:16px;color:#d9ccc4}
+@media(max-width:1000px){.in{grid-template-columns:1fr 1fr}.in>div:first-child{grid-column:1/-1}}@media(max-width:800px){.in,.re{grid-template-columns:1fr}.lo img{height:92vw}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body data-demo="Barbería Mercurio">
-<header class="top"><div class="w"><nav><span>Barbería en Santa Tere</span><a href="#cita">Aparta tu hora</a></nav><h1>Mercurio</h1></div><div class="pic"><img src="img/d-barberia.webp" alt="Interior de la barbería"><div class="palo" aria-hidden="true"></div></div></header>
-<div class="w sub"><p>Llegas a tu hora y te sientas. Sin fila y sin esperar en la banqueta.</p><a class="b" href="#cita">Apartar mi hora</a></div>
-<style>
-.cita{background:var(--ne);color:#fff;padding:clamp(48px,7vw,90px) 0}.cita h2{font-size:clamp(34px,6vw,84px);margin-bottom:34px}
-.g{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(26px,5vw,70px)}.sv{display:grid;gap:0}
-.sv label{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:18px 16px;border-top:1px solid #555;cursor:pointer}.sv input,.hr input,.di input{position:absolute;opacity:0}
-.sv b{font-size:21px}.sv i{font-style:normal;color:#c9c9c9;grid-column:1}.sv em{font-style:normal;font-weight:800;font-size:21px;grid-row:1;grid-column:2}
-.sv label:has(:checked){background:#fff;color:var(--ne)}.sv label:has(:checked) i{color:#444}label:has(:focus-visible){outline:3px solid var(--ro);outline-offset:2px}
-h3{font-size:18px;margin:0 0 12px}.di,.hr{display:grid;gap:8px;margin-bottom:26px}.di{grid-template-columns:repeat(5,1fr)}.hr{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
-.di label,.hr label{display:grid;place-items:center;min-height:50px;border:1px solid #777;font-weight:700;cursor:pointer;text-align:center;line-height:1.15;font-size:16px}.di label{min-height:66px}
-.di label:has(:checked),.hr label:has(:checked){background:var(--az);border-color:var(--az)}.hr label:has(:disabled){opacity:.35;text-decoration:line-through;cursor:default}
-.cita .b{width:100%}#res{margin:0 0 14px;font-size:19px;font-weight:600}
-@media(max-width:800px){.g{grid-template-columns:1fr}}
-</style>
-<section class="cita" id="cita"><div class="w"><h2>Aparta tu hora</h2><form class="g" id="fo"><div class="sv" id="sv"></div><div><h3>Día</h3><div class="di" id="di"></div><h3>Hora</h3><div class="hr" id="hr"></div><p id="res" aria-live="polite"></p><button class="b">Confirmar por WhatsApp</button></div></form></div></section>
-<style>
-.dat{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ro);color:#fff}.dat div{padding:clamp(28px,4vw,56px) clamp(16px,3.4vw,44px)}.dat div:nth-child(2){background:var(--az)}.dat div:nth-child(3){background:#fff;color:var(--ne)}
-.dat h2{font-size:clamp(26px,3vw,44px);font-stretch:110%;margin-bottom:14px;line-height:1}.dat p{margin:0;font-size:19px}footer{padding:26px 0 110px;font-size:14px}
-@media(max-width:800px){.dat{grid-template-columns:1fr}}
-</style>
-<section class="dat"><div><h2>Dónde</h2><p>Manuel Acuña 1120, Santa Tere, Guadalajara. Hay lugar para bici adentro.</p></div><div><h2>Cuándo</h2><p>Lunes a viernes de 11:00 a 20:00. Sábado de 10:00 a 18:00.</p></div><div><h2>Pago</h2><p>Efectivo, tarjeta o transferencia. La propina va directa a tu barbero.</p></div></section>
-<footer class="w">Negocio, precios, horarios y dirección de muestra.</footer>
+<header class="top"><img src="img/barberia-sillon.webp" width="1200" height="1800" fetchpriority="high" alt="Sillón de barbero de piel café junto al ventanal, con el sol entrando por la persiana y el poste de barbería al fondo"><i class="sol" aria-hidden="true"></i>
+<nav><a href="#local">Santa Tere, Guadalajara</a><div><a href="#servicios" style="background:none;padding:0">Servicios</a><a href="#cita">Apartar</a></div></nav>
+<div class="ti"><p>Llegas a tu hora, te sientas y sales listo.</p><a class="b" href="#cita">Apartar mi hora</a><h1>Mercurio</h1></div></header>
+<main>
+<section class="w se" id="servicios"><div class="cab"><h2>Corte, barba y navaja</h2><p>Todos los cortes incluyen lavado y peinado. El precio que ves aquí es el que pagas en el local.</p></div>
+<div class="mo">
+<article class="m1"><img src="img/barberia-corte.webp" width="1100" height="733" loading="lazy" alt="Corte desvanecido visto de perfil, con la parte de arriba peinada hacia atrás"><div class="t"><h3>Corte</h3><b>$220</b><p>45 minutos. A tijera, a máquina o con desvanecido. Nuca marcada a navaja.</p><a href="#cita" data-s="0">Apartar corte</a></div></article>
+<article class="m2"><img src="img/barberia-toalla.webp" width="1100" height="733" loading="lazy" alt="Barbero acomoda una toalla blanca alrededor de la barba de un cliente"><div class="t"><h3>Corte y barba</h3><b>$340</b><p>70 minutos. Corte completo, toalla caliente, perfilado y aceite para barba.</p><a href="#cita" data-s="1">Apartar corte y barba</a></div></article>
+<article class="m3"><img src="img/barberia-navaja.webp" width="1100" height="733" loading="lazy" alt="Barbero con mandil perfila la barba de un cliente con navaja"><div class="t"><h3>Barba</h3><b>$160</b><p>30 minutos. Perfilado a navaja con hoja nueva, toalla y bálsamo.</p><a href="#cita" data-s="2">Apartar barba</a></div></article>
+<article class="m4"><img src="img/barberia-nino.webp" width="1000" height="667" loading="lazy" alt="Corte de niño con máquina, visto de espaldas y con capa de rayas"><div class="t"><h3>Corte de niño</h3><b>$180</b><p>35 minutos, hasta 10 años. Vamos a su ritmo y tú te quedas a un lado.</p><a href="#cita" data-s="3">Apartar corte de niño</a></div></article>
+<article class="m5"><img src="img/d-barberia.webp" width="1080" height="810" loading="lazy" alt="Detalle de cabello oscuro con canas mientras la máquina marca la patilla"><div class="t"><h3>Tinte de canas</h3><b>$290</b><p>40 minutos. Tono cercano al tuyo para que las canas se integren. Un día antes te hacemos una prueba rápida en la piel.</p><a href="#cita" data-s="4">Apartar tinte</a></div></article>
+</div></section>
+<section class="cita" id="cita"><figure id="fi" aria-hidden="true"><img src="img/barberia-maquina.webp" width="1100" height="733" loading="lazy" alt=""><img src="img/barberia-toalla.webp" width="1100" height="733" loading="lazy" alt=""><img src="img/barberia-navaja.webp" width="1100" height="733" loading="lazy" alt=""><img src="img/barberia-nino.webp" width="1000" height="667" loading="lazy" alt=""><img src="img/d-barberia.webp" width="1080" height="810" loading="lazy" alt=""></figure>
+<form class="cu" id="fo"><h2>Aparta tu hora</h2><fieldset><legend>Servicio</legend><div class="sv" id="sv"></div></fieldset><fieldset><legend>Día</legend><div class="di" id="di"></div></fieldset><fieldset><legend>Hora</legend><div class="hr" id="hr"></div></fieldset><p id="res" aria-live="polite"></p><button class="b">Confirmar por WhatsApp</button><small>Pagas en el local, después de tu servicio.</small></form></section>
+<section class="lo" id="local"><img src="img/barberia-local.webp" width="1600" height="1066" loading="lazy" alt="Interior de la barbería con tres sillones, espejos de madera, muro de ladrillo y ventanal a la calle">
+<div class="w in"><div><h2>En el corazón de Santa Tere</h2><p>Manuel Acuña 1120, Santa Tere, Guadalajara. Puedes meter tu bici.</p></div><dl><div><dt>Lunes a viernes</dt><dd>11:00 a 20:00</dd></div><div><dt>Sábado</dt><dd>10:00 a 18:00</dd></div><div><dt>Domingo</dt><dd>Descansamos</dd></div></dl><div><h3 style="font-size:22px;margin-bottom:8px">Pago</h3><p>Efectivo, tarjeta o transferencia. La propina va directa a tu barbero.</p></div></div></section>
+<section class="re"><img src="img/barberia-herramienta.webp" width="1000" height="500" loading="lazy" alt="Peines, tijeras y cepillos ordenados sobre una toalla frente al espejo"><div><h2>Para que todo salga a tiempo</h2><ul><li>Te guardamos la silla 10 minutos después de tu hora.</li><li>Si necesitas moverla, escríbenos dos horas antes y te damos otra.</li><li>Trae una foto del corte que te gusta. Ayuda más que cualquier explicación.</li><li>Las herramientas se desinfectan entre un cliente y otro. La hoja de la navaja siempre es nueva.</li></ul><footer>Mercurio es un negocio inventado. Precios, horarios y dirección son de muestra.</footer></div></section>
+</main>
 <script src="f/demo.js"></script><script>{
-const q=i=>document.getElementById(i),S=[['Corte','45 min, con lavado',220],['Corte y barba','70 min, toalla caliente',340],['Barba','30 min, a navaja',160],['Corte de niño','35 min, hasta 10 años',180],['Tinte de canas','40 min, tono natural',290]],
+const q=i=>document.getElementById(i),S=[['Corte','45 min, con lavado',220,45],['Corte y barba','70 min, toalla caliente',340,70],['Barba','30 min, a navaja',160,30],['Corte de niño','35 min, hasta 10 años',180,35],['Tinte de canas','40 min, tono natural',290,40]],
 H=['11:00','12:00','13:00','14:00','16:00','17:00','18:00','19:00'],D=[];for(let i=1;D.length<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()&&!['25/11','1/0'].includes(d.getDate()+'/'+d.getMonth()))D.push(d)}
 const f=(d,o)=>new Intl.DateTimeFormat('es-MX',o).format(d);
 q('sv').innerHTML=S.map((s,i)=>`<label><input type="radio" name="s" value="${i}" ${i==1?'checked':''}><b>${s[0]}</b><i>${s[1]}</i><em>$${s[2]}</em></label>`).join('');
-q('di').innerHTML=D.map((d,i)=>`<label><input type="radio" name="d" value="${i}" ${i?'':'checked'}>${f(d,{weekday:'short'})}<br>${d.getDate()}</label>`).join('');
-const v=n=>+document.querySelector(`[name=${n}]:checked`)?.value,horas=()=>{const d=v('d');q('hr').innerHTML=H.map((h,i)=>{const o=(i*7+d*3+1)%4===0||(D[d].getDay()===6&&i>5);return`<label><input type="radio" name="h" value="${i}" ${o?'disabled':''}>${h}</label>`}).join('');q('hr').querySelector('input:enabled').checked=true};
-const cu=()=>`${f(D[v('d')],{weekday:'long',day:'numeric',month:'long'})}, ${H[v('h')]}`,r=()=>q('res').textContent=`${S[v('s')][0]}, ${cu()}. $${S[v('s')][2]}`;
-q('fo').addEventListener('change',e=>{if(e.target.name==='d')horas();r()});q('fo').onsubmit=e=>{e.preventDefault();whats('Barbería Mercurio',`Hola, quiero apartar:\n\n${S[v('s')][0]}\n${cu()}\n$${S[v('s')][2]}\n\n¿Me confirman?`)};horas();r()}</script></body></html>
+q('di').innerHTML=D.map((d,i)=>`<label><input type="radio" name="d" value="${i}" ${i?'':'checked'}><span>${f(d,{weekday:'short'})}<br><b>${d.getDate()}</b></span></label>`).join('');
+const v=n=>+document.querySelector(`[name=${n}]:checked`)?.value;
+// Una hora se muestra libre solo si el servicio completo cabe antes del cierre
+const horas=()=>{const d=v('d'),a=document.querySelector('[name=h]:checked')?.value,cierra=(D[d].getDay()===6?18:20)*60;q('hr').innerHTML=H.map((h,i)=>{const o=(i*7+d*3+1)%4===0||parseInt(h)*60+S[v('s')][3]>cierra;return`<label><input type="radio" name="h" value="${i}" ${o?'disabled':''}>${h}</label>`}).join('');(q('hr').querySelector(`input[value="${a}"]:enabled`)||q('hr').querySelector('input:enabled')).checked=true};
+const cu=()=>`${f(D[v('d')],{weekday:'long',day:'numeric',month:'long'})}, ${H[v('h')]}`,r=()=>{q('res').textContent=`${S[v('s')][0]}, ${cu()}. $${S[v('s')][2]}`;[...q('fi').children].forEach((m,i)=>m.classList.toggle('on',i===v('s')))};
+q('fo').addEventListener('change',e=>{if(e.target.name!=='h')horas();r()});
+document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>{document.querySelector(`[name=s][value="${a.dataset.s}"]`).checked=true;horas();r()}));
+q('fo').onsubmit=e=>{e.preventDefault();whats('Barbería Mercurio',`Hola, quiero apartar:\n\n${S[v('s')][0]}\n${cu()}\n$${S[v('s')][2]}\n\n¿Me confirman?`)};horas();r()}</script></body></html>
