@@ -103,9 +103,9 @@ function ficha(a) {
 const ent = (v, max) => Math.min(max, Math.max(0, Math.round(Number(v)) || 0)), esDia = d => typeof d === "string" && /^\d{4}-\d\d-\d\d$/.test(d);
 function limpia(b) {
   const o = v => v && typeof v === "object" && !Array.isArray(v) ? v : {}, h = {}, vi = {}, rep = {};
-  for (const [k, v] of Object.entries(o(b.hechas)).slice(0, 60)) if (/^[apc]\d{1,2}$/.test(k) && ent(v, 3)) h[k] = ent(v, 3);
+  for (const [k, v] of Object.entries(o(b.hechas)).slice(0, 60)) if (/^[abpc]\d{1,2}$/.test(k) && ent(v, 3)) h[k] = ent(v, 3);
   for (const k of Object.keys(o(b.vistos)).slice(0, 30)) if (/^[a-z]{2,14}$/.test(k)) vi[k] = 1;
-  for (const [k, v] of Object.entries(o(b.rep)).slice(0, 250)) if (/^(q\d{1,3}|r[ap]\d{1,2}[ab])$/.test(k) && Array.isArray(v) && ent(v[0], 5) && esDia(v[1])) rep[k] = [ent(v[0], 5), v[1]];
+  for (const [k, v] of Object.entries(o(b.rep)).slice(0, 250)) if (/^(q\d{1,3}|r[abp]\d{1,2}[ab])$/.test(k) && Array.isArray(v) && ent(v[0], 5) && esDia(v[1])) rep[k] = [ent(v[0], 5), v[1]];
   const l = (v, f, n) => Array.isArray(v) ? [...new Set(v.filter(f))].slice(-n) : [];
   return { nivel: [0, 1, 2].includes(b.nivel) ? b.nivel : null, ia: ["chatgpt", "gemini", "claude"].includes(b.ia) ? b.ia : "", pts: ent(b.pts, 1e6), hechas: h, vistos: vi, fallos: l(b.fallos, x => typeof x === "string" && /^q\d{1,3}$/.test(x), 120), dias: l(b.dias, esDia, 120), sonido: b.sonido !== false, meta: [50, 100, 150].includes(b.meta) ? b.meta : 50, hoy: ent(b.hoy, 1e5), dia: esDia(b.dia) ? b.dia : "", rep, ruta: ["empleado", "negocio", "independiente"].includes(b.ruta) ? b.ruta : "" };
 }
