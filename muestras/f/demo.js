@@ -18,6 +18,6 @@ d.querySelector('button').onclick=()=>d.close();
 d.onclick=e=>{if(e.target===d)d.close()};
 window.whats=(quien,texto)=>{d.querySelector('span').textContent=quien;d.querySelector('.m').textContent=texto;d.showModal()};
 const k=document.createElement('div');k.className='kt';
-k.innerHTML='<a href="/muestras">Ver todas</a><a href="https://wa.me/523313851040?text='+encodeURIComponent('Hola, vi la página de muestra «'+(document.body.dataset.demo||'')+'» y quiero una para mi negocio.')+'">Quiero una así</a>';
+k.innerHTML='<a href="/promo#ejemplos">Ver todas</a><a href="https://wa.me/523313851040?text='+encodeURIComponent('Hola, vi la página de muestra «'+(document.body.dataset.demo||'')+'» y quiero una para mi negocio.')+'">Quiero una así</a>';
 document.body.append(k);
 }

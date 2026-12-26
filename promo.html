@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Oswald:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Oswald:wght@500&display=swap" rel="stylesheet">
 <style>
 
 :root{color-scheme:light;--ink:#0f1716;--dark:#0b1110;--cream:#F0EDE3;--mint:#94C4B4;--teal:#164c4a;--gray:#8a9493;--line:rgba(15,23,22,.12);--ease:cubic-bezier(.2,.7,.1,1)}
@@ -214,10 +214,44 @@ fieldset{justify-content:space-between;gap:12px}fieldset label{font-size:17px}
 .pg{grid-template-columns:1fr}.pg .btn{width:100%}
 }
 @media(min-width:821px) and (max-height:760px){.name{font-size:32vw;top:8vh}}
+/* ejemplos */
+@font-face{font-family:'Plus Jakarta Sans';src:url(/muestras/f/jakarta.woff2);font-weight:200 800;font-display:swap}
+.ca{--c:#e98aa0;position:relative;background:#070c0b;color:#fff;overflow:hidden;isolation:isolate;padding:0 0 clamp(70px,8vw,120px);touch-action:pan-y}
+.ca .gl{position:absolute;z-index:-3;left:50%;top:34%;width:min(1500px,190vw);aspect-ratio:1.35;transform:translate(-50%,-22%);background:radial-gradient(closest-side,var(--c),transparent);opacity:.75}
+.ca::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:34%;background:linear-gradient(0deg,#070c0b 12%,transparent)}
+.ca .gi{position:absolute;z-index:-2;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-.06em;line-height:1.2;text-transform:uppercase;white-space:nowrap;font-size:min(15.6vw,270px);top:0;pointer-events:none}
+.ca .gi span{display:inline-block;padding:0 .05em;background:linear-gradient(180deg,#F0EDE3 20%,rgba(240,237,227,.12) 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ca .gi.in span{animation:nm .8s var(--ease) both}
+.dk2{position:relative;margin-block-start:0;height:clamp(560px,82vh,780px);margin-top:0;padding-top:0;top:0;perspective:1700px;cursor:grab;user-select:none;-webkit-user-select:none}
+.es{position:relative;padding-top:clamp(56px,8.4vw,150px)}.ca .ttl{padding:clamp(90px,10vw,150px) 0 clamp(16px,2vw,30px)}@media(max-width:820px){.es{padding-top:6vw}}
+.dk2.dr{cursor:grabbing}
+.dk2 a{position:absolute;left:50%;bottom:0;height:88%;aspect-ratio:720/1477;margin-left:calc(clamp(560px,82vh,780px)*.88*-.2437);border:9px solid #0b0f0e;border-radius:46px;overflow:hidden;background:#111;box-shadow:0 0 0 1.5px rgba(255,255,255,.28),0 50px 90px rgba(0,0,0,.6);transition:transform .8s var(--ease),opacity .6s;will-change:transform;-webkit-user-drag:none}
+.dk2 a img{width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.dk2 a::after{content:"";position:absolute;inset:0;background:#070c0b;opacity:var(--o,0);transition:opacity .6s;pointer-events:none}
+.dk2.dr a{transition:none}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px clamp(20px,3vw,44px);align-items:center;margin-top:clamp(28px,3.4vw,48px)}
+.ci p{margin:0;font-size:clamp(20px,2vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.2;max-width:22em;text-wrap:balance}
+.ci .ar{display:flex;align-items:center;gap:10px}
+.ci .ar button{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s}.ci .ar button:hover{background:var(--mint);color:#0b1110}
+.ci .ar span{white-space:nowrap;min-width:64px;text-align:center;font-weight:600;font-size:16px;color:#cfdcd8;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.ca .gi{font-size:17vw}.dk2{height:clamp(500px,74svh,640px)}.dk2 a{height:86%;margin-left:calc(clamp(500px,74svh,640px)*.86*-.2437);border-width:7px;border-radius:38px}.ci{grid-template-columns:1fr auto}.ci p{grid-column:1/-1;min-height:2.4em}.ci .btn{justify-content:center}.ci .ar button{width:50px;height:50px}.ci .ar span{min-width:54px;font-size:15px}.ci .ar{gap:4px}.ci{gap:18px 10px}.ci .btn{padding:0 20px}}
+@media(max-width:700px){nav .links a:not(.now){display:none}}
+/* paquetes y pasos */
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(50px,6vw,110px);position:relative}
+.pk .num{font-size:min(11.6vw,216px)}.pk .k{min-height:1.2em}
+.pk h3{margin:0 0 clamp(14px,1.6vw,24px);font-size:clamp(20px,1.8vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--mint)}
+.pk ul{list-style:none;margin:clamp(16px,2vw,28px) 0 30px;padding:0;font-size:clamp(17px,1.35vw,21px);color:#e3ebe8}.pk li{padding:13px 0;border-top:1px solid rgba(255,255,255,.2)}
+.pk>div{display:flex;flex-direction:column}.pk .btn{min-height:60px;justify-content:center;font-size:18px;margin-top:auto}
+.nt{margin:44px 0 0;max-width:54em;font-size:17px;color:#b9c7c3}
+.st{background:#070c0b;color:#fff;padding:0 0 clamp(90px,11vw,160px)}
+.st h2{font-size:clamp(38px,6.4vw,112px);color:var(--cream)}
+.st ol{list-style:none;margin:clamp(34px,4.4vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(26px,4vw,70px)}
+.st li{border-top:3px solid var(--mint);padding-top:22px;font-size:clamp(17px,1.35vw,21px);line-height:1.45;color:#d9e3df}.st li b{display:block;margin-bottom:8px;font-size:clamp(26px,2.6vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.05;color:#fff}
+@media(max-width:820px){.pk{grid-template-columns:1fr;gap:80px}.pk .num{font-size:26.4vw}.st ol{grid-template-columns:1fr;gap:34px}}
 </style>
 </head>
 <body>
-<nav id="nav"><a href="/" class="logo">KING TOMATO<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z"/></svg></a><div class="links"><a class="now wa go" href="https://wa.me/523313851040">Escríbeme</a></div></nav>
+<nav id="nav"><a href="/" class="logo">KING TOMATO<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z"/></svg></a><div class="links"><a href="#ejemplos">Ejemplos</a><a href="#precio">Precios</a><a class="now wa go" href="https://wa.me/523313851040">Escríbeme</a></div></nav>
 
 <header class="hero" id="top">
 <div class="glow"></div><div class="spot" id="spot"></div>
@@ -252,21 +286,44 @@ fieldset{justify-content:space-between;gap:12px}fieldset label{font-size:17px}
 <div class="pb"><div class="ds"><strong>Directo a tu WhatsApp</strong><p>Un botón siempre a la mano para que te pregunten, aparten o compren.</p></div></div></div></div></article>
 </section>
 
+<section class="ca" id="ejemplos" aria-roledescription="carrusel" aria-label="Diez páginas de ejemplo"><div class="ttl" style="background:none"><div class="wrap" style="max-width:none"><h2 class="big rv">Ábrelas<span>y úsalas</span></h2></div></div>
+<div class="es"><div class="gl"></div><div class="gi" id="gi" aria-hidden="true"><span>Repostería</span></div>
+<div class="dk2" id="dk">
+<a href="/muestras/postres" data-n="Repostería" data-c="#e98aa0" data-t="El cliente arma su pastel y ve cuánto cuesta al momento." draggable="false"><img src="/assets/promo/ej/postres.webp" width="720" height="1477" loading="lazy" draggable="false" alt="Página de ejemplo: Repostería"></a>
+<a href="/muestras/barberia" data-n="Barbería" data-c="#2f5bff" data-t="Escoge servicio, día y hora desde su celular." draggable="false"><img src="/assets/promo/ej/barberia.webp" width="720" height="1477" loading="lazy" draggable="false" alt="Página de ejemplo: Barbería"></a>
+<a href="/muestras/restaurante" data-n="Restaurante" data-c="#c2571c" data-t="Ve el menú, pide para llevar y reserva su mesa." draggable="false"><img src="/assets/promo/ej/restaurante.webp" width="720" height="1477" loading="lazy" draggable="false" alt="Página de ejemplo: Restaurante"></a>
+<a href="/muestras/dental" data-n="Consultorio" data-c="#4fa9c4" data-t="El paciente conoce su cita paso a paso antes de llegar." draggable="false"><img src="/assets/promo/ej/dental.webp" width="720" height="1477" loading="lazy" draggable="false" alt="Página de ejemplo: Consultorio"></a>
+<a href="/muestras/ropa" data-n="Tienda" data-c="#a59a88" data-t="Escoge talla, llena su bolsa y llega hasta el pago." draggable="false"><img src="/assets/promo/ej/ropa.webp" width="720" height="1477" loading="lazy" draggable="false" alt="Página de ejemplo: Tienda"></a>
+<a href="/muestras/cafeteria" data-n="Cafetería" data-c="#9a7bf0" data-t="Arma su café, suma pan y escoge a qué hora pasa." draggable="false"><img src="/assets/promo/ej/cafeteria.webp" width="720" height="1477" loading="lazy" draggable="false" alt="Página de ejemplo: Cafetería"></a>
+<a href="/muestras/contadores" data-n="Contadores" data-c="#d9a400" data-t="Cada quien descubre qué le toca y pide su cita." draggable="false"><img src="/assets/promo/ej/contadores.webp" width="720" height="1477" loading="lazy" draggable="false" alt="Página de ejemplo: Contadores"></a>
+<a href="/muestras/nutricion" data-n="Nutrición" data-c="#c21c63" data-t="Ve cómo será su primera consulta y qué llevar." draggable="false"><img src="/assets/promo/ej/nutricion.webp" width="720" height="1477" loading="lazy" draggable="false" alt="Página de ejemplo: Nutrición"></a>
+<a href="/muestras/psicologia" data-n="Psicología" data-c="#8d8a5c" data-t="Conoce el espacio y cómo es la primera sesión." draggable="false"><img src="/assets/promo/ej/psicologia.webp" width="720" height="1477" loading="lazy" draggable="false" alt="Página de ejemplo: Psicología"></a>
+<a href="/muestras/spa" data-n="Spa" data-c="#b5602c" data-t="Arma su tarde y ve el tiempo y el total." draggable="false"><img src="/assets/promo/ej/spa.webp" width="720" height="1477" loading="lazy" draggable="false" alt="Página de ejemplo: Spa"></a>
+</div></div>
+<div class="wrap" style="max-width:none"><div class="ci"><p id="ct" aria-live="off"></p><div class="ar"><button id="an" aria-label="Ejemplo anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><span id="cu"></span><button id="sg" aria-label="Ejemplo siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div><a class="btn mint" id="ab" href="/muestras/postres">Abrir esta página</a></div></div></section>
+
 <section class="wk"><div class="ttl"><div class="wrap" style="max-width:none"><h2 class="big rv">Así se ven<span>las nuestras</span></h2></div></div>
 <a href="https://emhomes.mx" target="_blank" rel="noopener"><picture><source media="(max-width:820px)" srcset="/assets/promo/em-1.webp" width="760" height="1591"><img src="/assets/promo/em-pc.webp" width="1568" height="782" loading="lazy" alt="Portada de EM Homes"></picture><div class="ct"><h3>EM Homes</h3><p>Portal inmobiliario con mapa y valuador</p></div></a>
 <a href="https://www.haciendaslagunillas.com/" target="_blank" rel="noopener"><picture><source media="(max-width:820px)" srcset="/assets/promo/hl-1.webp" width="760" height="1591"><img src="/assets/promo/hl-pc.webp" width="1552" height="782" loading="lazy" alt="Portada de Haciendas Lagunillas"></picture><div class="ct"><h3>Haciendas Lagunillas</h3><p>Terrenos con precios y masterplan</p></div></a>
 </section>
 
-<section class="pr" id="precio"><div class="wrap">
-<p class="k"><s class="v">$9,000</s>Desde</p><div class="num vb" id="num">$3,400</div>
-<div class="pg"><p id="pm">Página completa, textos, diseño para celular y una ronda de cambios. IVA incluido. Precio válido hasta el 31 de diciembre para 5 negocios.</p><a class="btn mint go" href="https://wa.me/523313851040"><span class="gt">Apartar mi lugar</span></a></div>
-</div></section>
+<section class="pr" id="precio"><div class="wrap"><div class="pk">
+<div><h3>Página de tu negocio</h3><p class="k"><s class="v">$9,000</s>Desde</p><div class="num vb" id="num">$3,400</div>
+<ul><li>Portada, productos o servicios, opiniones, mapa y horario</li><li>Botón directo a tu WhatsApp</li><li>Textos escritos por mí después de platicar 20 minutos</li><li>Diseño para celular y una ronda de cambios</li><li>Lista en 7 días hábiles</li></ul><a class="btn mint go" data-q="la página web" href="https://wa.me/523313851040"><span class="gt">Apartar mi lugar</span></a></div>
+<div><h3>Página que cobra o agenda</h3><p class="k">Para vender o dar citas</p><div class="num vb" id="num2">$5,900</div>
+<ul><li>Todo lo de la página de tu negocio</li><li>Carrito con pago en línea o agenda de citas</li><li>Vista para revisar tus pedidos o tus citas</li><li>Tu cuenta de cobro, a tu nombre</li><li>Fecha de entrega acordada antes de empezar</li></ul><a class="btn mint go" data-q="la página que cobra o agenda" href="https://wa.me/523313851040"><span class="gt">Apartar mi lugar</span></a></div></div>
+<p class="nt"><span class="v">Precios con IVA para 5 negocios en total, hasta el 31 de diciembre. </span>Los días cuentan desde que recibo tu material completo. El dominio se compra a tu nombre y va aparte.</p></div></section>
+
+<section class="st"><div class="wrap" style="max-width:none"><h2 class="big rv">Así la hacemos</h2><ol><li><b>Me cuentas</b>Platicamos 20 minutos sobre lo que vendes y lo que más te preguntan.</li><li><b>La diseño</b>Me mandas tu logo, tus fotos y tus precios. Yo escribo y diseño.</li><li><b>La estrenas</b>La abres en tu celular, me dices tus cambios y queda en línea.</li></ol></div></section>
 
 <section class="faq"><div class="wrap"><h2 class="big">Antes de escribirme</h2>
-<details><summary>¿Cuándo empiezan los 7 días?</summary><p>Cuando tenemos tu logo, tus fotos y tus precios. Son días hábiles.</p></details>
-<details><summary>¿Qué se cotiza aparte?</summary><p>Dominio a tu nombre, pagos en línea, más secciones, sesión de fotos o video y cambios después de la entrega. EM Homes y Haciendas Lagunillas son proyectos más grandes que la página de esta promoción.</p></details>
+<details><summary>¿Cómo aparto mi lugar?</summary><p>Me escribes, confirmamos qué lleva tu página y la apartas con tu pago. Todo queda por escrito en el chat.</p></details>
+<details><summary>Ya tengo Instagram, ¿para qué la quiero?</summary><p>Ahí te conocen. La página es a donde llegan cuando ya quieren precio, ubicación y cómo comprarte.</p></details>
 <details><summary>¿Y si mis fotos no son buenas?</summary><p>Con tu celular y luz de ventana salen bien. Te mando una guía corta de cuáles tomar.</p></details>
-<details><summary>¿Puedo cobrar en mi página?</summary><p>Sí. Cuéntame qué vendes y te paso el precio de una página con pagos.</p></details>
+<details><summary>¿Cuándo empiezan los días de entrega?</summary><p>Cuando tenemos tu logo, tus fotos y tus precios. Son días hábiles.</p></details>
+<details><summary>¿Cómo recibo mis pagos?</summary><p>Llegan a tu propia cuenta en la empresa de pagos. Tú la abres, yo la conecto. La comisión por venta la cobra esa empresa.</p></details>
+<details><summary>¿Qué se cotiza aparte?</summary><p>Dominio, más secciones, sesión de fotos o video y cambios después de la entrega. EM Homes y Haciendas Lagunillas son proyectos más grandes que los de esta promoción.</p></details>
+<details><summary>¿Los negocios de los ejemplos existen?</summary><p>Son inventados para que veas cómo funciona cada página. La tuya lleva tu nombre, tus fotos y tus precios.</p></details>
 </div></section>
 
 <footer class="end"><div class="wrap" style="max-width:none"><h2 class="big rv"><i id="en" style="font-style:normal">Tu negocio</i><br><span>abre 2027 en grande.</span></h2>
@@ -283,9 +340,9 @@ function draw(){const v=$('#n').value.trim(),n=v||'Dulce Abril',g=G[k],long=Math
  sc.className='scr '+g.f;sc.style.setProperty('--fs',`min(${Math.min(phone?25:19,(phone?150:148)/long).toFixed(1)}vw,${n.length>13?19:25}svh)`);
  $('#im').style.backgroundImage=`url(/assets/promo/d-${k}.webp)`;$('#s2').textContent=n;$('#s3').textContent=g.p;$('#en').textContent=v||'Tu negocio';
  const m=(v?`Hola, Emmanuel. Quiero la página web para ${v}.`:'Hola, Emmanuel. Quiero una página web para mi negocio.')+(fin?'':' Vi la promo de fin de año.');
- $$('.go').forEach(a=>a.href='https://wa.me/523313851040?text='+encodeURIComponent(m))}
+ $$('.go').forEach(a=>a.href='https://wa.me/523313851040?text='+encodeURIComponent(a.dataset.q?m.replace(/la página web|una página web/,a.dataset.q):m))}
 $('#n').addEventListener('input',draw);$('#g').addEventListener('change',e=>{k=e.target.value;draw()});$('#f').addEventListener('submit',e=>{e.preventDefault();document.activeElement.blur()});
-if(fin){$$('.v').forEach(e=>e.remove());$('#num').textContent=$('#sp').textContent='$9,000';$('#st').textContent='desde, IVA incluido';$('#pm').textContent='Página completa, textos, diseño para celular y una ronda de cambios. IVA incluido.';$$('.gt').forEach(e=>e.textContent='Quiero mi página')}
+if(fin){$$('.v').forEach(e=>e.remove());$('#num').textContent=$('#sp').textContent='$9,000';$('#st').textContent='desde, IVA incluido';$('#num2').textContent='Se cotiza';$('#num2').style.fontSize='clamp(46px,6.4vw,110px)';$$('.gt').forEach(e=>e.textContent='Quiero mi página')}
 draw();
 const lead=$('#lead');lead.innerHTML=lead.textContent.split(' ').map(w=>`<span class="w${w[0]==='*'?' k':''}">${w.replace('*','')}</span>`).join(' ');
 const words=$$('#lead .w'),nav=$('#nav'),pns=$$('.pn'),nm=$('#nm');let tick=0;
@@ -297,6 +354,20 @@ const ask=()=>{if(!tick)tick=requestAnimationFrame(frame)};addEventListener('scr
 const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;v.poster=`/assets/emmanuel/${v.dataset.v}${phone?'m':''}.jpg`;near.unobserve(v)}}),{rootMargin:'140% 0%'});
 const vio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on&&!red){if(!v.src)v.src=`/assets/emmanuel/${v.dataset.v}${phone?'m':''}.mp4`;v.play().catch(()=>{})}else if(v.src)v.pause()}),{threshold:.15});
 $$('video[data-v]').forEach(v=>{near.observe(v);vio.observe(v)});
+{const D=$('#dk'),A=[...D.children],N=A.length,gi=$('#gi');let a=0,x0=null,dx=0,mov=0,libre=!red,ver=0,ult=0;
+const pon=()=>{const W=A[0].offsetWidth;A.forEach((e,i)=>{let d=((i-a+N+N/2)%N)-N/2-dx/(W*1.05);const q=Math.abs(d),z=phone?.8:.86;e.style.transform=`translateX(${(d*z-Math.sign(d)*Math.max(0,q-1)*.2)*W}px) translateZ(${-q*170}px) rotateY(${Math.max(-1.6,Math.min(1.6,d))*-24}deg)`;e.style.zIndex=20-Math.round(q*2);e.style.opacity=q>2.7?0:1;e.style.setProperty('--o',Math.min(.72,q*.42));const c=i===a;e.tabIndex=c?0:-1;e.toggleAttribute('aria-hidden',!c);if(!c)e.setAttribute('aria-hidden','true')})};
+const va=n=>{a=(n+N)%N;const e=A[a];$('#ejemplos').style.setProperty('--c',e.dataset.c);gi.firstElementChild.textContent=e.dataset.n;gi.style.fontSize='';const an=gi.firstElementChild.offsetWidth,ma=innerWidth*.95;if(an>ma)gi.style.fontSize=parseFloat(getComputedStyle(gi).fontSize)*ma/an+'px';gi.classList.remove('in');void gi.offsetWidth;gi.classList.add('in');$('#ct').textContent=e.dataset.t;$('#cu').textContent=`${a+1} de ${N}`;$('#ab').href=e.getAttribute('href');ult=performance.now();pon()};
+const alto=()=>{libre=0;$('#ct').setAttribute('aria-live','polite')};
+$('#an').onclick=()=>{alto();va(a-1)};$('#sg').onclick=()=>{alto();va(a+1)};
+D.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;mov=0;alto()});
+addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6){mov=1;D.classList.add('dr')}if(mov)pon()});
+const suelta=()=>{if(x0===null)return;x0=null;D.classList.remove('dr');const W=A[0].offsetWidth,n=Math.round(-dx/(W*.62));const k=Math.abs(dx)>40?(n||-Math.sign(dx)):0;dx=0;k?va(a+k):pon()};
+addEventListener('pointerup',suelta);addEventListener('pointercancel',suelta);
+D.addEventListener('click',e=>{const t=e.target.closest('a'),i=A.indexOf(t);if(mov||(i>=0&&i!==a)){e.preventDefault();if(!mov)va(i)}mov=0});
+$('#ejemplos').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){alto();va(a+(e.key==='ArrowRight'?1:-1))}});
+D.addEventListener('focusin',alto);
+new IntersectionObserver(([e])=>{ver=e.isIntersecting;ult=performance.now()},{threshold:.4}).observe(D);
+setInterval(()=>{if(libre&&ver&&!document.hidden&&performance.now()-ult>2800)va(a+1)},300);addEventListener('resize',pon);va(0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
 if(!red&&matchMedia('(hover:hover)').matches)$('#top').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('#spot').style.setProperty('--x',(x+.5)*100+'%');$('#spot').style.setProperty('--y',(y+.5)*100+'%');nm.style.translate=`${x*-24}px ${y*-12}px`;$('#site').style.translate=`${x*22}px ${y*12}px`});
 </script>

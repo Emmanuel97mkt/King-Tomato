@@ -19,6 +19,7 @@ const SEG = {
 http.createServer((req, res) => {
   const host = String(req.headers.host || "").toLowerCase();
   if (host === "www." + DOMINIO) { res.writeHead(301, { Location: "https://" + DOMINIO + req.url }); return res.end(); }
+  if (/^\/muestras(\.html)?\/?(\?|$)/.test(req.url)) { res.writeHead(302, { Location: "/promo#ejemplos" }); return res.end(); }
   if (req.url.startsWith("/api/academia/")) return academia(req, res, req.url.split("?")[0], SEG);
   if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405); return res.end(); }
   let ruta; try { ruta = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch (e) { res.writeHead(400); return res.end(); }
