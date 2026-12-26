@@ -213,7 +213,17 @@ fieldset input:focus-visible+label{outline:3px solid var(--mint);outline-offset:
 fieldset{justify-content:space-between;gap:12px}fieldset label{font-size:17px}
 .pg{grid-template-columns:1fr}.pg .btn{width:100%}
 }
-@media(min-width:821px) and (max-height:760px){.name{font-size:32vw;top:8vh}}
+
+/* fin de año */
+.name{z-index:1}.name span{background:linear-gradient(180deg,#F0EDE3 0%,#b9d6cb 62%,rgba(148,196,180,.35) 100%);-webkit-background-clip:text;background-clip:text}
+.name{left:auto;right:2.5vw;font-size:min(28.5vw,50vh);top:max(9vh,72px)}
+.site{top:74%;width:min(60vw,1150px);right:-4vw}
+.uv{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-bottom:18px;font-size:clamp(17px,1.5vw,23px);line-height:1.25;font-weight:700;letter-spacing:-.01em;text-transform:none;color:#fff}
+.uv i{width:11px;height:11px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite;flex:none}.uv em{font-style:normal;color:var(--mint);flex-basis:100%}
+.strip s{display:block;color:#9fb0ac;font-size:15px}
+.of{margin:0 0 clamp(50px,6vw,100px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(30px,5vw,90px);align-items:end}
+.of h2{font-size:clamp(42px,7vw,124px);color:var(--cream)}.of h2 span{color:var(--mint);display:block}.of p{margin:0;font-size:clamp(18px,1.6vw,25px);line-height:1.4;color:#d9e3df;max-width:26em}.of p b{color:#fff}
+@media(max-width:820px){.name{left:0;right:0;font-size:39vw;top:66px}.site{top:42%;width:120vw;right:-38vw}.uv{margin-bottom:12px;font-size:16px;gap:2px 10px}.of{grid-template-columns:1fr}}
 /* ejemplos */
 @font-face{font-family:'Plus Jakarta Sans';src:url(/muestras/f/jakarta.woff2);font-weight:200 800;font-display:swap}
 .ca{--c:#e98aa0;position:relative;background:#070c0b;color:#fff;overflow:hidden;isolation:isolate;padding:0 0 clamp(70px,8vw,120px);touch-action:pan-y}
@@ -259,12 +269,13 @@ fieldset{justify-content:space-between;gap:12px}fieldset label{font-size:17px}
 <div class="site" id="site"><img src="/assets/promo/em-pc.webp" width="1568" height="782" alt="Página de EM Homes, diseñada por King Tomato" fetchpriority="high"></div>
 <div class="gridfx"></div><div class="fade"></div><div class="grain"></div>
 <h1 class="hl big">
+<span class="uv v"><i></i>Última promoción de fin de año <em class="fd"></em></span>
 <span class="ln"><b class="l1">Tu negocio <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z"/></svg></b></span>
 <span class="ln"><b class="l2">con página</b></span>
 <span class="ln"><b class="l3">propia</b></span>
 <a class="btn mint cta1" href="#tuya">Ver cómo se vería</a>
 </h1>
-<div class="strip"><div><b id="sp">$3,400</b><span id="st">desde, con IVA</span></div><div><b>7</b>días hábiles</div><div class="v"><b>5</b>lugares</div></div>
+<div class="strip"><div><b id="sp">$3,400</b><span id="st"><s class="v">Normal $9,000</s>desde, con IVA</span></div><div><b>7</b>días hábiles</div><div class="v"><b>5</b>lugares</div></div>
 </header>
 
 <section class="lead"><div class="wrap"><p id="lead">En Instagram te descubren. En tu página deciden *comprarte.</p></div></section>
@@ -307,12 +318,12 @@ fieldset{justify-content:space-between;gap:12px}fieldset label{font-size:17px}
 <a href="https://www.haciendaslagunillas.com/" target="_blank" rel="noopener"><picture><source media="(max-width:820px)" srcset="/assets/promo/hl-1.webp" width="760" height="1591"><img src="/assets/promo/hl-pc.webp" width="1552" height="782" loading="lazy" alt="Portada de Haciendas Lagunillas"></picture><div class="ct"><h3>Haciendas Lagunillas</h3><p>Terrenos con precios y masterplan</p></div></a>
 </section>
 
-<section class="pr" id="precio"><div class="wrap"><div class="pk">
+<section class="pr" id="precio"><div class="wrap"><div class="of v"><h2 class="big">Última promoción<span>de fin de año</span></h2><p><b class="fd"></b> Estos precios son solo para cerrar 2026 y para 5 negocios en total. Desde el 1 de enero, la página de tu negocio regresa a su precio normal de <b>$9,000</b>.</p></div><div class="pk">
 <div><h3>Página de tu negocio</h3><p class="k"><s class="v">$9,000</s>Desde</p><div class="num vb" id="num">$3,400</div>
 <ul><li>Portada, productos o servicios, opiniones, mapa y horario</li><li>Botón directo a tu WhatsApp</li><li>Textos escritos por mí después de platicar 20 minutos</li><li>Diseño para celular y una ronda de cambios</li><li>Lista en 7 días hábiles</li></ul><a class="btn mint go" data-q="la página web" href="https://wa.me/523313851040"><span class="gt">Apartar mi lugar</span></a></div>
-<div><h3>Página que cobra o agenda</h3><p class="k">Para vender o dar citas</p><div class="num vb" id="num2">$5,900</div>
+<div><h3>Página que cobra o agenda</h3><p class="k"><span class="v">Precio de fin de año</span></p><div class="num vb" id="num2">$5,400</div>
 <ul><li>Todo lo de la página de tu negocio</li><li>Carrito con pago en línea o agenda de citas</li><li>Vista para revisar tus pedidos o tus citas</li><li>Tu cuenta de cobro, a tu nombre</li><li>Fecha de entrega acordada antes de empezar</li></ul><a class="btn mint go" data-q="la página que cobra o agenda" href="https://wa.me/523313851040"><span class="gt">Apartar mi lugar</span></a></div></div>
-<p class="nt"><span class="v">Precios con IVA para 5 negocios en total, hasta el 31 de diciembre. </span>Los días cuentan desde que recibo tu material completo. El dominio se compra a tu nombre y va aparte.</p></div></section>
+<p class="nt"><span class="v">Precios con IVA, apartando a más tardar el 31 de diciembre. </span>Los días cuentan desde que recibo tu material completo. El dominio se compra a tu nombre y va aparte.</p></div></section>
 
 <section class="st"><div class="wrap" style="max-width:none"><h2 class="big rv">Así la hacemos</h2><ol><li><b>Me cuentas</b>Platicamos 20 minutos sobre lo que vendes y lo que más te preguntan.</li><li><b>La diseño</b>Me mandas tu logo, tus fotos y tus precios. Yo escribo y diseño.</li><li><b>La estrenas</b>La abres en tu celular, me dices tus cambios y queda en línea.</li></ol></div></section>
 
@@ -342,7 +353,8 @@ function draw(){const v=$('#n').value.trim(),n=v||'Dulce Abril',g=G[k],long=Math
  const m=(v?`Hola, Emmanuel. Quiero la página web para ${v}.`:'Hola, Emmanuel. Quiero una página web para mi negocio.')+(fin?'':' Vi la promo de fin de año.');
  $$('.go').forEach(a=>a.href='https://wa.me/523313851040?text='+encodeURIComponent(a.dataset.q?m.replace(/la página web|una página web/,a.dataset.q):m))}
 $('#n').addEventListener('input',draw);$('#g').addEventListener('change',e=>{k=e.target.value;draw()});$('#f').addEventListener('submit',e=>{e.preventDefault();document.activeElement.blur()});
-if(fin){$$('.v').forEach(e=>e.remove());$('#num').textContent=$('#sp').textContent='$9,000';$('#st').textContent='desde, IVA incluido';$('#num2').textContent='Se cotiza';$('#num2').style.fontSize='clamp(46px,6.4vw,110px)';$$('.gt').forEach(e=>e.textContent='Quiero mi página')}
+const qd=Math.ceil((Date.parse('2027-01-01T00:00:00-06:00')-Date.now())/864e5);$$('.fd').forEach(e=>e.textContent=qd<=1?'Termina hoy.':`Termina en ${qd} días.`);
+if(fin){$$('.v').forEach(e=>e.remove());$('.pk>div:last-child .k').textContent='Para vender o dar citas';$('#num').textContent=$('#sp').textContent='$9,000';$('#st').textContent='desde, IVA incluido';$('#num2').textContent='Se cotiza';$('#num2').style.fontSize='clamp(46px,6.4vw,110px)';$$('.gt').forEach(e=>e.textContent='Quiero mi página')}
 draw();
 const lead=$('#lead');lead.innerHTML=lead.textContent.split(' ').map(w=>`<span class="w${w[0]==='*'?' k':''}">${w.replace('*','')}</span>`).join(' ');
 const words=$$('#lead .w'),nav=$('#nav'),pns=$$('.pn'),nm=$('#nm');let tick=0;
@@ -354,10 +366,10 @@ const ask=()=>{if(!tick)tick=requestAnimationFrame(frame)};addEventListener('scr
 const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;v.poster=`/assets/emmanuel/${v.dataset.v}${phone?'m':''}.jpg`;near.unobserve(v)}}),{rootMargin:'140% 0%'});
 const vio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on&&!red){if(!v.src)v.src=`/assets/emmanuel/${v.dataset.v}${phone?'m':''}.mp4`;v.play().catch(()=>{})}else if(v.src)v.pause()}),{threshold:.15});
 $$('video[data-v]').forEach(v=>{near.observe(v);vio.observe(v)});
-{const D=$('#dk'),A=[...D.children],N=A.length,gi=$('#gi');let a=0,x0=null,dx=0,mov=0,libre=!red,ver=0,ult=0;
+{const D=$('#dk'),A=[...D.children],N=A.length,gi=$('#gi');let pausa=0,a=0,x0=null,dx=0,mov=0,ver=0,ult=0;
 const pon=()=>{const W=A[0].offsetWidth;A.forEach((e,i)=>{let d=((i-a+N+N/2)%N)-N/2-dx/(W*1.05);const q=Math.abs(d),z=phone?.8:.86;e.style.transform=`translateX(${(d*z-Math.sign(d)*Math.max(0,q-1)*.2)*W}px) translateZ(${-q*170}px) rotateY(${Math.max(-1.6,Math.min(1.6,d))*-24}deg)`;e.style.zIndex=20-Math.round(q*2);e.style.opacity=q>2.7?0:1;e.style.setProperty('--o',Math.min(.72,q*.42));const c=i===a;e.tabIndex=c?0:-1;e.toggleAttribute('aria-hidden',!c);if(!c)e.setAttribute('aria-hidden','true')})};
 const va=n=>{a=(n+N)%N;const e=A[a];$('#ejemplos').style.setProperty('--c',e.dataset.c);gi.firstElementChild.textContent=e.dataset.n;gi.style.fontSize='';const an=gi.firstElementChild.offsetWidth,ma=innerWidth*.95;if(an>ma)gi.style.fontSize=parseFloat(getComputedStyle(gi).fontSize)*ma/an+'px';gi.classList.remove('in');void gi.offsetWidth;gi.classList.add('in');$('#ct').textContent=e.dataset.t;$('#cu').textContent=`${a+1} de ${N}`;$('#ab').href=e.getAttribute('href');ult=performance.now();pon()};
-const alto=()=>{libre=0;$('#ct').setAttribute('aria-live','polite')};
+const alto=()=>{pausa=performance.now()+4000};
 $('#an').onclick=()=>{alto();va(a-1)};$('#sg').onclick=()=>{alto();va(a+1)};
 D.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;mov=0;alto()});
 addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6){mov=1;D.classList.add('dr')}if(mov)pon()});
@@ -365,9 +377,9 @@ const suelta=()=>{if(x0===null)return;x0=null;D.classList.remove('dr');const W=A
 addEventListener('pointerup',suelta);addEventListener('pointercancel',suelta);
 D.addEventListener('click',e=>{const t=e.target.closest('a'),i=A.indexOf(t);if(mov||(i>=0&&i!==a)){e.preventDefault();if(!mov)va(i)}mov=0});
 $('#ejemplos').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){alto();va(a+(e.key==='ArrowRight'?1:-1))}});
-D.addEventListener('focusin',alto);
+
 new IntersectionObserver(([e])=>{ver=e.isIntersecting;ult=performance.now()},{threshold:.4}).observe(D);
-setInterval(()=>{if(libre&&ver&&!document.hidden&&performance.now()-ult>2800)va(a+1)},300);addEventListener('resize',pon);va(0)}
+setInterval(()=>{const t=performance.now();if(!red&&ver&&x0===null&&!document.hidden&&t>pausa&&t-ult>=1950)va(a+1)},100);addEventListener('resize',pon);va(0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
 if(!red&&matchMedia('(hover:hover)').matches)$('#top').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('#spot').style.setProperty('--x',(x+.5)*100+'%');$('#spot').style.setProperty('--y',(y+.5)*100+'%');nm.style.translate=`${x*-24}px ${y*-12}px`;$('#site').style.translate=`${x*22}px ${y*12}px`});
 </script>
