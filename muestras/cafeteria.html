@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarabilla, café de Jalisco en Mexicaltzingo</title><meta name="description" content="Arma tu café, súmale pan y pasa por él a la hora que digas. Café en grano de San Sebastián del Oeste, patio y catas en Mexicaltzingo, Guadalajara.">
+<link rel="preload" as="font" type="font/woff2" href="f/truculenta.woff2" crossorigin><link rel="preload" as="image" href="img/cafeteria-portada.webp"><link rel="stylesheet" href="f/fonts.css"><link rel="stylesheet" href="f/fonts3.css"><style>
+:root{color-scheme:light;--li:#cdbff3;--ve:#0f4d2c;--vo:#0a3a20;--ti:#12261a;--na:#ff8126;--bl:#fff;--cl:#f3effd;--p:clamp(20px,4.4vw,64px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bl);color:var(--ti);font:17px/1.55 Jakarta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h2,h3,.tr{font-family:Truculenta,Impact,sans-serif;font-weight:850;font-stretch:112%;line-height:.92;text-wrap:balance}
+h2{color:var(--ve);font-size:clamp(52px,7.4vw,112px);letter-spacing:-.012em}
+img{display:block;max-width:100%;height:auto}a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--na);outline-offset:3px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;background:var(--ve);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s}.b:hover{background:var(--vo)}.b[disabled]{background:#5d6f64;cursor:default}
+.t2{font-weight:700;color:var(--ve);background:none;border:0;padding:0;min-height:48px;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}.t2:hover{text-decoration-thickness:4px}
+.az{background:var(--ve) linear-gradient(#0a3a20 3px,#0000 3px) 0 0/var(--c,84px) var(--c,84px);background-image:linear-gradient(#0a3a20 3px,#0000 3px),linear-gradient(90deg,#0a3a20 3px,#0000 3px);background-size:var(--c,84px) var(--c,84px);color:#fff}
+
+/* portada */
+.h{background:var(--li);color:var(--ve);overflow:hidden}
+nav{display:flex;align-items:center;gap:clamp(20px,3vw,40px);padding:14px var(--p) 0;font-weight:700}nav p{margin-right:auto}nav a{min-height:48px;display:inline-flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.h h1{display:flex;justify-content:space-between;padding:0 var(--p);font:900 clamp(200px,29.6vw,500px)/.74 Truculenta,Impact,sans-serif;font-stretch:100%;cursor:default;user-select:none;padding-top:.05em;height:.83em}
+.h h1 span{font-stretch:var(--w,100%);transition:font-stretch .16s ease-in-out}
+.h .g{display:grid;grid-template-columns:minmax(330px,31%) 1fr;align-items:stretch;margin-top:clamp(12px,1.4vw,22px)}
+.h .x{display:flex;flex-direction:column;justify-content:flex-start;gap:22px;padding:clamp(24px,2.6vw,40px) clamp(24px,2.6vw,40px) 0 var(--p)}.h .x img{width:calc(100% + var(--p) + clamp(24px,2.6vw,40px));max-width:none;margin:auto 0 0 calc(-1*var(--p));height:auto;flex:1 1 0;min-height:200px;object-fit:cover;object-position:62% 60%}.h .x p:first-child{font-size:clamp(20px,1.65vw,25px);line-height:1.4;font-weight:600;color:var(--ti);max-width:22ch}
+.ab{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ti)}.ab i{width:13px;height:13px;border-radius:50%;background:var(--na);flex:none}.ab.no i{background:none;border:3px solid var(--ve)}
+.h .g>img{width:100%;height:clamp(420px,46vw,720px);object-fit:cover;object-position:50% 45%}
+@media(max-width:860px){nav a:nth-of-type(n+2){display:none}.h h1{font-size:43.5vw;font-stretch:75%;letter-spacing:-.005em}.h .g{grid-template-columns:1fr;margin-top:14px}.h .x img{display:none}.h .g>img{order:-1;height:min(82vw,46svh);object-position:62% 40%}.h .x{padding:22px var(--p) 40px;gap:14px}.h .x p:first-child{font-size:19px;max-width:32ch}.h .x .b{width:100%}.h .x .ab{order:3}}
+
+/* pedido */
+.pe{display:grid;grid-template-columns:minmax(0,46%) 1fr;align-items:start}
+.fo{display:flex;flex-direction:column;position:sticky;top:0;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;background:var(--vo)}.fo .f{position:relative;flex:1}.fo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.fo img.si{opacity:1}
+.cin{background:var(--ve);color:#fff;padding:22px clamp(20px,2.4vw,36px) 72px var(--p);display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:end}.cin .tr{font-size:clamp(36px,4vw,60px)}.cin p{grid-column:1/-1;font-size:16px;line-height:1.45;min-height:2.9em}.cin a,.fo .cin img{display:none}
+.op{padding:clamp(48px,6vw,96px) var(--p) clamp(48px,6vw,96px) clamp(24px,4vw,64px);max-width:860px}.op h2{font-size:clamp(52px,6vw,92px)}.op>p{margin-top:16px;max-width:48ch}
+fieldset{border:0;margin:0;padding:0;margin-top:38px}legend{padding:0;font-weight:700;font-size:20px;margin-bottom:12px;color:var(--ve)}
+.lo{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:3px}
+.lo button{min-height:58px;border:0;background:var(--cl);padding:8px 10px;cursor:pointer;font-weight:600;line-height:1.25;transition:background .15s}.lo button:hover{background:var(--li)}.lo button[aria-pressed=true]{background:var(--ve);color:#fff}.lo button:focus-visible{position:relative;z-index:1}.lo small{display:block;font-size:14px;font-weight:500}
+.lo.be button{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;padding:13px 14px;font:800 clamp(23px,1.9vw,29px)/.95 Truculenta;font-stretch:105%}.lo.be small{font:600 15px Jakarta}
+.pa li{display:grid;grid-template-columns:132px 1fr auto;gap:18px;align-items:center;padding:10px 0;border-bottom:1px solid #0f4d2c40}.pa img{width:132px;height:92px;object-fit:cover}.pa b{display:block;font:800 27px/1 Truculenta;font-stretch:105%;color:var(--ve)}.pa p{font-size:15.5px;line-height:1.4;margin-top:4px}
+.st{display:inline-flex;align-items:center}.st button{width:48px;height:48px;border:0;background:var(--ve);color:#fff;font-size:24px;line-height:1;cursor:pointer}.st button:hover{background:var(--vo)}.st output{min-width:36px;text-align:center;font-weight:700}.st.ce button:first-child,.st.ce output{display:none}
+.pa .de{display:flex;align-items:center;gap:16px;font-weight:700}
+.cu{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cu label{font-weight:600;display:grid;gap:6px}.cu label:last-child{grid-column:1/-1}.cu input,.cu select{width:100%;min-height:56px;border:2px solid var(--ve);border-radius:0;background:#fff;padding:0 14px;font-weight:500}
+.ti{background:var(--li);padding:clamp(22px,2.6vw,36px);margin-top:40px}.ti h3{font-size:clamp(34px,3vw,44px);color:var(--ve)}.ti li{display:grid;grid-template-columns:1fr auto auto;gap:2px 14px;align-items:center;padding:8px 0;border-bottom:1px solid #0f4d2c55;line-height:1.35;font-weight:600}.ti li small{display:block;font-size:15px;font-weight:500}.ti li button{width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ve)}.ti li button:hover{background:#ffffff80}
+.ti .su{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 6px}.ti .su .tr{font-size:58px;color:var(--ve)}.ti .cd{margin-bottom:18px}.ti .b{width:100%}.ti .nt{font-size:15px;margin-top:14px}
+@media(max-width:860px){.pe{display:block}.fo{position:static;height:auto;min-height:0;max-height:none;overflow:visible;background:none}.fo .f{height:112vw;max-height:760px}.cin{padding:10px var(--p) 10px 10px;grid-template-columns:76px 1fr auto;gap:0 14px;align-items:center}.fo .cin img{display:block;position:static;opacity:1;width:76px;height:76px;grid-row:1/3}.cin p{min-height:0;font-size:15.5px}
+.fo{display:contents}.cin{position:sticky;top:0;z-index:5}.cin .tr{font-size:32px}.cin a{display:block;grid-column:2/-1;font-weight:600;font-size:15px;color:#fff;padding:10px 0 11px;line-height:23px;text-underline-offset:4px}.cin p{display:none}
+.op{padding:40px var(--p) 56px}.lo.be,#le,#ex{grid-template-columns:1fr 1fr}.lo.be button{min-height:88px;font-size:27px}.pa li{grid-template-columns:96px 1fr;gap:8px 14px}.pa img{width:96px;height:96px;grid-row:1/3}.pa .de{justify-content:space-between}.pa b{font-size:26px}html{scroll-padding-top:110px}}
+
+/* carta */
+.ca{background:var(--li);display:grid;grid-template-columns:repeat(12,1fr);gap:0 clamp(16px,2.4vw,36px);padding-left:var(--p)}
+.ca h2{grid-column:1/9;padding-top:clamp(56px,7vw,110px);font-size:clamp(86px,17vw,270px);line-height:.78;margin-left:-.02em}
+.ca .im{grid-column:9/13;grid-row:1/3;display:flex;flex-direction:column}.ca .im img{width:100%;height:clamp(500px,56vw,860px);object-fit:cover}.ca .im .ag{height:auto;flex:1 1 0;min-height:300px;margin-top:28px;object-position:40% 50%}
+.ca .li{grid-column:1/9;columns:2;column-gap:clamp(28px,3.6vw,56px);padding:clamp(36px,4.4vw,68px) clamp(0px,2vw,28px) clamp(56px,7vw,110px) 0}
+.ca section{break-inside:avoid;margin-bottom:38px}.ca h3{font-size:38px;color:var(--ve);margin-bottom:8px}
+.ca li{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:9px 0;border-top:1px solid #0f4d2c55;line-height:1.4}.ca li b{font-weight:700}.ca li span{font-size:15px;grid-column:1}.ca li i{font-style:normal;font-weight:700;grid-column:2;grid-row:1}
+.ca .im p{padding:20px var(--p) 0 0;font-size:16px;max-width:44ch}.ca .im p+p{padding-top:10px}
+@media(max-width:1080px){.ca .li{columns:1}}
+@media(max-width:860px){.ca{display:block;padding:0}.ca h2{padding:56px var(--p) 0;font-size:31vw}.ca .im img{height:92vw;margin-top:28px}.ca .im .ag{display:none}.ca .im p{padding-inline:var(--p)}.ca .li{padding:36px var(--p) 24px}}
+
+/* grano */
+.gr{display:grid;grid-template-columns:1fr minmax(0,44%);align-items:stretch}
+.gr>.fg{min-height:640px;position:relative}.gr .fg img{position:absolute;width:100%;height:61%;object-fit:cover;object-position:42% 40%}.gr .fg img+img{top:61%;height:39%;object-position:50% 45%}
+.gr .x{padding:clamp(56px,7vw,112px) var(--p) clamp(56px,7vw,112px) clamp(24px,4.4vw,72px)}.gr h2{font-size:clamp(50px,6vw,94px)}.gr .x>p{margin-top:20px;max-width:46ch}
+.gr dl{display:grid;grid-template-columns:auto 1fr;margin-top:26px}.gr dt{padding-right:24px!important}.gr dt,.gr dd{padding:10px 0;border-top:1px solid #0f4d2c40}.gr dt{font-weight:700;color:var(--ve)}
+.gr .pr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px}.gr .pr .tr{font-size:58px;color:var(--ve)}.gr .pr .b{flex:1 1 220px}
+.gr fieldset{margin-top:26px}.gr .ok{min-height:1.6em;margin-top:12px!important;font-weight:600}
+.ce{display:block}
+@media(max-width:860px){.gr{display:block}.gr>.fg{min-height:0;aspect-ratio:1/1.35}}
+
+/* tarjeta */
+.ta{display:grid;grid-template-columns:minmax(0,36%) 1fr;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(56px,8vw,128px) var(--p)}
+.ta h2{font-size:clamp(48px,5.6vw,86px)}.ta p{margin-top:18px;max-width:40ch}.ta .b{margin-top:26px}
+.tj{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--vo);padding:4px}
+.tj button{aspect-ratio:1;border:0;background:var(--ve);color:#ffffff4d;font:900 clamp(56px,9.4vw,150px)/1 Truculenta;font-stretch:112%;cursor:pointer;padding:0 0 .06em;transition:background .2s,color .2s}.tj button:hover{background:#15603a}.tj button.si{background:var(--li);color:var(--ve)}.tj button:last-child{font-size:clamp(20px,3vw,46px);color:#fff}.tj button.si:last-child{background:var(--na);color:var(--ti)}.tj button:focus-visible{outline-offset:-6px}
+@media(max-width:860px){.ta{grid-template-columns:1fr;gap:30px}.tj{margin-inline:calc(-1*var(--p))}.tj button{font-size:17vw}.ta .b{width:100%}}
+
+/* espacio */
+.es{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.8vw,28px)}
+.es .a{grid-column:1/8}.es .a img{width:100%;height:clamp(420px,46vw,720px);object-fit:cover;object-position:50% 78%}
+.es .t{grid-column:8/13;padding:0 var(--p) 0 clamp(8px,1.4vw,20px);align-self:end}.es h2{font-size:clamp(50px,5.8vw,90px)}
+.es .t p{margin-top:18px}.es .u{grid-column:2/6;margin-top:clamp(-120px,-8vw,-40px);position:relative}.es .u img{width:100%;border:clamp(10px,1.2vw,18px) solid #fff}
+.es ul{grid-column:6/13;padding:clamp(8px,2vw,30px) var(--p) 0 clamp(0px,2vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,44px);align-content:start}.es li{padding:16px 0;border-top:1px solid #0f4d2c40}.es li b{display:block;font:800 29px/1 Truculenta;font-stretch:105%;color:var(--ve);margin-bottom:6px}
+@media(max-width:860px){.es{display:block}.es .a img{height:96vw}.es .t{padding:32px var(--p) 0}.es ul{grid-template-columns:1fr;padding:26px var(--p) 0}.es .u{margin:30px 0 0 25%}.es .u img{border:0}}
+
+/* catas */
+.ev{background:var(--li);margin-top:clamp(64px,8vw,128px);display:grid;grid-template-columns:1fr minmax(0,38%)}
+.ev .x{padding:clamp(56px,7vw,110px) clamp(24px,4vw,64px) clamp(56px,7vw,110px) var(--p)}.ev .fg{background:url(img/cafeteria-cata.webp) 38% 50%/cover}
+.ev li{display:grid;grid-template-columns:clamp(96px,10vw,150px) 1fr auto;gap:6px clamp(16px,2vw,32px);align-items:center;padding:20px 0;border-top:2px solid var(--ve)}.ev ul{margin-top:36px}.ev li .n{font-size:clamp(66px,7.4vw,112px);line-height:.8;color:var(--ve)}.ev li .n small{display:block;font:600 15px/1.3 Jakarta;margin-top:10px;color:var(--ti)}.ev h3{font-size:clamp(29px,2.6vw,38px);color:var(--ve)}.ev li p{font-size:16px;margin-top:6px;max-width:42ch}
+@media(max-width:1080px){.ev li{grid-template-columns:96px 1fr}.ev li .b{grid-column:2;justify-self:start}}
+@media(max-width:860px){.ev{display:block}.ev .fg{aspect-ratio:1.25}.ev li{grid-template-columns:78px 1fr}}
+
+/* visita */
+.vi{--c:clamp(72px,8.33vw,120px);display:grid;grid-template-columns:minmax(0,48%) 1fr}.vi>img{width:100%;height:100%;object-fit:cover;object-position:4% 50%}
+.vi .x{padding:clamp(56px,7vw,110px) var(--p) clamp(56px,6vw,90px) clamp(24px,4.4vw,72px)}.vi h2{color:#fff;font-size:clamp(50px,6vw,96px)}
+.vi dl{margin:32px 0 28px;background:var(--vo);padding:8px 20px}.vi dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0}.vi dl div+div{border-top:1px solid #ffffff40}.vi dd{flex:none;font-weight:700;text-align:right}.vi .hoy{color:var(--li)}
+.vi .d{background:var(--vo);padding:18px 20px}.vi .d p+p{margin-top:10px}.vi .b{background:var(--li);color:var(--vo);margin-top:20px}.vi .b:hover{background:#fff}
+@media(max-width:860px){.vi{display:block}.vi>img{aspect-ratio:1.2}.vi .b{width:100%}}
+footer{background:var(--vo);color:#fff;padding:36px var(--p) 120px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px}footer .tr{font-size:clamp(48px,6vw,80px);font-weight:900}footer small{font-size:15px;max-width:60ch}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-demo="Tarabilla">
+<header class="h"><nav><p>Mexicaltzingo, Guadalajara</p><a href="#pedir">Pedir</a><a href="#carta">Carta</a><a href="#grano">Café en grano</a><a href="#catas">Catas</a><a href="#visita">Cómo llegar</a></nav>
+<h1 id="ta" aria-label="Tarabilla"></h1>
+<div class="g"><div class="x"><p>Café de Jalisco, pan de la mañana y mesas para platicar sin ver el reloj.</p><a class="b" href="#pedir">Armar mi café</a><p class="ab" id="ab"><i></i><span></span></p><img src="img/cafeteria-maquina.webp" width="1200" height="800" alt="Barista preparando el portafiltro frente a la máquina de espresso"></div>
+<img src="img/cafeteria-portada.webp" width="1600" height="1019" fetchpriority="high" alt="Dos amigas platicando con las manos en el patio de la cafetería, con un café sobre la mesa de madera"></div></header>
+<main>
+<section class="pe" id="pedir"><div class="fo"><div class="f" id="fo"></div><div class="cin"><img id="mi" alt="" width="72" height="72"><span class="tr" id="cn"></span><span class="tr" id="cp"></span><p id="cd"></p><a href="#pedido" id="vp">Ver mi pedido</a></div></div>
+<div class="op"><h2>Arma tu café y pasa por él</h2><p>Escoge, dinos a qué hora llegas y te lo preparamos para ese momento. Pagas en la barra.</p>
+<fieldset id="fb"><legend>¿Qué se te antoja?</legend><div class="lo be" id="be"></div></fieldset>
+<fieldset id="ft"><legend>¿Caliente o con hielo?</legend><div class="lo" id="te"></div></fieldset>
+<fieldset id="fs"><legend>Tamaño</legend><div class="lo" id="tm"></div></fieldset>
+<fieldset id="fl"><legend>Leche</legend><div class="lo" id="le"></div></fieldset>
+<fieldset id="fx"><legend>¿Le ponemos algo más?</legend><div class="lo" id="ex"></div></fieldset>
+<p id="po"><button class="t2" id="ot">Guardar esta y armar otra bebida</button></p>
+<fieldset><legend>¿Y de pan?</legend><ul class="pa" id="pa"></ul></fieldset>
+<fieldset><legend>Paso por él a las…</legend><div class="cu"><label>Día<select id="di"></select></label><label>Hora<select id="ho"></select></label><label>A nombre de<input id="no" value="Andrea" autocomplete="off" maxlength="40"></label></div></fieldset>
+<div class="ti" id="pedido"><h3>Tu pedido</h3><ul id="tl" aria-live="polite"></ul><div class="su"><span>Total</span><span class="tr" id="to"></span></div><p class="cd" id="cu"></p><button class="b" id="en">Pedir por WhatsApp</button><p class="nt">Las fotos muestran cómo sale en mesa. Para llevar va en vaso con tapa; si traes tu termo te descontamos $5 en la barra.</p></div>
+</div></section>
+
+<section class="ca" id="carta"><h2>La carta</h2>
+<div class="im"><img src="img/cafeteria-barista.webp" width="900" height="1125" loading="lazy" alt="Barista con camisa de mezclilla vaciando leche texturizada sobre un espresso"><p>Las bebidas con precio «desde» crecen $8 en mediano y $16 en grande. Leche de avena o almendra, $15 más.</p><p>¿Alergias? Dinos al pedir. En la cocina se usa trigo, huevo, leche y nuez.</p><img class="ag" src="img/cafeteria-aguacate.webp" width="900" height="675" loading="lazy" alt="Tostadas de pan de masa madre con queso crema, aguacate y tomillo"></div>
+<div class="li" id="lc"></div></section>
+
+<section class="gr" id="grano"><div class="x"><h2>Nuestro café, para tu casa</h2><p>Es el mismo que servimos en la barra. Viene de la sierra, lo tostamos los martes en lotes chicos y sale a la venta el jueves, ya reposado.</p>
+<dl><dt>Origen</dt><dd>San Sebastián del Oeste, Jalisco</dd><dt>Altura</dt><dd>1,350 metros</dd><dt>Proceso</dt><dd>Lavado y secado al sol</dd><dt>Tueste</dt><dd>Medio</dd><dt>En taza</dt><dd>Piloncillo, nuez y cáscara de naranja</dd></dl>
+<fieldset><legend>Bolsa</legend><div class="lo" id="gb" style="--n:2"></div></fieldset><fieldset><legend>Molienda</legend><div class="lo" id="gm" style="--n:3"></div></fieldset>
+<div class="pr"><span class="tr" id="gp"></span><button class="b" id="ga">Sumar a mi pedido</button></div><p class="ok" id="gk" role="status"></p></div><div class="fg"><img src="img/cafeteria-tueste.webp" width="1400" height="933" loading="lazy" alt="Manos llenando una bolsa con café recién tostado junto a la tostadora"><img src="img/cafeteria-cereza.webp" width="900" height="869" loading="lazy" alt="Manos con cerezas de café maduras recién cortadas sobre un costal"></div></section>
+
+<section class="ta" id="tarjeta"><div><h2>La décima va por la casa</h2><p>Cada bebida prende una letra. Cuando completas Tarabilla, la que sigue es gratis, del tamaño que quieras.</p><p id="tx" role="status">Así se ve con tres. Toca los azulejos para llenarla.</p><button class="b" id="tb">Quiero mi tarjeta</button></div><div class="tj" id="tj"></div></section>
+
+<section class="es" id="espacio"><div class="a"><img src="img/cafeteria-sala.webp" width="1000" height="1067" loading="lazy" alt="Sala de la cafetería con mesa larga de madera, sillas de palma, repisa con libros y luz de ventana"></div><div class="t"><h2>Quédate el rato que quieras</h2><p>Adentro hay mesa larga para trabajar y sillones para lo contrario. Atrás, un patio con sombra toda la mañana.</p></div>
+<div class="u"><img src="img/cafeteria-perro.webp" width="900" height="824" loading="lazy" alt="Perro rizado color canela sentado junto a su dueña en una mesa al aire libre"></div>
+<ul><li><b>Enchufes</b>Uno por lugar en la mesa larga y en la barra de la ventana.</li><li><b>Wifi</b>Libre, sin tiempo límite. La clave viene en tu ticket.</li><li><b>Mascotas</b>Bienvenidas en el patio, con correa. Les ponemos agua.</li><li><b>Llamadas</b>En el patio, las que gustes. Adentro, con audífonos.</li><li><b>Grupos</b>Más de seis personas, avísanos una hora antes y juntamos mesas.</li><li><b>Acceso</b>Entrada sin escalones y baño amplio en planta baja.</li></ul></section>
+
+<section class="ev" id="catas"><div class="x"><h2>Catas y plática</h2><ul id="ev"></ul></div><div class="fg" role="img" aria-label="Tazones de cata en fila con dos cucharas al frente"></div></section>
+
+<section class="vi az" id="visita"><img src="img/cafeteria-barra.webp" width="1200" height="909" loading="lazy" alt="Barra de azulejo verde con máquina de espresso, molinos y una planta en maceta de barro"><div class="x"><h2>Busca la barra verde</h2><dl id="hr"></dl><div class="d"><p><b>Nueva Galicia 930, Mexicaltzingo, Guadalajara</b></p><p>A unos minutos caminando de la estación Mexicaltzingo, Línea 1 del tren ligero. Hay lugar para bicis afuera y parquímetro en la calle.</p></div><a class="b" href="https://www.google.com/maps/search/?api=1&query=Mexicaltzingo%2C+Guadalajara%2C+Jalisco" target="_blank" rel="noopener">Abrir el mapa</a></div></section>
+</main>
+<footer><span class="tr">Tarabilla</span><small>Cafetería, precios, fotos, fechas y dirección de muestra. Tarabilla: persona que habla mucho, de prisa y con gusto.</small></footer>
+<script src="f/demo.js"></script><script>{
+const q=i=>document.getElementById(i),$=n=>'$'+n.toLocaleString('es-MX'),may=s=>s[0].toUpperCase()+s.slice(1);
+/* El nombre habla: cada letra cambia de ancho */
+const L=[...'Tarabilla'],W=[92,118,96,122,104,90,80,112,124];
+q('ta').innerHTML=L.map(l=>`<span aria-hidden="true">${l}</span>`).join('');
+const sp=[...q('ta').children],pon=w=>sp.forEach((s,i)=>s.style.setProperty('--w',(chico.matches?75+(w[i]-75)*.28:w[i])+'%')),chico=matchMedia('(max-width:860px)');let hb=0;
+const habla=()=>{if(hb||matchMedia('(prefers-reduced-motion:reduce)').matches)return;hb=1;let n=0;const t=setInterval(()=>{n++;if(n>9){clearInterval(t);pon(W);hb=0;return}pon(W.map((_,i)=>W[(i*4+n*5)%9]))},150)};
+pon(W);chico.onchange=()=>pon(W);q('ta').onpointerenter=q('ta').onclick=habla;document.fonts.ready.then(()=>setTimeout(habla,500));
+
+/* Bebidas: precio, temperaturas (c caliente, h con hielo), tamaños, leche, descripción, texto de la foto */
+const B={
+'Latte':{p:65,t:'ch',s:1,l:1,d:'Espresso doble con bastante leche, suave.',f:{c:['latte','Latte caliente con dibujo de hojas en taza blanca'],h:['latte-hielo','Latte con hielo en vaso de vidrio sobre charola de madera']}},
+'Capuchino':{p:62,t:'c',s:1,l:1,d:'Más espuma y menos leche que un latte.',f:{c:['capuchino','Manos sosteniendo un capuchino con dibujo de hoja']}},
+'Cortado':{p:52,t:'c',l:1,d:'Espresso doble y la misma cantidad de leche. 120 ml.',f:{c:['cortado','Cortado en vaso de vidrio al sol sobre una mesa de madera']}},
+'Americano':{p:48,t:'ch',s:1,d:'Espresso doble y agua. Ligero y limpio.',f:{c:['americano','Americano caliente en taza de vidrio junto a la ventana'],h:['americano-hielo','Americano con hielo en vaso con tapa']}},
+'Espresso':{p:42,t:'c',d:'Doble, corto, con notas de piloncillo.',f:{c:['espresso','Espresso doble en vaso de vidrio con crema']}},
+'V60':{p:78,t:'c',d:'Filtrado a mano, taza para sentarse. 300 ml, unos cinco minutos.',f:{c:['v60','Café filtrándose en un V60 de vidrio sobre su jarra']}},
+'Matcha':{p:82,t:'ch',s:1,l:1,m:1,d:'Té verde batido al momento con leche.',f:{c:['matcha','Matcha caliente con espuma en taza de cerámica'],h:['matcha-hielo','Matcha con hielo y espuma de leche en vaso alto']}},
+'Café naranja':{p:84,t:'h',d:'Espresso sobre jugo de naranja con hielo, canela y romero.',f:{h:['naranja','Espresso sobre jugo de naranja con hielo, gajo, canela y romero']}}};
+const T={c:'Caliente',h:'Con hielo'},S=[['Chico','240 ml',0],['Mediano','355 ml',8],['Grande','475 ml',16]],LE=[['Entera',0],['Deslactosada',0],['Avena',15],['Almendra',15]],X=[['Shot de espresso',18],['Vainilla',12],['Cajeta',12],['Canela',0]];
+const P=[['Concha','Con azúcar y canela, horneada hoy.',38,'concha','Concha con azúcar en plato blanco sobre una mesa de madera'],['Croissant','De mantequilla, 48 horas de fermentación.',54,'croissant','Croissants dorados en un plato blanco'],['Rol de canela','Con azúcar perlada.',56,'rol','Roles de canela con azúcar perlada'],['Panqué de plátano','Rebanada gruesa, con nuez.',52,'platano','Rebanadas de panqué de plátano con nuez'],['Tostada de aguacate','Pan de masa madre, queso crema y tomillo.',98,'aguacate','Tostadas de pan de masa madre con queso crema, aguacate y tomillo']];
+let c={b:'Latte',t:'h',s:1,l:0,x:[]},va=true,ls=[],pn={};
+const pre=()=>{const b=B[c.b];return b.p+(b.s?S[c.s][2]:0)+(b.l?LE[c.l][1]:0)+c.x.reduce((a,i)=>a+X[i][1],0)};
+const det=()=>{const b=B[c.b];return[T[c.t].toLowerCase(),b.s&&S[c.s][0].toLowerCase(),b.l&&'leche '+(c.l>1?'de ':'')+LE[c.l][0].toLowerCase(),...c.x.map(i=>X[i][0].toLowerCase())].filter(Boolean).join(', ')};
+const bot=(id,ar,on,cl)=>{const e=q(id);if(e.childElementCount!==ar.length||e.dataset.k!==ar.join('|')){e.dataset.k=ar.join('|');e.innerHTML=ar.map(a=>`<button type="button">${a}</button>`).join('');[...e.children].forEach((b,i)=>b.onclick=()=>cl(i))}[...e.children].forEach((b,i)=>b.setAttribute('aria-pressed',!!on(i)))};
+const nb=Object.keys(B),mas=n=>n?`<small>+${$(n)}</small>`:'';
+const foto=()=>{const[f,a]=B[c.b].f[c.t],s=`img/cafeteria-${f}.webp`,w=q('fo');if(w.lastElementChild?.dataset.f===f)return;const m=new Image(900,1125);m.dataset.f=f;m.alt=a;m.src=s;const ok=()=>{m.classList.add('si');setTimeout(()=>{while(w.firstElementChild!==m&&w.contains(m))w.firstElementChild.remove()},400)};w.append(m);m.decode().then(()=>requestAnimationFrame(ok),ok)};
+const pin=()=>{const b=B[c.b];
+bot('be',nb.map(n=>`${n}<small>${$(B[n].p)}</small>`),i=>va&&nb[i]===c.b,i=>{c.b=nb[i];va=true;const t=B[c.b].t;if(!t.includes(c.t))c.t=t[0];pin()});
+q('ft').hidden=b.t.length<2||!va;q('te').style.setProperty('--n',2);bot('te',[...'ch'].map(k=>T[k]),i=>c.t==='ch'[i],i=>{c.t='ch'[i];pin()});
+q('fs').hidden=!b.s||!va;q('tm').style.setProperty('--n',3);bot('tm',S.map(s=>`${s[0]}<small>${s[1]}</small>`),i=>i===c.s,i=>{c.s=i;pin()});
+q('fl').hidden=!b.l||!va;bot('le',LE.map(l=>l[0]+mas(l[1])),i=>i===c.l,i=>{c.l=i;pin()});
+q('fx').hidden=!va;bot('ex',X.map(x=>x[0]+(x[1]?mas(x[1]):'<small>sin costo</small>')),i=>c.x.includes(i),i=>{c.x=c.x.includes(i)?c.x.filter(x=>x!==i):[...c.x,i].sort();pin()});
+q('po').hidden=!va;q('cn').textContent=va?c.b:'¿Y ahora?';q('mi').src=`img/cafeteria-${b.f[c.t][0]}.webp`;q('cp').textContent=va?$(pre()):'';q('cd').textContent=va?`${b.d} ${may(det())}.`:'Escoge la siguiente bebida o sigue con el pan.';foto();tic()};
+const lin=()=>[...(va?[{n:c.b,d:det(),p:pre(),q:()=>{va=false;pin()}}]:[]),...ls.map((l,i)=>({...l,q:()=>{ls.splice(i,1);pin()}})),...P.filter(p=>pn[p[0]]).map(p=>({n:`${pn[p[0]]} × ${p[0]}`,k:1,p:p[2]*pn[p[0]],q:()=>{delete pn[p[0]];pan();tic()}}))];
+const tot=()=>lin().reduce((a,l)=>a+l.p,0);
+const tic=()=>{const l=lin();q('tl').innerHTML=l.length?l.map(x=>`<li><span>${x.k?x.n:'1 × '+x.n}${x.d?`<small>${may(x.d)}</small>`:''}</span><span>${$(x.p)}</span><button aria-label="Quitar ${x.n}">×</button></li>`).join(''):'<li>Aún está vacío. Escoge una bebida o un pan.</li>';if(l.length)q('tl').querySelectorAll('button').forEach((b,i)=>b.onclick=l[i].q);q('to').textContent=$(tot());q('vp').textContent=l.length?`Ver mi pedido, ${$(tot())}`:'Ver mi pedido';q('en').disabled=!l.length;cuando()};
+const pan=()=>{q('pa').innerHTML=P.map(p=>`<li><img src="img/cafeteria-${p[3]}.webp" width="800" height="600" loading="lazy" alt="${p[4]}"><div><b>${p[0]}</b><p>${p[1]}</p></div><div class="de">${$(p[2])}<span class="st${pn[p[0]]?'':' ce'}"><button aria-label="Quitar ${p[0]}">−</button><output>${pn[p[0]]||0}</output><button aria-label="Agregar ${p[0]}">+</button></span></div></li>`).join('');
+q('pa').querySelectorAll('.st').forEach((s,i)=>{const n=P[i][0],[a,b]=s.querySelectorAll('button'),d=k=>{const v=Math.max(0,Math.min(12,(pn[n]||0)+k));v?pn[n]=v:delete pn[n];s.querySelector('output').textContent=v;s.classList.toggle('ce',!v);if(!v)b.focus();tic()};a.onclick=()=>d(-1);b.onclick=()=>d(1)})};
+q('ot').onclick=()=>{ls.push({n:c.b,d:det(),p:pre()});va=false;c.x=[];pin();q('fb').scrollIntoView({block:'start'});q('be').firstElementChild.focus({preventScroll:true})};
+
+/* Horario de Guadalajara, en minutos */
+const H=[[510,900],...Array(5).fill([450,1260]),[480,1260]],hh=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+const ya=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City'}));
+const fe=d=>{const k=(d.getMonth()+1)*100+d.getDate();return k===1225||k===101?null:H[d.getDay()]};
+const suma=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},lar=d=>d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}).replace(',','');
+let dias=[];
+const horas=(d,hoy)=>{const h=fe(d);if(!h)return[];const n=ya();let a=h[0]+15;if(hoy)a=Math.max(a,Math.ceil((n.getHours()*60+n.getMinutes()+15)/15)*15);const r=[];for(;a<=h[1]-15;a+=15)r.push(a);return r};
+const arma=()=>{const n=ya(),v=q('di').value;dias=[];for(let i=0;dias.length<4&&i<10;i++){const d=suma(n,i),r=horas(d,!i);if(r.length)dias.push({d,r,e:i?i===1?'Mañana':may(lar(d)):'Hoy',t:(i?i===1?'mañana ':'el ':'hoy ')+lar(d)})}q('di').innerHTML=dias.map((x,i)=>`<option value="${x.t}">${x.e}</option>`).join('');if(dias.some(x=>x.t===v))q('di').value=v;ponh()};
+const ponh=()=>{const v=q('ho').value,r=dias[q('di').selectedIndex].r;q('ho').innerHTML=r.map(m=>`<option>${hh(m)}</option>`).join('');if(r.some(m=>hh(m)===v))q('ho').value=v;cuando()};
+const cuando=()=>{if(dias.length)q('cu').textContent=`Lo recoges ${dias[q('di').selectedIndex].t} a las ${q('ho').value}.`};
+q('di').onchange=ponh;q('ho').onchange=cuando;
+q('en').onclick=()=>{const antes=q('di').value+q('ho').value;arma();if(antes!==q('di').value+q('ho').value){q('cu').textContent=`Esa hora ya pasó. La más próxima es ${q('di').value} a las ${q('ho').value}. Toca de nuevo para confirmar.`;return}
+whats('Tarabilla',`Hola, soy ${q('no').value.trim()||'cliente'}. Quiero pedir:\n\n`+lin().map(l=>`${l.k?l.n:'1 × '+l.n}  ${$(l.p)}${l.d?'\n   '+l.d:''}`).join('\n')+`\n\nTotal: ${$(tot())}\nLo recojo ${q('di').value} a las ${q('ho').value}.`)};
+const est=()=>{const n=ya(),m=n.getHours()*60+n.getMinutes(),h=fe(n),e=q('ab');let t;if(h&&m>=h[0]&&m<h[1])t=`Abierto, hoy cerramos a las ${hh(h[1])}`;else{let i=h&&m<h[0]?0:1;while(!fe(suma(n,i)))i++;const d=suma(n,i);t=`Abrimos ${i?i===1?'mañana':'el '+d.toLocaleDateString('es-MX',{weekday:'long'}):'hoy'} a las ${hh(fe(d)[0])}`;e.classList.add('no')}e.querySelector('span').textContent=t};est();
+const dh=ya().getDay();q('hr').innerHTML=[['Lunes a viernes',1,dh>0&&dh<6],['Sábado',6,dh===6],['Domingo',0,!dh]].map(([n,i,y])=>`<div${y?' class="hoy"':''}><dt>${n}</dt><dd>${hh(H[i][0])} a ${hh(H[i][1])}</dd></div>`).join('')+'<div><dt>25 de diciembre y 1 de enero</dt><dd>Descansamos</dd></div>';
+
+/* Carta */
+const C=[['Con espresso',[['Espresso','Doble',42],['Americano','Caliente o con hielo','desde $48'],['Cortado','120 ml',52],['Capuchino','','desde $62'],['Latte','Caliente o con hielo','desde $65'],['Moka','Con chocolate de metate','desde $72']]],['Filtrados',[['V60','Una taza, 300 ml',78],['Chemex','Para dos, 600 ml',128],['Prensa francesa','Para dos, 500 ml',98]]],['Fríos',[['Cold brew','18 horas en frío',72],['Café naranja','Jugo natural, canela y romero',84],['Espresso con agua mineral','Con limón',68]]],['Sin café',[['Matcha','Caliente o con hielo','desde $82'],['Chocolate de metate','Con agua o con leche',68],['Chai','Especias enteras, hervido aquí',72],['Infusión de jamaica y jengibre','',48]]],['Pan',P.slice(0,4).map(p=>[p[0],p[1],p[2]])],['De plato, hasta las 17:00',[['Tostada de aguacate','Queso crema y tomillo',98],['Molletes','Bolillo, frijol, queso y pico de gallo',88],['Huevos al gusto','Con frijoles y pan de la casa',115],['Yogur con granola','Fruta de temporada',92]]]];
+q('lc').innerHTML=C.map(([t,r])=>`<section><h3>${t}</h3><ul>${r.map(([n,d,p])=>`<li><b>${n}</b>${d?`<span>${d}</span>`:''}<i>${typeof p==='number'?$(p):p}</i></li>`).join('')}</ul></section>`).join('');
+
+/* Grano */
+let g=0,mo=0;const G=[['250 g',215],['500 g',395]],MO=['En grano','Espresso','Moka','V60 o Chemex','Cafetera de goteo','Prensa'];
+const gra=()=>{bot('gb',G.map(x=>`${x[0]}<small>${$(x[1])}</small>`),i=>i===g,i=>{g=i;gra()});bot('gm',MO,i=>i===mo,i=>{mo=i;gra()});q('gp').textContent=$(G[g][1])};gra();
+q('ga').onclick=()=>{ls.push({n:'Café Tarabilla '+G[g][0],d:mo?'molido para '+(mo===3?MO[3]:MO[mo].toLowerCase()):'en grano entero',p:G[g][1]});tic();q('gk').innerHTML=`Listo, va en tu pedido. <a href="#pedido">Ver mi pedido</a>`};
+
+/* Tarjeta */
+let k=3;q('tj').innerHTML=[...L,'Gratis'].map((l,i)=>`<button aria-label="${i<9?`Bebida ${i+1}, letra ${l}`:'Décima bebida, gratis'}">${l}</button>`).join('');
+const tj=[...q('tj').children];tj.quieto=1;const sel=()=>{tj.forEach((b,i)=>{b.classList.toggle('si',i<k);b.setAttribute('aria-pressed',i<k)});if(tj.quieto){tj.quieto=0;return}q('tx').textContent=!k?'Toca los azulejos para ver cómo se llena.':k<9?`Llevas ${k} ${k>1?'bebidas':'bebida'}. ${k<8?`Faltan ${9-k} letras`:'Falta una letra'} para la gratis.`:k===9?'Tarabilla completa. La siguiente es tuya.':'Esta va por la casa. Y empezamos otra.'};
+tj.forEach((b,i)=>b.onclick=()=>{k=i<9?(k===i+1?i:i+1):10;sel()});sel();
+q('tb').onclick=()=>whats('Tarabilla','Hola, quiero mi tarjeta de cliente frecuente.\n\nNombre: '+(q('no').value.trim()||'')+'\nMe avisan por aquí cada que prenda una letra.');
+
+/* Catas: siguiente fecha de cada una */
+const E=[[6,'10:00','Cata de la casa','Cinco cafés de Jalisco, Veracruz y Chiapas a cucharada. Hora y media, ocho lugares.',280],[3,'19:00','Tu V60 en casa','Traes tu equipo o usas el nuestro. Te llevas receta y 100 g de café.',350],[4,'19:30','Noche de tarabillas','Mesa larga para practicar inglés y español con gente nueva. Entras con tu consumo.',0]];
+const prox=w=>{const n=ya();let i=(w-n.getDay()+7)%7||7;while(!fe(suma(n,i))||[1224,1231].includes((suma(n,i).getMonth()+1)*100+suma(n,i).getDate()))i+=7;return suma(n,i)};
+const ex=E.map(e=>({d:prox(e[0]),e})).sort((a,b)=>a.d-b.d);
+q('ev').innerHTML=ex.map(({d,e})=>`<li><span class="tr n">${d.getDate()}<small>${may(d.toLocaleDateString('es-MX',{month:'long'}))}, ${d.toLocaleDateString('es-MX',{weekday:'long'})}</small></span><div><h3>${e[2]}</h3><p>${e[3]}</p><p><b>${e[1]}, ${e[4]?$(e[4])+' por persona':'sin costo'}</b></p></div><button class="b">Apartar lugar</button></li>`).join('');
+q('ev').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const{d,e}=ex[i];whats('Tarabilla',`Hola, soy ${q('no').value.trim()||'cliente'}. Quiero apartar un lugar:\n\n${e[2]}\n${may(lar(d))}, ${e[1]}\n${e[4]?$(e[4])+' por persona':'Sin costo'}`)});
+pan();pin();arma();
+}</script></body></html>
