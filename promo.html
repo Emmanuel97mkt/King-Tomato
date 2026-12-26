@@ -214,6 +214,21 @@ fieldset{justify-content:space-between;gap:12px}fieldset label{font-size:17px}
 .pg{grid-template-columns:1fr}.pg .btn{width:100%}
 }
 
+/* portada */
+.h2k{height:auto;min-height:max(100svh,700px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:3vw}
+.h2k .ho{position:relative;z-index:3;align-self:center;padding:96px 0 46px clamp(16px,4vw,48px)}
+.h2k .hl.big{position:static;font-size:min(5.3vw,12.2vh,108px)}.h2k .ln{margin-top:-.16em}.h2k .ln b{white-space:nowrap}
+.h2k .pz{font-size:1.5em;margin-top:-.2em}.h2k .pz b{color:var(--cream);gap:.16em;align-items:baseline}.h2k .pz small{font-size:.36em;font-weight:700;letter-spacing:-.02em;color:#cfdcd8;text-transform:none}
+.h2k .su{margin:20px 0 28px;font-size:clamp(18px,1.5vw,24px);line-height:1.42;max-width:27em;color:#e3ebe8}
+.h2k .uv{margin:0 0 24px}.h2k .uv em{flex-basis:auto}.h2k .cta1{min-height:60px;font-size:18px;padding:0 32px}
+.h2k .fan{position:relative;z-index:1;will-change:transform}.h2k .fan>div{position:absolute;inset:0}
+.hp{position:absolute;left:50%;top:15%;height:min(92vh,860px);aspect-ratio:720/1477;margin-left:calc(min(92vh,860px)*-.2437);border:9px solid #0b0f0e;border-radius:48px;overflow:hidden;background:#111;box-shadow:0 0 0 1.5px rgba(255,255,255,.3),0 50px 90px rgba(0,0,0,.6);animation:fa 1.3s var(--ease) both}
+.hp img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hp.a{--t:translate(-47%,7%) rotate(-9deg) scale(.88);animation-delay:.25s}.hp.b{--t:translate(47%,7%) rotate(9deg) scale(.88);animation-delay:.35s}.hp.c{--t:none;animation-delay:.1s}
+.hp{transform:var(--t)}@keyframes fa{from{opacity:0;transform:translateY(16%) scale(.9)}}
+.h2k .strip{position:relative;grid-column:1/-1;grid-template-columns:1.3fr 1fr 1fr;background:#080d0c;z-index:4}.h2k .strip s{display:inline;font-size:inherit;color:#b9c7c3;text-decoration:none}
+@media(max-width:820px){.h2k{grid-template-columns:1fr;grid-template-rows:auto minmax(214px,1fr) auto;min-height:max(100svh,640px)}.h2k .ho{padding:78px 16px 0;align-self:start}.h2k .hl.big{font-size:min(10.5vw,56px)}.h2k .pz{font-size:1.62em}.h2k .su{font-size:17px;margin:12px 0 18px}.h2k .uv{margin-bottom:16px}.h2k .cta1{width:100%;justify-content:center;min-height:56px;margin:0}
+.h2k .fan{min-height:214px}.hp{top:26px;height:440px;margin-left:-107px;border-width:7px;border-radius:36px}.hp.a{--t:translate(-54%,6%) rotate(-8deg) scale(.88)}.hp.b{--t:translate(54%,6%) rotate(8deg) scale(.88)}.h2k .strip{height:80px;grid-template-columns:repeat(3,auto)}.h2k .strip span{font-size:13px}}
 /* logo, WhatsApp y formulario */
 .logo{gap:10px}.kl{width:auto;height:34px;flex:none}.wi{width:1.4em;height:1.4em;flex:none}
 nav .now.go{display:inline-flex!important;align-items:center;gap:8px;min-height:44px}
@@ -274,19 +289,15 @@ nav .now.go{display:inline-flex!important;align-items:center;gap:8px;min-height:
 <body>
 <nav id="nav"><a href="/" class="logo" aria-label="King Tomato, inicio"><img class="kl" src="/assets/promo/logo-kt.webp" width="592" height="640" alt="">KING TOMATO<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z"/></svg></a><div class="links"><a href="#ejemplos">Ejemplos</a><a href="#precio">Precios</a><a class="now wa go" href="https://wa.me/523313851040"><svg class="wi" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>Escríbeme</a></div></nav>
 
-<header class="hero" id="top">
+<header class="hero h2k" id="top">
 <div class="glow"></div><div class="spot" id="spot"></div>
-<div class="name" id="nm" aria-hidden="true"><span>2027</span></div>
-<div class="site" id="site"><img src="/assets/promo/em-pc.webp" width="1568" height="782" alt="Página de EM Homes, diseñada por King Tomato" fetchpriority="high"></div>
-<div class="gridfx"></div><div class="fade"></div><div class="grain"></div>
-<h1 class="hl big">
-<span class="uv v"><i></i>Última promoción de fin de año <em class="fd"></em></span>
-<span class="ln"><b class="l1">Tu negocio <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z"/></svg></b></span>
-<span class="ln"><b class="l2">con página</b></span>
-<span class="ln"><b class="l3">propia</b></span>
-<a class="btn mint cta1" href="#tuya">Ver cómo se vería</a>
-</h1>
-<div class="strip"><div><b id="sp">$3,400</b><span id="st"><s class="v">Normal $9,000</s>desde, con IVA</span></div><div><b>7</b>días hábiles</div><div class="v"><b>5</b>lugares</div></div>
+<div class="gridfx"></div><div class="grain"></div>
+<div class="ho"><p class="uv v"><i></i>Última promoción de fin de año <em class="fd"></em></p>
+<h1 class="hl big"><span class="ln"><b class="l1">Estrena 2027</b></span><span class="ln"><b class="l2">con página web</b></span><span class="ln pz"><b><small>desde</small> <span id="hp">$3,400</span></b></span></h1>
+<p class="su">La diseño para tu negocio, con tus productos, tus precios y tu WhatsApp. Lista en 7 días hábiles.</p>
+<a class="btn mint cta1" href="#tuya">Ver cómo se vería la mía</a></div>
+<div class="fan" id="nm"><div id="site"><div class="hp a"><img src="/assets/promo/ej/barberia.webp" width="720" height="1477" alt="Ejemplo de página para una barbería" fetchpriority="auto"></div><div class="hp b"><img src="/assets/promo/ej/cafeteria.webp" width="720" height="1477" alt="Ejemplo de página para una cafetería" fetchpriority="auto"></div><div class="hp c"><img src="/assets/promo/ej/postres.webp" width="720" height="1477" alt="Ejemplo de página para una repostería" fetchpriority="high"></div></div></div>
+<div class="strip"><div><b id="sp"><s>$9,000</s></b><span id="st">precio normal en enero</span></div><div><b>7</b>días hábiles</div><div class="v"><b>5</b>lugares</div></div>
 </header>
 
 <section class="lead"><div class="wrap"><p id="lead">En Instagram te descubren. En tu página deciden *comprarte.</p></div></section>
@@ -370,7 +381,7 @@ function draw(){const v=$('#n').value.trim(),n=v||'Dulce Abril',g=G[k],long=Math
  $$('.go').forEach(a=>a.href='https://wa.me/523313851040?text='+encodeURIComponent(a.dataset.q?m.replace(/la página web|una página web/,a.dataset.q):m))}
 $('#n').addEventListener('input',draw);$('#g').addEventListener('change',e=>{k=e.target.value;draw()});$('#f').addEventListener('submit',e=>{e.preventDefault();document.activeElement.blur()});
 const qd=Math.ceil((Date.parse('2027-01-01T00:00:00-06:00')-Date.now())/864e5);$$('.fd').forEach(e=>e.textContent=qd<=1?'Termina hoy.':`Termina en ${qd} días.`);
-if(fin){$$('.v').forEach(e=>e.remove());$('.pk>div:last-child .k').textContent='Para vender o dar citas';$('#num').textContent=$('#sp').textContent='$9,000';$('#st').textContent='desde, IVA incluido';$('#num2').textContent='Se cotiza';$('#num2').style.fontSize='clamp(46px,6.4vw,110px)';$$('.gt').forEach(e=>e.textContent='Quiero mi página')}
+if(fin){$$('.v').forEach(e=>e.remove());$('.pk>div:last-child .k').textContent='Para vender o dar citas';$('#num').textContent=$('#hp').textContent=$('#sp').textContent='$9,000';$('#st').textContent='desde, IVA incluido';$('#num2').textContent='Se cotiza';$('#num2').style.fontSize='clamp(46px,6.4vw,110px)';$$('.gt').forEach(e=>e.textContent='Quiero mi página')}
 draw();
 const lead=$('#lead');lead.innerHTML=lead.textContent.split(' ').map(w=>`<span class="w${w[0]==='*'?' k':''}">${w.replace('*','')}</span>`).join(' ');
 const words=$$('#lead .w'),nav=$('#nav'),pns=$$('.pn'),nm=$('#nm');let tick=0;
