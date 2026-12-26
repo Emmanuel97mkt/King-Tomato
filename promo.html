@@ -214,6 +214,17 @@ fieldset{justify-content:space-between;gap:12px}fieldset label{font-size:17px}
 .pg{grid-template-columns:1fr}.pg .btn{width:100%}
 }
 
+/* logo, WhatsApp y formulario */
+.logo{gap:10px}.kl{width:auto;height:34px;flex:none}.wi{width:1.4em;height:1.4em;flex:none}
+nav .now.go{display:inline-flex!important;align-items:center;gap:8px;min-height:44px}
+.end .wrap{position:relative}.kg{width:clamp(110px,13vw,210px);height:auto;margin-bottom:clamp(26px,3vw,46px)}
+.cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(44px,7vw,130px);align-items:start;margin:clamp(40px,5vw,76px) 0 clamp(60px,7vw,100px);padding-top:clamp(28px,3vw,46px);border-top:1px solid rgba(255,255,255,.22)}
+.cf .cp{margin:0 0 26px;font-size:clamp(21px,2vw,31px);font-weight:700;letter-spacing:-.02em;line-height:1.2;max-width:15em;color:#fff}.cf .btn{min-height:60px;font-size:18px;justify-content:center}
+#ff h3{margin:0 0 20px;font-size:clamp(21px,2vw,31px);font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--mint)}
+.fl{margin-bottom:20px}.fl label{display:block;font-size:16px;font-weight:600;color:#cfdcd8}.fl em{font-style:normal;font-weight:400;color:#9fb0ac;margin-left:4px}
+.fl input{width:100%;min-height:52px;border:0;border-bottom:2px solid rgba(255,255,255,.38);border-radius:0;background:none;color:#fff;font:600 clamp(20px,1.7vw,26px)/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em;padding:6px 0}.fl input::placeholder{color:#7f908c;font-weight:400}.fl input:focus{outline:0;border-color:var(--mint)}.fl input[aria-invalid=true]{border-color:#ffb199}
+.fm{margin:14px 0 0;font-size:17px;line-height:1.4;color:#fff}.fm:empty{display:none}.fm.no{color:#ffb199}.fp{margin:14px 0 0;font-size:15px;color:#9fb0ac}.fp a{text-decoration:underline;text-underline-offset:3px}#fb[disabled]{opacity:.6}
+@media(max-width:820px){.kl{height:30px}.logo{letter-spacing:.2em;font-size:13px;gap:9px}.cf{grid-template-columns:1fr}.cf .btn{width:100%}}
 /* fin de año */
 .name{z-index:1}.name span{background:linear-gradient(180deg,#F0EDE3 0%,#b9d6cb 62%,rgba(148,196,180,.35) 100%);-webkit-background-clip:text;background-clip:text}
 .name{left:auto;right:2.5vw;font-size:min(28.5vw,50vh);top:max(9vh,72px)}
@@ -261,7 +272,7 @@ fieldset{justify-content:space-between;gap:12px}fieldset label{font-size:17px}
 </style>
 </head>
 <body>
-<nav id="nav"><a href="/" class="logo">KING TOMATO<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z"/></svg></a><div class="links"><a href="#ejemplos">Ejemplos</a><a href="#precio">Precios</a><a class="now wa go" href="https://wa.me/523313851040">Escríbeme</a></div></nav>
+<nav id="nav"><a href="/" class="logo" aria-label="King Tomato, inicio"><img class="kl" src="/assets/promo/logo-kt.webp" width="592" height="640" alt="">KING TOMATO<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 0h3v8.4l6-6 2.1 2.1-6 6H24v3h-8.4l6 6-2.1 2.1-6-6V24h-3v-8.4l-6 6-2.1-2.1 6-6H0v-3h8.4l-6-6 2.1-2.1 6 6z"/></svg></a><div class="links"><a href="#ejemplos">Ejemplos</a><a href="#precio">Precios</a><a class="now wa go" href="https://wa.me/523313851040"><svg class="wi" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>Escríbeme</a></div></nav>
 
 <header class="hero" id="top">
 <div class="glow"></div><div class="spot" id="spot"></div>
@@ -337,8 +348,13 @@ fieldset{justify-content:space-between;gap:12px}fieldset label{font-size:17px}
 <details><summary>¿Los negocios de los ejemplos existen?</summary><p>Son inventados para que veas cómo funciona cada página. La tuya lleva tu nombre, tus fotos y tus precios.</p></details>
 </div></section>
 
-<footer class="end"><div class="wrap" style="max-width:none"><h2 class="big rv"><i id="en" style="font-style:normal">Tu negocio</i><br><span>abre 2027 en grande.</span></h2>
-<div class="cta rv"><a class="btn mint go" href="https://wa.me/523313851040">Escríbeme por WhatsApp</a></div>
+<footer class="end" id="contacto"><div class="wrap" style="max-width:none"><img class="kg" src="/assets/promo/logo-kt.webp" width="592" height="640" loading="lazy" alt="King Tomato"><h2 class="big rv"><i id="en" style="font-style:normal">Tu negocio</i><br><span>abre 2027 en grande.</span></h2>
+<div class="cf"><div class="rv"><p class="cp">Escríbeme y vemos cómo quedaría la tuya.</p><a class="btn mint go" href="https://wa.me/523313851040"><svg class="wi" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>Escríbeme por WhatsApp</a></div>
+<form id="ff" novalidate><h3>¿Prefieres que yo te escriba?</h3>
+<div class="fl"><label for="fn">Nombre</label><input id="fn" name="nombre" autocomplete="name" maxlength="80" required></div>
+<div class="fl"><label for="fw">WhatsApp</label><input id="fw" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="33 1234 5678" required></div>
+<div class="fl"><label for="fc">Correo <em>opcional</em></label><input id="fc" name="correo" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+<button class="btn mint" id="fb">Quiero que me escribas</button><p class="fm" id="fm" role="status"></p><p class="fp">Uso tus datos solo para contestarte. <a href="/aviso-de-privacidad">Aviso de privacidad</a></p></form></div>
 <div class="foot"><span>© 2026 King Tomato Marketing, Guadalajara</span><a href="/aviso-de-privacidad">Aviso de privacidad</a></div></div></footer>
 
 <script>
@@ -380,6 +396,15 @@ $('#ejemplos').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='
 
 new IntersectionObserver(([e])=>{ver=e.isIntersecting;ult=performance.now()},{threshold:.4}).observe(D);
 setInterval(()=>{const t=performance.now();if(!red&&ver&&x0===null&&!document.hidden&&t>pausa&&t-ult>=1950)va(a+1)},100);addEventListener('resize',pon);va(0)}
+{const f=$('#ff'),m=$('#fm'),bt=$('#fb'),mal=(e,t)=>{e.setAttribute('aria-invalid','true');m.className='fm no';m.textContent=t;e.focus()};
+f.addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
+f.addEventListener('submit',async e=>{e.preventDefault();const n=$('#fn'),w=$('#fw'),c=$('#fc'),d=w.value.replace(/\D/g,''),co=c.value.trim(),ne=$('#n').value.trim();
+if(n.value.trim().length<2)return mal(n,'Escribe tu nombre.');if(d.length<10||d.length>15)return mal(w,'Escribe tu WhatsApp con sus 10 dígitos.');if(co&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(co))return mal(c,'Revisa tu correo o déjalo en blanco.');
+bt.disabled=true;m.className='fm';m.textContent='Enviando';
+try{const x=await fetch('/api/academia/contacto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:n.value.trim(),telefono:w.value.trim(),correo:co,mensaje:ne?`Quiere una página web para ${ne}. Giro que escogió: ${G[k].t}.`:'Quiere una página web para su negocio.',pagina:'/promo'})}),j=await x.json();if(!x.ok)throw Error(j.error);
+m.textContent=`Listo, ${n.value.trim().split(' ')[0]}. Te escribo a ese WhatsApp.`;f.reset()}
+catch(z){m.className='fm no';m.innerHTML='No se pudo enviar. <a class="lk">Escríbeme directo por WhatsApp</a>';const l=m.querySelector('a');l.href=$('.go').href;l.style.textDecoration='underline'}
+bt.disabled=false})}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
 if(!red&&matchMedia('(hover:hover)').matches)$('#top').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('#spot').style.setProperty('--x',(x+.5)*100+'%');$('#spot').style.setProperty('--y',(y+.5)*100+'%');nm.style.translate=`${x*-24}px ${y*-12}px`;$('#site').style.translate=`${x*22}px ${y*12}px`});
 </script>

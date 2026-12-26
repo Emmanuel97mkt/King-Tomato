@@ -55,10 +55,12 @@ module.exports = ({ db, q, uno, run, tope, hoy, correo, plantilla, esc, MIN, DIA
   function nuevoContacto(b, ip) {
     if (tope("ct" + ip, 6, 60 * MIN)) return [429, "Espera unos minutos e intenta de nuevo."];
     const nombre = txt(b.nombre, 80), mail = String(b.correo || "").trim().toLowerCase().slice(0, 120), mensaje = String(b.mensaje || "").replace(/[<>]/g, "").trim().slice(0, 2000);
-    if (nombre.length < 2 || !mailOk(mail) || mensaje.length < 3) return [400, "Revisa tu nombre, correo y mensaje."];
-    const origen = "Formulario de " + (/contacto/.test(String(b.pagina || "")) ? "Contacto" : "Inicio");
+    const promo = b.pagina === "/promo", movil = tel(b.telefono);
+    if (promo && (nombre.length < 2 || movil.replace(/\D/g, "").length < 10 || (mail && !mailOk(mail)))) return [400, "Revisa tu nombre y tu WhatsApp."];
+    if (!promo && (nombre.length < 2 || !mailOk(mail) || mensaje.length < 3)) return [400, "Revisa tu nombre, correo y mensaje."];
+    const origen = "Formulario de " + (promo ? "Promo" : /contacto/.test(String(b.pagina || "")) ? "Contacto" : "Inicio");
     run("INSERT INTO contactos(nombre,correo,telefono,mensaje,origen,estado,monto,nota,seguimiento,creado) VALUES(?,?,?,?,?,'nuevo',0,'','',?)", nombre, mail, tel(b.telefono), mensaje, origen, Date.now());
-    for (const a of ADMINS) correo(a, "Nuevo contacto: " + nombre, plantilla("Te escribió " + esc(nombre), `${esc(mensaje).replace(/\n/g, "<br>")}<br><br><b>${esc(mail)}</b><br>Responde este correo y le llega directo.`, "Ver en mi panel", "https://kingtomato.com.mx/paneldegestion"), `${nombre} (${mail}) escribió desde ${origen}:\n\n${mensaje}`, { de: "King Tomato <avisos@kingtomato.com.mx>", responder: mail });
+    for (const a of ADMINS) correo(a, "Nuevo contacto: " + nombre, plantilla("Te escribió " + esc(nombre), `${esc(mensaje).replace(/\n/g, "<br>")}${movil ? `<br><br>WhatsApp: <b><a href="https://wa.me/${movil.length === 10 ? "52" + movil : movil}">${esc(movil)}</a></b>` : ""}${mail ? `<br><br><b>${esc(mail)}</b><br>Responde este correo y le llega directo.` : ""}`, "Ver en mi panel", "https://kingtomato.com.mx/paneldegestion"), `${nombre} (${[movil, mail].filter(Boolean).join(", ")}) escribió desde ${origen}:\n\n${mensaje}`, { de: "King Tomato <avisos@kingtomato.com.mx>", responder: mail || undefined });
     return [200];
   }
   function guardaContacto(b) {
